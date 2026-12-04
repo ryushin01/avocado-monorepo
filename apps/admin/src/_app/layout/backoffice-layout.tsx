@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import {
   AppSidebar,
+  CommandWheel,
   SidebarNav,
   SidebarNavSkeleton,
   PageHeader,
@@ -43,7 +44,12 @@ export function BackofficeLayout({ children }: LayoutProps<"/">) {
           <div id="main" tabIndex={-1} className="flex flex-1 flex-col gap-4 p-4 md:p-6">
             {children}
           </div>
+          {/* 오른쪽 아래 휠 버튼이 페이지 끝 내용을 가리지 않도록 비워 둔다. */}
+          <div aria-hidden className="h-16 shrink-0" />
         </SidebarInset>
+        <Suspense fallback={null}>
+          <UserWheel />
+        </Suspense>
       </SidebarProvider>
     </TooltipProvider>
   );
@@ -52,6 +58,11 @@ export function BackofficeLayout({ children }: LayoutProps<"/">) {
 async function UserNav() {
   const user = await getCurrentUser();
   return <SidebarNav items={[...getNavItemsFor(user)]} />;
+}
+
+async function UserWheel() {
+  const user = await getCurrentUser();
+  return <CommandWheel navItems={[...getNavItemsFor(user)]} />;
 }
 
 async function UserFooter() {

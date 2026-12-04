@@ -19,7 +19,7 @@ export function CreateReservationButton({ cafeId, date, tables }: { cafeId: stri
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <Button>
+        <Button data-wheel-action>
           <CalendarPlus />
           예약 등록
         </Button>

@@ -190,7 +190,7 @@ async function GameContent({ params }: Pick<PageProps<"/game/[bggId]">, "params"
               </dl>
             </section>
             <section className="flex items-start gap-3 rounded-lg border p-5">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
+              <MapPin className="mt-0.5 size-5 shrink-0 text-brand-orange" />
               <div>
                 <h2 className="font-bold">매장에서 직접 즐겨보세요</h2>
                 <p className="text-sm text-muted-foreground">

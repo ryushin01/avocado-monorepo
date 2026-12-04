@@ -74,6 +74,8 @@
   --hairline: #11111026;
   --rule: #11111059;
   --light: #f4f4f2;
+  /* 버튼 파스텔: 잉크 대신 옅은 회색을 채워 쨍하지 않게 한다(잉크 글자 대비 약 14:1). */
+  --pastel: #dddcd5;
 
   --background: var(--ground);
   --foreground: var(--ink);
@@ -193,6 +195,16 @@ body,
   font-weight: 600;
 }
 
+/* 아이콘·작은 주 버튼(잘린 모양이 아닌 것)도 잉크 대신 파스텔로 채운다. */
+.group\/button.bg-primary:not(.px-2\.5, .px-2) {
+  background-color: var(--pastel);
+  color: var(--ink);
+}
+
+.group\/button.bg-primary:not(.px-2\.5, .px-2):hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklch, var(--pastel), var(--ink) 8%);
+}
+
 .group\/button.bg-primary:is(.px-2\.5, .px-2) {
   --cut: 0%;
   --slice: 8px;
@@ -200,12 +212,13 @@ body,
   background-color: transparent;
   background-image: linear-gradient(
     to right,
-    var(--ink) 0,
-    var(--ink) calc(var(--cut) + var(--slice)),
+    var(--pastel) 0,
+    var(--pastel) calc(var(--cut) + var(--slice)),
     transparent calc(var(--cut) + var(--slice)),
     transparent calc(var(--cut) + var(--slice) + var(--gap)),
-    var(--ink) calc(var(--cut) + var(--slice) + var(--gap))
+    var(--pastel) calc(var(--cut) + var(--slice) + var(--gap))
   );
+  color: var(--ink);
   padding-left: calc(var(--slice) + var(--gap) + 0.75rem);
   padding-right: 0.875rem;
   transition: --cut 0.6s cubic-bezier(0.65, 0, 0.35, 1);
@@ -224,8 +237,8 @@ body,
 .group\/button.border-border:hover:not(:disabled, [aria-disabled="true"]),
 .group\/button.border-border[aria-expanded="true"],
 .group\/button.hover\:bg-muted:hover:not(:disabled, [aria-disabled="true"]) {
-  background-color: var(--ink);
-  color: var(--ground);
+  background-color: var(--pastel);
+  color: var(--ink);
 }
 
 .group\/button.bg-secondary {
@@ -264,8 +277,8 @@ body,
 
 [data-slot="tabs-trigger"][data-active],
 [data-slot="tabs-trigger"][aria-selected="true"] {
-  background: var(--ink);
-  color: var(--ground);
+  background: var(--pastel);
+  color: var(--ink);
   box-shadow: none;
 }
 

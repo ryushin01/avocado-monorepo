@@ -131,6 +131,8 @@ test.describe("키오스크", () => {
     await page.goto(`${LAUNCHER_URL}/waitlist`);
     await page.getByRole("button", { name: "대기 등록하기" }).click();
     await expect(page.getByLabel("휴대전화")).toBeVisible();
+    // 이용 현황 문구는 불러오는 동안 작은 막대로 보이므로, 문구가 나온 뒤에 찍어야 가린 자리가 늘 같다.
+    await expect(live()[0].first()).toBeVisible();
     await snap(page, "kiosk-waitlist-form", live());
   });
 });

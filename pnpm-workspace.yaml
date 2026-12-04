@@ -7,7 +7,7 @@ allowBuilds:
   core-js: false
 # 개발 도구에만 쓰이는 의존성의 보안 경고 대응
 overrides:
-  "minimatch@>=7 <11.0.1": ^11.0.1
+  "minimatch@>=7 <11.0.7": ^11.0.7
   "esbuild@<0.25.0": ^0.25.0
   # Lighthouse CI(proxy-agent → get-uri)가 끌어오는 basic-ftp의 MLSD 파싱 DoS(GHSA, 6.2.4에서 고침).
   # get-uri는 최신판도 ^5를 요구해 덮어쓴다. ftp:// 주소는 Lighthouse 측정에서 쓰지 않는다.
@@ -15,3 +15,5 @@ overrides:
   # Storybook(@storybook/react-vite → vite-plugin-react-docgen-typescript)이 끌어오는 glob의
   # AbortSignal 취소 우회(GHSA, 9.0.0~14.0.1, 14.0.2에서 고침). 개발 도구에서만 쓰인다.
   "glob@>=9 <14.0.2": ^14.0.2
+  # posthog-js가 끌어오는 DOMPurify의 SAFE_FOR_TEMPLATES 우회(GHSA-hrxw-jjj6-2g2j, 3.5.0에서 고침).
+  "dompurify@<3.5.0": ^3.5.0

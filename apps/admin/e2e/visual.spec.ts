@@ -65,7 +65,9 @@ test.describe("홍보 사이트", () => {
       ] as const) {
         await page.goto(`${WEB_URL}${path}`);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-        await snap(page, `web-${name}-${size}`);
+        // 예약 화면은 서버의 오늘 날짜로 날짜 선택지와 안내 문구가 그려지므로 날마다 달라진다. 그 자리만 가린다.
+        const today = name === "reservation" ? [page.locator("#booking-date"), page.getByText(/까지 예약할 수 있습니다/)] : [];
+        await snap(page, `web-${name}-${size}`, today);
       }
     });
   }
@@ -129,6 +131,8 @@ test.describe("키오스크", () => {
     await page.goto(`${LAUNCHER_URL}/waitlist`);
     await page.getByRole("button", { name: "대기 등록하기" }).click();
     await expect(page.getByLabel("휴대전화")).toBeVisible();
+    // 이용 현황 문구는 불러오는 동안 작은 막대로 보이므로, 문구가 나온 뒤에 찍어야 가린 자리가 늘 같다.
+    await expect(live()[0].first()).toBeVisible();
     await snap(page, "kiosk-waitlist-form", live());
   });
 });

@@ -33,7 +33,7 @@ export function AddWaitlistDialog({ cafeId }: { cafeId: string }) {
   );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" />}>
+      <DialogTrigger data-wheel-action render={<Button variant="outline" />}>
         <UserPlus />
         대기 등록
       </DialogTrigger>

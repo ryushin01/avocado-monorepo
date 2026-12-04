@@ -19,7 +19,7 @@ export function CreateGameDialog() {
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <Button>
+        <Button data-wheel-action>
           <Plus />
           게임 등록
         </Button>

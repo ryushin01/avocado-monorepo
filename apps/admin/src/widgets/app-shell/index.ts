@@ -5,6 +5,9 @@ export {
   SidebarNavSkeleton,
 } from "./ui/app-sidebar";
 export {
+  CommandWheel,
+} from "./ui/command-wheel";
+export {
   PageHeader,
 } from "./ui/page-header";
 export {

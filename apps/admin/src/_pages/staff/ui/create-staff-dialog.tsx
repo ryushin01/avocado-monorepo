@@ -19,7 +19,7 @@ export function CreateStaffDialog({ cafes }: { cafes: CafeOption[] }) {
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <Button>
+        <Button data-wheel-action>
           <UserPlus />
           직원 등록
         </Button>

@@ -58,7 +58,7 @@ export function AddInventoryDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger render={<Button />}>
+      <DialogTrigger data-wheel-action render={<Button />}>
         <Plus />
         게임 추가
       </DialogTrigger>

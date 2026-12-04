@@ -18,7 +18,7 @@ export function CreateCafeDialog() {
       open={open}
       onOpenChange={setOpen}
       trigger={
-        <Button>
+        <Button data-wheel-action>
           <Plus />
           매장 등록
         </Button>

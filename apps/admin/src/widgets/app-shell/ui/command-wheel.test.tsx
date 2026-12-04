@@ -82,6 +82,21 @@ describe("CommandWheel", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
+  it("마우스로 옮긴 강조에 키보드 초점도 따라가, 이어서 Enter를 누르면 강조한 항목을 실행한다", async () => {
+    renderWheel();
+    fireEvent.pointerDown(screen.getByRole("button", { name: "휠 메뉴 열기 (Alt+W)" }), { button: 0, pointerId: 1 });
+    await screen.findByRole("dialog");
+    await waitFor(() => expect(screen.getByRole("button", { name: "화면 이동: 보드게임" })).toHaveFocus());
+
+    const stats = screen.getByRole("button", { name: "화면 이동: 통계" });
+    fireEvent.pointerMove(stats, { pointerId: 1 });
+    expect(stats).toHaveFocus();
+
+    // Enter·Space가 만드는 클릭(detail 0)은 초점이 있는 항목에서 일어난다.
+    fireEvent.click(stats);
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/stats"));
+  });
+
   it("오른쪽 버튼으로 누르면 열지 않는다", () => {
     renderWheel();
     fireEvent.pointerDown(screen.getByRole("button", { name: "휠 메뉴 열기 (Alt+W)" }), { button: 2, pointerId: 1 });

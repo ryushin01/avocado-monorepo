@@ -174,9 +174,12 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
   }
 
   // 마우스·손가락 아래 항목을 바로 강조한다(터치는 끄는 동안 hover가 늦게 오기도 해서 이동마다 직접 본다).
+  // 키보드 초점도 함께 옮겨, 이어서 Enter를 누르면 강조한 항목이 실행되게 한다.
   const onPointerMove = useEffectEvent((event: globalThis.PointerEvent) => {
     const index = itemIndexAt(event.target);
-    if (index >= 0 && index !== active) setActive(index);
+    if (index < 0 || index === active) return;
+    setActive(index);
+    buttons.current[index]?.focus({ preventScroll: true });
   });
 
   const onPointerUp = useEffectEvent((event: globalThis.PointerEvent) => {

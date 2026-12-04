@@ -179,9 +179,16 @@ describe("대기", () => {
 });
 
 describe("예약 확인과 도착", () => {
-  // 오늘 남은 시각에만 예약할 수 있어서, 한국 시간 밤 11시 이후에는 건너뛴다.
-  const kst = new Date(Date.now() + 9 * 3_600_000);
-  it.skipIf(kst.getUTCHours() >= 23)("뒷자리로 오늘 예약을 찾고, 도착을 알리면 이름을 가려 돌려준다. 뒷자리가 틀리면 404", async () => {
+  // 오늘 남은 시각에만 예약할 수 있어서, 시계(Date만)를 한국 시간 낮 12시로 고정한다. 실제 시각에 따라 건너뛰면
+  // 밤 11시대에는 이 테스트가 빠져 커버리지가 기준선 아래로 내려간다.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T03:00:00Z"));
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("뒷자리로 오늘 예약을 찾고, 도착을 알리면 이름을 가려 돌려준다. 뒷자리가 틀리면 404", async () => {
+    const kst = new Date(Date.now() + 9 * 3_600_000);
     const input = reservationInputSchema.parse({
       name: "박도착",
       phone: "010-0000-4455",

@@ -17,7 +17,8 @@
   --card-foreground: #ffffff;
   --popover: #1e1e1e;
   --popover-foreground: #ffffff;
-  --primary: #eaeaea;
+  /* 버튼·선택 칩은 흰색 대신 따뜻한 옅은 회색 파스텔을 쓴다(검은 글자 대비 약 12:1). */
+  --primary: #d6d1c8;
   --primary-foreground: #161616;
   --secondary: #232323;
   --secondary-foreground: #ffffff;

@@ -54,7 +54,7 @@ export default function AboutPage() {
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, body }) => (
                 <li key={title} className="flex flex-col gap-2 rounded-lg border p-5">
-                  <Icon aria-hidden className="size-6 text-primary" />
+                  <Icon aria-hidden className="size-6 text-brand-orange" />
                   <h2 className="font-bold">{title}</h2>
                   <p className="text-sm text-muted-foreground">{body}</p>
                 </li>

@@ -5,10 +5,11 @@
 /* 앱 src. 앱 빌드는 저절로 찾지만, Storybook처럼 다른 폴더에서 이 CSS를 쓸 때도 홈페이지 전용 클래스(bg-page 등)를 만든다. */
 @source "../..";
 
-/* avocado의 색: 어두운 바탕 위에 흰 패널, 주황 강조색 */
+/* avocado의 색: 어두운 바탕 위에 흰 패널, 주황 강조색. 버튼은 주황을 옅게 푼 살구색 파스텔을 쓴다. */
 :root {
-  --primary: #ff5100;
-  --primary-foreground: #111111; /* 주황 바탕의 흰 글자는 대비가 3.4:1이라 기준(4.5:1)에 못 미친다. */
+  --primary: #ffbc97;
+  --primary-foreground: #111111; /* 살구색 바탕 위 검은 글자 대비 약 11:1 */
+  /* 초점 표시는 흰 패널에서도 잘 보이도록 진한 주황을 유지한다. */
   --ring: #ff5100;
   /* Fontsource 패키지(root-layout.tsx에서 가져옴)의 글꼴 이름 */
   --font-comfortaa: "Comfortaa Variable";
@@ -32,6 +33,7 @@
     "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --color-page: #111111;
   --color-brand-green: #76cc1c;
+  --color-brand-orange: #ff5100;
 }
 
 /* 주아는 굵기가 하나라, font-bold에서 브라우저가 가짜 굵기를 만들지 않게 한다. */

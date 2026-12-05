@@ -12,13 +12,7 @@ import {
 } from "@avocado/ui/components/dialog";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
 import { Textarea } from "@avocado/ui/components/textarea";
 
 import { saveReservationAction } from "../api/actions";

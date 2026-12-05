@@ -38,13 +38,7 @@ export function WaitlistActions({ entry }: { entry: WaitlistEntry }) {
         <DoorOpen />
         입장
       </Button>
-      <Button
-        size="sm"
-        variant="ghost"
-        disabled={pending}
-        onClick={() => change("left")}
-        aria-label={`${label} 이탈`}
-      >
+      <Button size="sm" variant="ghost" disabled={pending} onClick={() => change("left")} aria-label={`${label} 이탈`}>
         <LogOut />
         이탈
       </Button>

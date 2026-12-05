@@ -6,7 +6,9 @@ const tile = (page: import("@playwright/test").Page, label: string) =>
   page.getByTestId("stat-tile").filter({ hasText: label });
 
 test.describe("대시보드 (관리자)", () => {
-  test("차트의 표는 키보드 초점을 받으면 차트 위에 보여, 툴팁에만 있던 박스 수와 전체 게임 이름을 볼 수 있다", async ({ page }) => {
+  test("차트의 표는 키보드 초점을 받으면 차트 위에 보여, 툴팁에만 있던 박스 수와 전체 게임 이름을 볼 수 있다", async ({
+    page,
+  }) => {
     await page.goto("/");
     const region = page.getByRole("region", { name: "유형별 보유 현황 표" });
     // 평소에는 화면에 보이지 않는다(화면 낭독기만 읽음).
@@ -38,12 +40,8 @@ test.describe("대시보드 (관리자)", () => {
     await expect(chartTable.getByRole("row")).toHaveCount(8); // 헤더 + 7개 유형
 
     // 새 차트들도 같은 데이터를 표로 제공한다.
-    await expect(
-      page.getByRole("table", { name: "인원수별 플레이 가능 게임" }).getByRole("row"),
-    ).toHaveCount(9); // 헤더 + 1명~8명 이상
-    await expect(
-      page.getByRole("table", { name: "플레이 시간별 게임" }).getByRole("row"),
-    ).toHaveCount(6); // 헤더 + 5개 구간
+    await expect(page.getByRole("table", { name: "인원수별 플레이 가능 게임" }).getByRole("row")).toHaveCount(9); // 헤더 + 1명~8명 이상
+    await expect(page.getByRole("table", { name: "플레이 시간별 게임" }).getByRole("row")).toHaveCount(6); // 헤더 + 5개 구간
     await expect(page.getByText("매장별 재고 상태")).toBeVisible();
 
     const cafeTable = page.getByRole("table").filter({ hasText: "매장" }).last();
@@ -59,9 +57,7 @@ test.describe("대시보드 (관리자)", () => {
 test.describe("인기 게임 순위", () => {
   /** 순위 표(화면 낭독기용)에서 [순위, 이용 횟수] 목록을 읽는다. */
   async function readRanking(page: import("@playwright/test").Page, label: string) {
-    const rows = page
-      .getByRole("table", { name: `${label} 인기 게임 순위` })
-      .locator("tbody tr");
+    const rows = page.getByRole("table", { name: `${label} 인기 게임 순위` }).locator("tbody tr");
     await expect(rows).toHaveCount(10);
     return Promise.all(
       (await rows.all()).map(async (row) => {
@@ -74,10 +70,7 @@ test.describe("인기 게임 순위", () => {
   test("주간 1~10위를 보여주고, 탭으로 월간을 본다", async ({ page }) => {
     await page.goto("/");
     const tabs = page.getByRole("tablist", { name: "기간" });
-    await expect(tabs.getByRole("tab", { name: "주간" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(tabs.getByRole("tab", { name: "주간" })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByText(/^최근 7일 · /)).toBeVisible();
 
     const week = await readRanking(page, "주간");
@@ -117,9 +110,7 @@ test.describe("대시보드 (스태프)", () => {
     await expect(page.getByText("매장별 현황")).toHaveCount(0);
 
     const games = Number((await tile(page, "보유 게임").textContent())?.match(/(\d+)종/)?.[1]);
-    const maintenance = Number(
-      (await tile(page, "점검 중").textContent())?.match(/(\d+)종/)?.[1],
-    );
+    const maintenance = Number((await tile(page, "점검 중").textContent())?.match(/(\d+)종/)?.[1]);
 
     await page.goto("/inventory");
     expect(await totalFrom(page, /^보유 \d+종$/)).toBe(games);

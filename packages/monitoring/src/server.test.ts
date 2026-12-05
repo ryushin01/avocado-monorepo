@@ -58,11 +58,21 @@ describe("registerServerMonitoring", () => {
     const onRequestError = createRequestErrorHandler("admin");
     const error = new Error("boom");
     const request = { path: "/reservations?phone4=1234", method: "GET", headers: {} };
-    const context = { routerKind: "App Router" as const, routePath: "/reservations", routeType: "render" as const, renderSource: "react-server-components" as const, revalidateReason: undefined, renderType: "dynamic" as const };
+    const context = {
+      routerKind: "App Router" as const,
+      routePath: "/reservations",
+      routeType: "render" as const,
+      renderSource: "react-server-components" as const,
+      revalidateReason: undefined,
+      renderType: "dynamic" as const,
+    };
     onRequestError(error, request, context);
     expect(sentry.captureRequestError).toHaveBeenCalledWith(error, request, context);
     expect(sentry.captureException).not.toHaveBeenCalled();
     // 로그에는 쿼리 문자열을 남기지 않는다(logRequestError).
-    expect(JSON.parse(vi.mocked(console.error).mock.calls[0][0] as string)).toMatchObject({ event: "request_error", path: "/reservations" });
+    expect(JSON.parse(vi.mocked(console.error).mock.calls[0][0] as string)).toMatchObject({
+      event: "request_error",
+      path: "/reservations",
+    });
   });
 });

@@ -39,5 +39,4 @@ const TRANSITIONS: Record<WaitlistStatus, readonly WaitlistStatus[]> = {
   left: [],
 };
 
-export const canChangeWaitlist = (from: WaitlistStatus, to: WaitlistStatus) =>
-  TRANSITIONS[from].includes(to);
+export const canChangeWaitlist = (from: WaitlistStatus, to: WaitlistStatus) => TRANSITIONS[from].includes(to);

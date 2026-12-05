@@ -30,15 +30,7 @@ const stepOf = (count: number, max: number) =>
  * 칸을 옮긴다(칸마다 Tab을 누르지 않아도 된다). 칸마다 "월요일 14시 12회" 같은 이름이 있어
  * 화면 낭독기도 같은 내용을 읽고, 마우스를 올리거나 초점을 주면 툴팁으로 횟수를 보여준다.
  */
-export function UsageHeatmap({
-  hours,
-  cells,
-  max,
-}: {
-  hours: number[];
-  cells: HeatmapCell[];
-  max: number;
-}) {
+export function UsageHeatmap({ hours, cells, max }: { hours: number[]; cells: HeatmapCell[]; max: number }) {
   const counts = new Map(cells.map((c) => [`${c.weekday}:${c.hour}`, c.count]));
   const countOf = (weekday: number, hour: number) => counts.get(`${weekday}:${hour}`) ?? 0;
 
@@ -86,11 +78,7 @@ export function UsageHeatmap({
               <span className="sr-only">요일</span>
             </span>
             {hours.map((h) => (
-              <span
-                key={h}
-                role="columnheader"
-                className="pb-1 text-center text-xs text-muted-foreground tabular-nums"
-              >
+              <span key={h} role="columnheader" className="pb-1 text-center text-xs text-muted-foreground tabular-nums">
                 {h}시
               </span>
             ))}
@@ -138,9 +126,7 @@ export function UsageHeatmap({
         ))}
         많음 · 가장 많은 칸 {max}회
       </div>
-      <p className="sr-only">
-        표 안에서는 화살표 키로 칸을 옮깁니다. 가장 많은 칸은 {max}회입니다.
-      </p>
+      <p className="sr-only">표 안에서는 화살표 키로 칸을 옮깁니다. 가장 많은 칸은 {max}회입니다.</p>
     </div>
   );
 }

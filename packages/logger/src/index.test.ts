@@ -20,7 +20,7 @@ function lastLog() {
 
 describe("redactSecrets", () => {
   it("쿼리 값(params)을 지운다", () => {
-    expect(redactSecrets('Failed query: select 1\nparams: 01012345678,김철수')).toBe(
+    expect(redactSecrets("Failed query: select 1\nparams: 01012345678,김철수")).toBe(
       "Failed query: select 1\nparams: [생략]",
     );
   });
@@ -81,7 +81,10 @@ describe("logError", () => {
     const reports: Parameters<ErrorReporter>[0][] = [];
     reportErrorsTo((report) => reports.push(report));
     try {
-      logError("admin", "audit_write_failed", { action: "cafe.update", error: new Error("Failed query: x\nparams: 01012345678") });
+      logError("admin", "audit_write_failed", {
+        action: "cafe.update",
+        error: new Error("Failed query: x\nparams: 01012345678"),
+      });
       logError("launcher", "launcher_config_missing", { missing: ["KIOSK_API_TOKEN"] });
     } finally {
       reportErrorsTo(undefined);
@@ -139,6 +142,11 @@ describe("logInfo", () => {
   it("운영 기록을 한 줄 JSON으로 표준 출력에 남긴다", () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {});
     logInfo("admin", "retention_pruned", { reservations: 3 });
-    expect(JSON.parse(info.mock.calls[0][0] as string)).toMatchObject({ level: "info", service: "admin", event: "retention_pruned", reservations: 3 });
+    expect(JSON.parse(info.mock.calls[0][0] as string)).toMatchObject({
+      level: "info",
+      service: "admin",
+      event: "retention_pruned",
+      reservations: 3,
+    });
   });
 });

@@ -27,7 +27,8 @@ export function kstDayRange(date: string) {
 }
 
 /** 한국 날짜에서 days일 뒤(앞)의 한국 날짜 */
-export const addKstDays = (date: string, days: number) => toKstDate(addDays(kstMidnight(date), days, { in: inKst }).getTime());
+export const addKstDays = (date: string, days: number) =>
+  toKstDate(addDays(kstMidnight(date), days, { in: inKst }).getTime());
 
 /** 시각 → 한국 날짜 YYYY-MM-DD */
 export function toKstDate(time: number) {
@@ -42,5 +43,4 @@ export const kstIso = (date: string, time: string) =>
 export const toKstTime = (time: string | number) => format(time, "HH:mm", { in: inKst });
 
 /** 두 시각 사이의 분 (내림, 음수는 0) */
-export const minutesBetween = (from: string, to: string | number) =>
-  Math.max(0, differenceInMinutes(to, from));
+export const minutesBetween = (from: string, to: string | number) => Math.max(0, differenceInMinutes(to, from));

@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  WHEEL_STEP_DELTA,
-  accumulateWheel,
-  isWheelShortcut,
-  itemPosition,
-  keyStep,
-  wrapIndex,
-} from "./wheel";
+import { WHEEL_STEP_DELTA, accumulateWheel, isWheelShortcut, itemPosition, keyStep, wrapIndex } from "./wheel";
 
 describe("wrapIndex", () => {
   it("끝을 넘으면 처음으로, 처음 앞이면 끝으로 돈다", () => {

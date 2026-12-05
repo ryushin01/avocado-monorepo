@@ -36,8 +36,11 @@ const entry = { id: "w_1", number: 7, maskedName: "이*", partySize: 2, status: 
 describe("홍보 사이트 ↔ 백오피스 온라인 예약 API", () => {
   it("약속한 응답을 받는다", () => {
     expect(
-      BookingOptionsSchema.parse({ cafes: [{ id: "c_a", name: "강남점", region: "서울" }], dates: ["2026-11-27"], maxPartySize: 8 })
-        .cafes[0].name,
+      BookingOptionsSchema.parse({
+        cafes: [{ id: "c_a", name: "강남점", region: "서울" }],
+        dates: ["2026-11-27"],
+        maxPartySize: 8,
+      }).cafes[0].name,
     ).toBe("강남점");
     expect(
       BookingAvailabilitySchema.parse({
@@ -65,21 +68,37 @@ describe("홍보 사이트 ↔ 백오피스 온라인 예약 API", () => {
 describe("키오스크 ↔ 백오피스 키오스크 API", () => {
   it("약속한 응답을 받는다", () => {
     expect(
-      KioskCafeGamesSchema.parse({ cafe: { id: "c_a", name: "강남점" }, games: [game], generatedAt: "2026-11-27T00:00:00Z" })
-        .games[0].availability,
+      KioskCafeGamesSchema.parse({
+        cafe: { id: "c_a", name: "강남점" },
+        games: [game],
+        generatedAt: "2026-11-27T00:00:00Z",
+      }).games[0].availability,
     ).toBe("available");
-    expect(KioskReservationLookupSchema.parse({ reservations: [reservation] }).reservations[0].maskedName).toBe("김*수");
-    expect(KioskCheckInResultSchema.parse({ reservation: { ...reservation, arrived: true } }).reservation.arrived).toBe(true);
+    expect(KioskReservationLookupSchema.parse({ reservations: [reservation] }).reservations[0].maskedName).toBe(
+      "김*수",
+    );
+    expect(KioskCheckInResultSchema.parse({ reservation: { ...reservation, arrived: true } }).reservation.arrived).toBe(
+      true,
+    );
     expect(KioskWaitlistStatusSchema.parse({ waitingTeams: 3, mine: [entry] }).mine[0].number).toBe(7);
     expect(KioskWaitlistJoinResultSchema.parse({ entry }).entry.ahead).toBe(1);
-    expect(KioskApiErrorSchema.parse({ message: "입력을 확인해주세요.", fieldErrors: { phone: ["형식"] } }).fieldErrors?.phone).toEqual([
-      "형식",
-    ]);
+    expect(
+      KioskApiErrorSchema.parse({ message: "입력을 확인해주세요.", fieldErrors: { phone: ["형식"] } }).fieldErrors
+        ?.phone,
+    ).toEqual(["형식"]);
   });
 
   it("모르는 상태·유형이나 전화번호가 든 응답의 빠진 칸은 거른다", () => {
-    expect(KioskCafeGamesSchema.safeParse({ cafe: { id: "c_a", name: "강남점" }, games: [{ ...game, difficulty: "insane" }], generatedAt: "" }).success).toBe(false);
-    expect(KioskReservationLookupSchema.safeParse({ reservations: [{ ...reservation, status: "seated" }] }).success).toBe(false);
+    expect(
+      KioskCafeGamesSchema.safeParse({
+        cafe: { id: "c_a", name: "강남점" },
+        games: [{ ...game, difficulty: "insane" }],
+        generatedAt: "",
+      }).success,
+    ).toBe(false);
+    expect(
+      KioskReservationLookupSchema.safeParse({ reservations: [{ ...reservation, status: "seated" }] }).success,
+    ).toBe(false);
     expect(KioskWaitlistStatusSchema.safeParse({ waitingTeams: "3", mine: [] }).success).toBe(false);
   });
 });

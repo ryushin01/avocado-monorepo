@@ -5,13 +5,7 @@ import { useCallback } from "react";
 import { fetchPlayHistoryAction } from "../api/actions";
 import { GameThumbnail } from "@/entities/game";
 import { InfiniteList } from "@/shared/ui/infinite-list";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import { formatPlayMeta } from "@/entities/play";
 import { formatDateTime, formatMinutes } from "@/shared/lib/format";
 import { minutesBetween } from "@/shared/lib/kst-time";
@@ -49,12 +43,9 @@ export function PlayHistoryInfiniteList({
           <ItemContent className="min-w-0">
             <ItemTitle className="truncate">{play.game.name}</ItemTitle>
             <ItemDescription>
-              {formatPlayMeta(play)} ·{" "}
-              {formatMinutes(minutesBetween(play.startedAt, play.returnedAt!))}
+              {formatPlayMeta(play)} · {formatMinutes(minutesBetween(play.startedAt, play.returnedAt!))}
             </ItemDescription>
-            <p className="text-xs text-muted-foreground tabular-nums">
-              {formatDateTime(play.startedAt)}
-            </p>
+            <p className="text-xs text-muted-foreground tabular-nums">{formatDateTime(play.startedAt)}</p>
           </ItemContent>
         </Item>
       )}

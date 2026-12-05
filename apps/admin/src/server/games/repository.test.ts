@@ -30,12 +30,8 @@ describe("GameRepository (카탈로그)", () => {
   it("한글·영문 이름(부분 일치), 카테고리(포함)로 필터하고 이름순 정렬한다", async () => {
     const repo = createGameRepository(await catalogDb());
 
-    expect((await repo.list({ q: "카탄" })).items.map((g) => g.name)).toEqual([
-      "카탄: 도시와 기사",
-    ]);
-    expect((await repo.list({ q: "gloom" })).items.map((g) => g.name)).toEqual([
-      "글룸헤이븐",
-    ]);
+    expect((await repo.list({ q: "카탄" })).items.map((g) => g.name)).toEqual(["카탄: 도시와 기사"]);
+    expect((await repo.list({ q: "gloom" })).items.map((g) => g.name)).toEqual(["글룸헤이븐"]);
 
     const { items: party } = await repo.list({ category: "party" });
     expect(party.length).toBeGreaterThan(0);
@@ -66,13 +62,11 @@ describe("GameRepository (카탈로그)", () => {
     const repo = createGameRepository(db);
     const owned = await repo.create(input({ name: "가" }));
     await repo.create(input({ name: "나" }));
-    await db.insert(inventoryItems).values(
-      [
+    await db.insert(inventoryItems).values([
       { cafeId: "a", gameId: owned.id, quantity: 2, status: "available", updatedAt: new Date() },
       { cafeId: "b", gameId: owned.id, quantity: 3, status: "retired", updatedAt: new Date() },
       { cafeId: "z", gameId: owned.id, quantity: 9, status: "available", updatedAt: new Date() },
-      ],
-    );
+    ]);
 
     const { items } = await repo.list();
     expect(items.map((g) => [g.name, g.holding])).toEqual([

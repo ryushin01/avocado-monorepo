@@ -76,14 +76,30 @@ export function Keypad({
       </p>
       <div className="grid grid-cols-3 gap-3" role="group" aria-labelledby={labelId}>
         {KEYS.map((k) => (
-          <Button key={k} variant="outline" className={cn(kioskOutlineButton, "h-16 text-2xl")} disabled={disabled} onClick={() => press(k)}>
+          <Button
+            key={k}
+            variant="outline"
+            className={cn(kioskOutlineButton, "h-16 text-2xl")}
+            disabled={disabled}
+            onClick={() => press(k)}
+          >
             {k}
           </Button>
         ))}
-        <Button variant="ghost" className="h-16 rounded-[5px] text-base font-normal" disabled={disabled} onClick={() => press("clear")}>
+        <Button
+          variant="ghost"
+          className="h-16 rounded-[5px] text-base font-normal"
+          disabled={disabled}
+          onClick={() => press("clear")}
+        >
           지우기
         </Button>
-        <Button variant="outline" className={cn(kioskOutlineButton, "h-16 text-2xl")} disabled={disabled} onClick={() => press("0")}>
+        <Button
+          variant="outline"
+          className={cn(kioskOutlineButton, "h-16 text-2xl")}
+          disabled={disabled}
+          onClick={() => press("0")}
+        >
           0
         </Button>
         <Button

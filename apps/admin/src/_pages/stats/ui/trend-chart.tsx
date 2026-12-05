@@ -2,12 +2,7 @@
 
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@avocado/ui/components/chart";
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@avocado/ui/components/chart";
 
 import type { DailyPoint } from "@/entities/stat";
 
@@ -32,10 +27,7 @@ export function TrendChart({ data, period }: { data: DailyPoint[]; period: numbe
           {config.current.label}
         </li>
         <li className="flex items-center gap-2 text-muted-foreground">
-          <span
-            className="h-0 w-5 border-t-2 border-dashed border-[var(--trend-previous)]"
-            aria-hidden
-          />
+          <span className="h-0 w-5 border-t-2 border-dashed border-[var(--trend-previous)]" aria-hidden />
           {config.previous.label}
         </li>
       </ul>
@@ -58,9 +50,7 @@ export function TrendChart({ data, period }: { data: DailyPoint[]; period: numbe
                 labelFormatter={(value) => formatShortDate(String(value))}
                 formatter={(value, name) => (
                   <span className="flex w-full justify-between gap-4">
-                    <span className="text-muted-foreground">
-                      {config[name as keyof typeof config].label}
-                    </span>
+                    <span className="text-muted-foreground">{config[name as keyof typeof config].label}</span>
                     <span className="font-medium tabular-nums text-foreground">{String(value)}회</span>
                   </span>
                 )}

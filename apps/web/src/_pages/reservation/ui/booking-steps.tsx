@@ -6,7 +6,11 @@ import { BookingSearch } from "./booking-search";
 import { BookingUnavailable } from "./booking-unavailable";
 
 /** 예약 단계. 선택지와 빈 시각은 요청마다 백오피스에서 받는다. */
-export async function BookingSteps({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export async function BookingSteps({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const [params, options] = await Promise.all([searchParams, fetchBookingOptions()]);
   if (!options.ok) return <BookingUnavailable reason={options.reason} />;
   if (options.data.cafes.length === 0 || options.data.dates.length === 0) return <BookingUnavailable reason="off" />;

@@ -5,7 +5,13 @@ import { AlertMessage } from "./alert-message";
 const meta = {
   title: "키오스크/AlertMessage",
   component: AlertMessage,
-  decorators: [(Story) => <div className="w-96"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-96">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof AlertMessage>;
 
 export default meta;

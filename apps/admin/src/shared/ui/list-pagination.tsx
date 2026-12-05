@@ -29,11 +29,7 @@ export function ListPagination({
       <PaginationContent>
         {page > 1 && (
           <PaginationItem>
-            <PaginationPrevious
-              href={href(page - 1)}
-              text="이전"
-              aria-label="이전 페이지"
-            />
+            <PaginationPrevious href={href(page - 1)} text="이전" aria-label="이전 페이지" />
           </PaginationItem>
         )}
         {getPageWindow(page, pageCount).map((item, i) =>
@@ -53,11 +49,7 @@ export function ListPagination({
         )}
         {page < pageCount && (
           <PaginationItem>
-            <PaginationNext
-              href={href(page + 1)}
-              text="다음"
-              aria-label="다음 페이지"
-            />
+            <PaginationNext href={href(page + 1)} text="다음" aria-label="다음 페이지" />
           </PaginationItem>
         )}
       </PaginationContent>

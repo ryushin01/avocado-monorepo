@@ -19,9 +19,7 @@ export function parseKioskFilter(params: Record<string, string | string[] | unde
   const category = first(params.category);
   return {
     players: (PLAYER_OPTIONS as readonly number[]).includes(players) ? players : undefined,
-    category: (GAME_CATEGORIES as readonly string[]).includes(category ?? "")
-      ? (category as GameCategory)
-      : undefined,
+    category: (GAME_CATEGORIES as readonly string[]).includes(category ?? "") ? (category as GameCategory) : undefined,
     availableOnly: first(params.available) === "1",
   };
 }
@@ -33,9 +31,7 @@ export function filterKioskGames(games: KioskGame[], filter: KioskFilter) {
     .filter((g) => {
       if (filter.players !== undefined) {
         const fits =
-          filter.players === 8
-            ? g.maxPlayers >= 8
-            : g.minPlayers <= filter.players && filter.players <= g.maxPlayers;
+          filter.players === 8 ? g.maxPlayers >= 8 : g.minPlayers <= filter.players && filter.players <= g.maxPlayers;
         if (!fits) return false;
       }
       if (filter.category && !g.categories.includes(filter.category)) return false;

@@ -29,11 +29,7 @@ export type PageWindowItem = number | "ellipsis";
  * 페이지 번호 목록. 처음·끝 페이지와 현재 페이지 앞뒤 siblings개를 보여주고
  * 사이는 말줄임으로 채운다. 예) 10쪽 중 5쪽 → 1 … 4 5 6 … 10
  */
-export function getPageWindow(
-  page: number,
-  pageCount: number,
-  siblings = 1,
-): PageWindowItem[] {
+export function getPageWindow(page: number, pageCount: number, siblings = 1): PageWindowItem[] {
   // 처음·끝·현재·앞뒤·말줄임 2개를 다 보여줘도 모자라지 않으면 전부 나열한다.
   if (pageCount <= 5 + siblings * 2) {
     return Array.from({ length: pageCount }, (_, i) => i + 1);
@@ -57,11 +53,7 @@ export function getPageWindow(
 }
 
 /** 검색 조건을 유지한 채 해당 페이지로 가는 링크. 빈 값과 1페이지는 생략한다. */
-export function buildListHref(
-  path: string,
-  params: Record<string, string | undefined>,
-  page = 1,
-) {
+export function buildListHref(path: string, params: Record<string, string | undefined>, page = 1) {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value) search.set(key, value);

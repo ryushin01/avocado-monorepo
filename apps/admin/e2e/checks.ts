@@ -27,9 +27,20 @@ export async function blockExternal(context: BrowserContext) {
  */
 export async function expectNoViolations(
   page: Page,
-  { ignoreContrast = false, include, disableRules = [] }: { ignoreContrast?: boolean; include?: string; disableRules?: string[] } = {},
+  {
+    ignoreContrast = false,
+    include,
+    disableRules = [],
+  }: { ignoreContrast?: boolean; include?: string; disableRules?: string[] } = {},
 ) {
-  const axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]);
+  const axe = new AxeBuilder({ page }).withTags([
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice",
+  ]);
   if (include) axe.include(include);
   const disabled = ignoreContrast ? ["color-contrast", ...disableRules] : disableRules;
   if (disabled.length > 0) axe.disableRules(disabled);

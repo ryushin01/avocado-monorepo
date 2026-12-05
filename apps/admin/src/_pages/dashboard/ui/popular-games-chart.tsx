@@ -3,19 +3,8 @@
 import { Trophy } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts";
 
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@avocado/ui/components/chart";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@avocado/ui/components/empty";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@avocado/ui/components/chart";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@avocado/ui/components/empty";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@avocado/ui/components/tabs";
 import {
   POPULARITY_PERIOD_DAYS,
@@ -37,26 +26,11 @@ const chartConfig = {
 const NAME_MAX = 14;
 
 /** 축 이름표: "1. 게임 이름". 길면 줄이고, 전체 이름은 툴팁과 표에서 보여준다. */
-function RankTick({
-  x = 0,
-  y = 0,
-  payload,
-}: {
-  x?: number;
-  y?: number;
-  payload?: { value: string };
-}) {
+function RankTick({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value: string } }) {
   const text = payload?.value ?? "";
   const short = text.length > NAME_MAX ? `${text.slice(0, NAME_MAX - 1)}…` : text;
   return (
-    <text
-      x={x}
-      y={y}
-      dy={4}
-      textAnchor="end"
-      fontSize={12}
-      className="fill-muted-foreground"
-    >
+    <text x={x} y={y} dy={4} textAnchor="end" fontSize={12} className="fill-muted-foreground">
       <title>{text}</title>
       {short}
     </text>
@@ -118,15 +92,10 @@ function RankingChart({ ranking }: { ranking: PopularityRanking }) {
             content={
               <ChartTooltipContent
                 hideIndicator
-                labelFormatter={(_label, payload) =>
-                  (payload?.[0]?.payload as { label?: string } | undefined)?.label
-                }
+                labelFormatter={(_label, payload) => (payload?.[0]?.payload as { label?: string } | undefined)?.label}
                 formatter={(value) => (
                   <span>
-                    {label} 이용{" "}
-                    <span className="font-medium tabular-nums text-foreground">
-                      {String(value)}회
-                    </span>
+                    {label} 이용 <span className="font-medium tabular-nums text-foreground">{String(value)}회</span>
                   </span>
                 )}
               />
@@ -197,8 +166,8 @@ export function PopularGamesChart({
         return (
           <TabsContent key={period} value={period} className="flex flex-col gap-2">
             <p className="text-xs text-muted-foreground">
-              최근 {POPULARITY_PERIOD_DAYS[period]}일 · {formatMonthDay(ranking.from)} ~{" "}
-              {formatMonthDay(ranking.to)} · 이용 횟수 기준
+              최근 {POPULARITY_PERIOD_DAYS[period]}일 · {formatMonthDay(ranking.from)} ~ {formatMonthDay(ranking.to)} ·
+              이용 횟수 기준
             </p>
             <RankingChart ranking={ranking} />
           </TabsContent>

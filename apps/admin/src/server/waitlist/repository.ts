@@ -8,11 +8,7 @@ import { phoneLast4 } from "@/entities/guest";
 import { startOfKstDay } from "@/shared/lib/kst-time";
 
 import { canChangeWaitlist, type WaitlistInput } from "@/entities/waitlist";
-import {
-  ACTIVE_WAITLIST_STATUSES,
-  type WaitlistEntry,
-  type WaitlistStatus,
-} from "@/entities/waitlist";
+import { ACTIVE_WAITLIST_STATUSES, type WaitlistEntry, type WaitlistStatus } from "@/entities/waitlist";
 
 /**
  * - not-found: 그 매장에 없는 대기
@@ -22,13 +18,7 @@ import {
  * - invalid-transition: 그 상태로 바꿀 수 없음 (예: 호출함 → 대기 중)
  * - changed: 확인하는 사이 다른 직원이 먼저 상태를 바꿈 (다시 보고 처리)
  */
-export type WaitlistError =
-  | "not-found"
-  | "closed-cafe"
-  | "duplicate"
-  | "finished"
-  | "invalid-transition"
-  | "changed";
+export type WaitlistError = "not-found" | "closed-cafe" | "duplicate" | "finished" | "invalid-transition" | "changed";
 
 /** 키오스크에 보여줄 내 대기: 앞에 남은 팀 수와 함께 */
 export type WaitlistPosition = WaitlistEntry & { ahead: number };
@@ -38,12 +28,7 @@ export interface WaitlistRepository {
   /** 오늘(한국 날짜) 그 매장의 대기 전부, 등록순 */
   listToday(cafeId: string, now: Date): Promise<WaitlistEntry[]>;
   add(cafeId: string, input: WaitlistInput, now: Date): Promise<WaitlistPosition | WaitlistError>;
-  setStatus(
-    cafeId: string,
-    id: string,
-    status: WaitlistStatus,
-    now: Date,
-  ): Promise<WaitlistEntry | WaitlistError>;
+  setStatus(cafeId: string, id: string, status: WaitlistStatus, now: Date): Promise<WaitlistEntry | WaitlistError>;
   /** 키오스크: 줄에 있는 팀 수 */
   countActive(cafeId: string): Promise<number>;
   /** 키오스크: 전화번호 뒷자리로 내 순서 찾기 */

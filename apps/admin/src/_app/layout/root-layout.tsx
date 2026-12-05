@@ -17,10 +17,7 @@ export const metadata: Metadata = {
 
 export function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="ko"
-      className="h-full antialiased"
-    >
+    <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <SkipLink />
         <SidebarWidthScript />

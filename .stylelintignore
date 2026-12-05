@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.turbo/
+coverage/
+build/
+out/
+.lighthouseci/
+storybook-static/
+playwright-report/
+test-results/
+.impeccable/
+.playwright-mcp/

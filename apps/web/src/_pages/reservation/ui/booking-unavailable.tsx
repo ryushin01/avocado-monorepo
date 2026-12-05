@@ -3,7 +3,13 @@ import { Phone } from "lucide-react";
 import { STORES } from "@/shared/config";
 
 /** 온라인 예약을 열지 않았거나 예약 서버에 닿지 않을 때. 매장 전화번호로 안내한다. */
-export function BookingUnavailable({ reason, message }: { reason: "off" | "unreachable" | "rejected"; message?: string }) {
+export function BookingUnavailable({
+  reason,
+  message,
+}: {
+  reason: "off" | "unreachable" | "rejected";
+  message?: string;
+}) {
   const lead =
     message ??
     (reason === "unreachable"

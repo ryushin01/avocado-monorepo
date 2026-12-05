@@ -36,6 +36,8 @@ describe("시드 예약", () => {
   });
 
   it("같은 시각이면 매번 같은 예약을 만든다", () => {
-    expect(createSeedReservations(SEED_CAFES, night, tables)).toEqual(createSeedReservations(SEED_CAFES, night, tables));
+    expect(createSeedReservations(SEED_CAFES, night, tables)).toEqual(
+      createSeedReservations(SEED_CAFES, night, tables),
+    );
   });
 });

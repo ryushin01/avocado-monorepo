@@ -1,12 +1,6 @@
 import { SearchX } from "lucide-react";
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@avocado/ui/components/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@avocado/ui/components/empty";
 import { Skeleton } from "@avocado/ui/components/skeleton";
 
 export function ListEmpty({

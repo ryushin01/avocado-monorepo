@@ -6,13 +6,7 @@ import { useRef, type FormEvent } from "react";
 
 import { Button } from "@avocado/ui/components/button";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
 import { GAME_CATEGORIES, GAME_CATEGORY_LABELS } from "@/entities/game";
 import { INVENTORY_STATUSES, INVENTORY_STATUS_LABELS } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
@@ -48,12 +42,7 @@ function FilterSelect({
   onChange: () => void;
 }) {
   return (
-    <Select
-      name={name}
-      items={items}
-      defaultValue={defaultValue}
-      onValueChange={() => onChange()}
-    >
+    <Select name={name} items={items} defaultValue={defaultValue} onValueChange={() => onChange()}>
       <SelectTrigger aria-label={label} className="w-full sm:w-40">
         <SelectValue />
       </SelectTrigger>
@@ -127,8 +116,7 @@ export function ListToolbar({
       className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center"
     >
       {Object.entries(hidden ?? {}).map(
-        ([name, value]) =>
-          value && <input key={name} type="hidden" name={name} value={value} />,
+        ([name, value]) => value && <input key={name} type="hidden" name={name} value={value} />,
       )}
       {cafes && cafes.length > 0 && (
         <FilterSelect

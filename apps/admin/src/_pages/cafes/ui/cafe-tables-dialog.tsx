@@ -6,23 +6,10 @@ import { toast } from "sonner";
 
 import { Badge } from "@avocado/ui/components/badge";
 import { Button } from "@avocado/ui/components/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@avocado/ui/components/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@avocado/ui/components/dialog";
 import { Field, FieldError, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
 
 import { addCafeTableAction, listCafeTablesAction, setCafeTableActiveAction } from "../api/actions";
 import { TABLE_SEATS_MAX, type CafeTable } from "@/entities/cafe";
@@ -113,7 +100,10 @@ export function CafeTablesDialog({
                 onChange={(e) => setLabel(e.target.value)}
                 {...fieldA11y(LABEL_ID, invalid("label"))}
               />
-              <FieldError id={errorIdOf(LABEL_ID)} errors={invalid("label") ? [{ message: error?.message }] : undefined} />
+              <FieldError
+                id={errorIdOf(LABEL_ID)}
+                errors={invalid("label") ? [{ message: error?.message }] : undefined}
+              />
             </Field>
             <Field data-invalid={invalid("seats")}>
               <FieldLabel htmlFor={SEATS_ID}>좌석</FieldLabel>
@@ -128,7 +118,10 @@ export function CafeTablesDialog({
                 onChange={(e) => setSeats(e.target.value)}
                 {...fieldA11y(SEATS_ID, invalid("seats"))}
               />
-              <FieldError id={errorIdOf(SEATS_ID)} errors={invalid("seats") ? [{ message: error?.message }] : undefined} />
+              <FieldError
+                id={errorIdOf(SEATS_ID)}
+                errors={invalid("seats") ? [{ message: error?.message }] : undefined}
+              />
             </Field>
           </div>
           <Button type="submit" className="self-end" disabled={pending || label.trim() === ""}>
@@ -140,7 +133,9 @@ export function CafeTablesDialog({
         {tables === null ? (
           <p className="text-sm text-muted-foreground">불러오는 중…</p>
         ) : tables.length === 0 ? (
-          <p className="text-sm text-muted-foreground">등록한 테이블이 없습니다. 테이블이 없으면 예약을 자동 배정할 수 없습니다.</p>
+          <p className="text-sm text-muted-foreground">
+            등록한 테이블이 없습니다. 테이블이 없으면 예약을 자동 배정할 수 없습니다.
+          </p>
         ) : (
           <>
             <p className="text-sm text-muted-foreground tabular-nums">

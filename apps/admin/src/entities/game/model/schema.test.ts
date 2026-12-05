@@ -36,22 +36,18 @@ describe("gameInputSchema", () => {
   });
 
   it("여러 카테고리를 받는다", () => {
-    expect(
-      gameInputSchema.parse({ ...valid, categories: ["strategy", "thematic"] })
-        .categories,
-    ).toEqual(["strategy", "thematic"]);
+    expect(gameInputSchema.parse({ ...valid, categories: ["strategy", "thematic"] }).categories).toEqual([
+      "strategy",
+      "thematic",
+    ]);
   });
 
   it("빈 이름과 카테고리 미선택을 거부한다", () => {
-    expect(
-      errorPaths({ ...valid, name: "   ", categories: undefined }),
-    ).toEqual(["categories", "name"]);
+    expect(errorPaths({ ...valid, name: "   ", categories: undefined })).toEqual(["categories", "name"]);
   });
 
   it("최대값이 최소값보다 작으면 최대값 필드에 오류를 낸다", () => {
-    expect(
-      errorPaths({ ...valid, minPlayers: "5", playTimeMin: "120" }),
-    ).toEqual(["maxPlayers", "playTimeMax"]);
+    expect(errorPaths({ ...valid, minPlayers: "5", playTimeMin: "120" })).toEqual(["maxPlayers", "playTimeMax"]);
   });
 
   it("알 수 없는 카테고리, 0 이하 인원, http(s)가 아닌 이미지 주소를 거부한다", () => {
@@ -68,9 +64,10 @@ describe("gameInputSchema", () => {
 
 describe("parseGameListFilter", () => {
   it("유효한 값만 필터로 남긴다", () => {
-    expect(
-      parseGameListFilter({ q: " 카 ", category: "all", status: "available" }),
-    ).toEqual({ q: "카", category: undefined });
+    expect(parseGameListFilter({ q: " 카 ", category: "all", status: "available" })).toEqual({
+      q: "카",
+      category: undefined,
+    });
   });
 
   it("배열 파라미터는 첫 값을 쓴다", () => {

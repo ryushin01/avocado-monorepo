@@ -1,3 +1,1 @@
-export {
-  default as ReservationsPage,
-} from "./ui/reservations-page";
+export { default as ReservationsPage } from "./ui/reservations-page";

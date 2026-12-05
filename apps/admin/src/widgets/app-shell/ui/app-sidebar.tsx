@@ -50,9 +50,7 @@ export function AppSidebar({ nav, footer }: { nav: ReactNode; footer: ReactNode 
                   <span lang="en" className="truncate text-[1.375rem] font-semibold tracking-tight uppercase">
                     Avocado
                   </span>
-                  <span className="mt-1 truncate font-mono text-xs text-muted-foreground">
-                    보드게임 카페 백오피스
-                  </span>
+                  <span className="mt-1 truncate font-mono text-xs text-muted-foreground">보드게임 카페 백오피스</span>
                 </span>
               </SidebarMenuButton>
             </SidebarMenuItem>

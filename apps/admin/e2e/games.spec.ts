@@ -96,17 +96,13 @@ test.describe("카탈로그 등록·수정 (관리자)", () => {
     await page.getByRole("button", { name: `${name} 수정` }).click();
     const dialog = page.getByRole("dialog", { name: "보드게임 수정" });
     await expect(dialog.getByLabel("게임 이름")).toHaveValue(name);
-    await expect(
-      dialog.getByRole("checkbox", { name: "파티 게임", exact: true }),
-    ).toBeChecked();
+    await expect(dialog.getByRole("checkbox", { name: "파티 게임", exact: true })).toBeChecked();
 
     // 잘못된 값은 거부하고 입력값을 유지한다.
     await dialog.getByLabel("최소 플레이 시간(분)").fill("90");
     await dialog.getByLabel("최대 플레이 시간(분)").fill("45");
     await dialog.getByRole("button", { name: "저장" }).click();
-    await expect(
-      dialog.getByText("최대 플레이 시간은 최소 플레이 시간 이상이어야 합니다."),
-    ).toBeVisible();
+    await expect(dialog.getByText("최대 플레이 시간은 최소 플레이 시간 이상이어야 합니다.")).toBeVisible();
     await expect(dialog.getByLabel("최소 플레이 시간(분)")).toHaveValue("90");
 
     const renamed = `${name} (개정판)`;
@@ -143,18 +139,12 @@ test.describe("데스크톱 페이지네이션", () => {
     await expect(rows).toHaveCount(20);
     const firstOnPage1 = await rows.first().textContent();
     const pager = page.getByRole("navigation", { name: "페이지 이동" });
-    await expect(pager.getByRole("link", { name: "1 페이지" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(pager.getByRole("link", { name: "1 페이지" })).toHaveAttribute("aria-current", "page");
     await expect(pager.getByRole("link", { name: "이전 페이지" })).toHaveCount(0);
 
     await pager.getByRole("link", { name: "2 페이지" }).click();
     await expect(page).toHaveURL(/category=strategy&page=2/);
-    await expect(pager.getByRole("link", { name: "2 페이지" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(pager.getByRole("link", { name: "2 페이지" })).toHaveAttribute("aria-current", "page");
     await expect(rows.first()).not.toHaveText(firstOnPage1 ?? "");
     for (const row of await rows.all()) {
       await expect(row).toContainText("전략 게임");
@@ -197,16 +187,12 @@ test.describe("데스크톱 페이지네이션", () => {
 });
 
 test.describe("카탈로그 정렬", () => {
-  const firstRowCell = (page: Page, column: number) =>
-    page.locator("tbody tr").first().locator("td").nth(column);
+  const firstRowCell = (page: Page, column: number) => page.locator("tbody tr").first().locator("td").nth(column);
 
   test("머리글을 누르면 전체 목록 기준으로 정렬되고, 다음 페이지에도 유지된다", async ({ page }) => {
     await page.goto("/games");
     const header = page.getByRole("columnheader", { name: "난이도" });
-    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute(
-      "aria-sort",
-      "ascending",
-    );
+    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute("aria-sort", "ascending");
     await expect(header).not.toHaveAttribute("aria-sort");
 
     await header.getByRole("link").click();
@@ -225,18 +211,12 @@ test.describe("카탈로그 정렬", () => {
 
     await header.getByRole("link").click();
     await expect(page).toHaveURL(/\/games$/);
-    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute(
-      "aria-sort",
-      "ascending",
-    );
+    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute("aria-sort", "ascending");
   });
 
   test("알 수 없는 정렬 값은 무시한다", async ({ page }) => {
     await page.goto("/games?sort=drop&order=desc");
-    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute(
-      "aria-sort",
-      "ascending",
-    );
+    await expect(page.getByRole("columnheader", { name: "이름" })).toHaveAttribute("aria-sort", "ascending");
   });
 });
 

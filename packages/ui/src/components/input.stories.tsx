@@ -8,7 +8,13 @@ const meta = {
   title: "부품/Input",
   component: Input,
   args: { type: "tel", inputMode: "tel", placeholder: "010-1234-5678" },
-  decorators: [(Story) => <div className="w-72"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Input>;
 
 export default meta;
@@ -29,7 +35,9 @@ export const WithDescription: Story = {
     <Field>
       <FieldLabel htmlFor="input-help">휴대전화</FieldLabel>
       <Input id="input-help" {...args} {...fieldA11y("input-help", false, { described: true })} />
-      <FieldDescription id={descriptionIdOf("input-help")}>키오스크에서 뒷자리 4자리로 예약을 확인합니다.</FieldDescription>
+      <FieldDescription id={descriptionIdOf("input-help")}>
+        키오스크에서 뒷자리 4자리로 예약을 확인합니다.
+      </FieldDescription>
     </Field>
   ),
 };
@@ -40,7 +48,10 @@ export const Invalid: Story = {
     <Field data-invalid>
       <FieldLabel htmlFor="input-invalid">휴대전화</FieldLabel>
       <Input id="input-invalid" defaultValue="02-123-4567" {...args} {...fieldA11y("input-invalid", true)} />
-      <FieldError id={errorIdOf("input-invalid")} errors={[{ message: "010으로 시작하는 휴대전화 번호를 입력해주세요." }]} />
+      <FieldError
+        id={errorIdOf("input-invalid")}
+        errors={[{ message: "010으로 시작하는 휴대전화 번호를 입력해주세요." }]}
+      />
     </Field>
   ),
 };

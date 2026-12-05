@@ -15,7 +15,15 @@ const SELECT = "w-full [&_select]:h-11 [&_select]:text-base";
  * 1단계: 매장·날짜·인원. 주소(GET)로 보내므로 JS 없이도 동작하고, 고른 값이 주소에 남아 뒤로 가기·공유가 된다.
  * 바꾸는 것만으로 화면이 바뀌지 않고 '빈 시간 보기'를 눌러야 찾는다(KWCAG 7.2.1).
  */
-export function BookingSearch({ options, query, today }: { options: BookingOptions; query: BookingQuery; today: string }) {
+export function BookingSearch({
+  options,
+  query,
+  today,
+}: {
+  options: BookingOptions;
+  query: BookingQuery;
+  today: string;
+}) {
   const cafeMissing = query.submitted && !query.cafe;
   return (
     <section aria-labelledby="booking-step-1" className="flex flex-col gap-4">
@@ -63,7 +71,12 @@ export function BookingSearch({ options, query, today }: { options: BookingOptio
         </Field>
         <Field>
           <FieldLabel htmlFor="booking-people">인원</FieldLabel>
-          <NativeSelect id="booking-people" name="people" defaultValue={String(query.partySize ?? 2)} className={SELECT}>
+          <NativeSelect
+            id="booking-people"
+            name="people"
+            defaultValue={String(query.partySize ?? 2)}
+            className={SELECT}
+          >
             {Array.from({ length: options.maxPartySize }, (_, i) => i + 1).map((n) => (
               <NativeSelectOption key={n} value={n}>
                 {n}명
@@ -76,8 +89,8 @@ export function BookingSearch({ options, query, today }: { options: BookingOptio
         </Button>
       </Form>
       <p className="text-sm text-muted-foreground">
-        {formatBookingDate(options.dates[0])}부터 {formatBookingDate(options.dates[options.dates.length - 1])}까지 예약할 수
-        있습니다. {options.maxPartySize}명이 넘으면 매장으로 전화해 주세요.
+        {formatBookingDate(options.dates[0])}부터 {formatBookingDate(options.dates[options.dates.length - 1])}까지
+        예약할 수 있습니다. {options.maxPartySize}명이 넘으면 매장으로 전화해 주세요.
       </p>
     </section>
   );

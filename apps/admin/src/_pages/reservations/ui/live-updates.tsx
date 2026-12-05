@@ -32,7 +32,12 @@ export function LiveUpdates({
 
   const [seen, setSeen] = useState({ waiting, arrived, booked, bookedDate });
   const [message, setMessage] = useState("");
-  if (seen.waiting !== waiting || seen.arrived !== arrived || seen.booked !== booked || seen.bookedDate !== bookedDate) {
+  if (
+    seen.waiting !== waiting ||
+    seen.arrived !== arrived ||
+    seen.booked !== booked ||
+    seen.bookedDate !== bookedDate
+  ) {
     const added = (now: LiveItem[], before: LiveItem[]) =>
       now.filter((item) => !before.some((b) => b.id === item.id)).map((item) => item.label);
     const parts = [

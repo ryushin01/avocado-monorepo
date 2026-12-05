@@ -80,7 +80,12 @@ describe("LiveUpdates", () => {
 
     act(() => {
       rerender(
-        <LiveUpdates waiting={[]} arrived={[]} booked={[{ id: "r9", label: "19:00 박민수님 4명" }]} bookedDate="2026-11-22" />,
+        <LiveUpdates
+          waiting={[]}
+          arrived={[]}
+          booked={[{ id: "r9", label: "19:00 박민수님 4명" }]}
+          bookedDate="2026-11-22"
+        />,
       );
     });
     expect(status).not.toHaveTextContent("박민수");

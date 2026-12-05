@@ -28,8 +28,6 @@ self.addEventListener("fetch", (event) => {
   // 페이지 이동(주소 열기·새로 고침)만 맡는다. 나머지 요청은 브라우저가 그대로 보낸다.
   if (event.request.mode !== "navigate") return;
   event.respondWith(
-    fetch(event.request).catch(() =>
-      caches.match(OFFLINE_URL).then((response) => response ?? Response.error()),
-    ),
+    fetch(event.request).catch(() => caches.match(OFFLINE_URL).then((response) => response ?? Response.error())),
   );
 });

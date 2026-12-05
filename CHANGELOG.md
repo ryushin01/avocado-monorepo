@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-05
+
+### 추가
+
+- Prettier(`printWidth` 120)와 `eslint-config-prettier`, `pnpm format`·`pnpm format:check`(`pnpm check static`에 포함). 전체 서식 정리는 별도 커밋으로 나눴고 동작은 그대로다.
+- Stylelint(`stylelint-config-standard`, Tailwind at-rule·BEM·유틸리티 이스케이프 허용)와 `pnpm lint:css`(`pnpm check static`에 포함). 기존 CSS 위반을 고쳤다(`:root` 합치기, 세부도 낮은 규칙을 앞으로, 색 표기 등. 보이는 결과는 같다).
+- husky + lint-staged: 커밋 때 바뀐 파일에만 ESLint·Stylelint(`--fix`)와 Prettier를 돌린다.
+- 문서: `SECURITY.md`, `ROADMAP.md`, `docs/RUNBOOK.md`, `docs/adr/001-nextjs-monorepo-separate-apps.md`, `.github/PULL_REQUEST_TEMPLATE.md`. README 문서 표와 AGENTS.md를 맞췄다.
+
+### 바뀜
+
+- README CI 배지를 `main` 기준으로(`?branch=main`).
+- 접근성 린트는 이미 `eslint-plugin-jsx-a11y` recommended 전부를 쓰고 있어 추가하지 않았다.
+
 ## [1.3.1] - 2026-12-05
 
 ### 고침

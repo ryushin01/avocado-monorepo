@@ -5,7 +5,13 @@ import { ListEmpty, ListSkeleton } from "./list-empty";
 const meta = {
   title: "백오피스/ListEmpty",
   component: ListEmpty,
-  decorators: [(Story) => <div className="w-[32rem]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[32rem]">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ListEmpty>;
 
 export default meta;

@@ -58,7 +58,10 @@ export function createKioskDeviceRepository(db: Database): KioskDeviceRepository
     },
 
     async issue(cafeId, name, now) {
-      const [cafe] = await db.select().from(cafes).where(and(eq(cafes.id, cafeId), eq(cafes.status, "open")));
+      const [cafe] = await db
+        .select()
+        .from(cafes)
+        .where(and(eq(cafes.id, cafeId), eq(cafes.status, "open")));
       if (!cafe) return "closed-cafe";
       const token = generateKioskToken();
       const [row] = await db

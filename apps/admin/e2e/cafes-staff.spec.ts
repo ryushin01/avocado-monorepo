@@ -15,7 +15,10 @@ test.describe("매장 관리", () => {
     await dialog.getByRole("button", { name: "등록" }).click();
     await expect(page.getByText(`'${name}'을(를) 등록했습니다.`)).toBeVisible();
 
-    await page.getByRole("button", { name: `${name} 메뉴` }).first().click();
+    await page
+      .getByRole("button", { name: `${name} 메뉴` })
+      .first()
+      .click();
     await page.getByRole("menuitem", { name: "폐점 처리" }).click();
     await page.getByRole("alertdialog").getByRole("button", { name: "폐점 처리" }).click();
     await expect(page.getByText(`'${name}'을(를) 폐점 처리했습니다.`)).toBeVisible();
@@ -26,7 +29,10 @@ test.describe("매장 관리", () => {
     await page.keyboard.press("Escape");
 
     await page.goto("/cafes");
-    await page.getByRole("button", { name: `${name} 메뉴` }).first().click();
+    await page
+      .getByRole("button", { name: `${name} 메뉴` })
+      .first()
+      .click();
     await page.getByRole("menuitem", { name: "운영 재개" }).click();
     await expect(page.getByText(`'${name}' 운영을 다시 시작했습니다.`)).toBeVisible();
   });

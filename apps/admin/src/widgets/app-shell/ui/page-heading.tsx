@@ -29,12 +29,8 @@ export function PageHeading({
           </span>
           <span>avocado backoffice</span>
         </p>
-        <h1 className="text-[clamp(2rem,1.2rem+2.4vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.03em]">
-          {title}
-        </h1>
-        {description && (
-          <p className="max-w-prose text-base leading-6 text-muted-foreground">{description}</p>
-        )}
+        <h1 className="text-[clamp(2rem,1.2rem+2.4vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.03em]">{title}</h1>
+        {description && <p className="max-w-prose text-base leading-6 text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

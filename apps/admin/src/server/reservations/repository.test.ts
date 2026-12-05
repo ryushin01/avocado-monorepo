@@ -16,7 +16,13 @@ import { createCafeTableRepository } from "@/server/cafes/tables";
 import type { New } from "@/db/mappers";
 import type { Reservation } from "@/entities/reservation";
 
-const cafe = (id: string, status: Cafe["status"] = "open"): New<Cafe> => ({ id, name: id, region: "", openedAt: "2024-01-01", status });
+const cafe = (id: string, status: Cafe["status"] = "open"): New<Cafe> => ({
+  id,
+  name: id,
+  region: "",
+  openedAt: "2024-01-01",
+  status,
+});
 // 지금: 2026-11-05 15:00 (한국)
 const now = new Date("2026-11-05T06:00:00.000Z");
 const at = (kst: string) => new Date(`${kst}:00+09:00`).toISOString();
@@ -33,7 +39,10 @@ const input = (patch: Record<string, string> = {}) =>
 
 /** 지금 버전(수정 폼을 막 연 것처럼). 버전은 DB 시퀀스가 정해 미리 알 수 없다. */
 async function versionOf(db: Awaited<ReturnType<typeof createTestDb>>, id: string) {
-  const [row] = await db.select({ version: reservationTable.version }).from(reservationTable).where(eq(reservationTable.id, id));
+  const [row] = await db
+    .select({ version: reservationTable.version })
+    .from(reservationTable)
+    .where(eq(reservationTable.id, id));
   return row.version;
 }
 
@@ -71,7 +80,13 @@ describe("reservationInputSchema", () => {
       status: "confirmed",
     });
     const bad = reservationInputSchema.safeParse({ name: "", phone: "123", partySize: "0", date: "x", time: "25:00" });
-    expect(Object.keys(bad.error!.flatten().fieldErrors).sort()).toEqual(["date", "name", "partySize", "phone", "time"]);
+    expect(Object.keys(bad.error!.flatten().fieldErrors).sort()).toEqual([
+      "date",
+      "name",
+      "partySize",
+      "phone",
+      "time",
+    ]);
   });
 });
 
@@ -94,7 +109,10 @@ describe("ReservationRepository", () => {
     expect(await repo.setStatus("a", r.id, "confirmed", now)).toMatchObject({ status: "confirmed" });
     expect(await repo.setStatus("a", r.id, "pending", now)).toBe("invalid-transition");
     const later = new Date("2026-11-05T11:00:00.000Z"); // 20시
-    expect(await repo.setStatus("a", r.id, "no_show", later)).toMatchObject({ status: "no_show", closedAt: later.toISOString() });
+    expect(await repo.setStatus("a", r.id, "no_show", later)).toMatchObject({
+      status: "no_show",
+      closedAt: later.toISOString(),
+    });
     expect(await repo.setStatus("a", r.id, "seated", later)).toBe("finished");
     expect(await repo.update("a", r.id, input(), r.version, later)).toBe("finished");
     expect(await repo.setStatus("z", r.id, "seated", now)).toBe("not-found");
@@ -102,17 +120,43 @@ describe("ReservationRepository", () => {
 
   it("수정: 시각을 바꿀 때만 지난 시각을 막고, 확정은 가예약으로 되돌리지 않는다", async () => {
     const { db, repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T13:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T13:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     // 이미 지난 시각이지만 시각은 그대로 두고 인원만 바꿈
-    expect(await repo.update("a", "r1", input({ time: "13:00", partySize: "3", status: "pending" }), await versionOf(db, "r1"), now)).toMatchObject({ partySize: 3, status: "confirmed" });
+    expect(
+      await repo.update(
+        "a",
+        "r1",
+        input({ time: "13:00", partySize: "3", status: "pending" }),
+        await versionOf(db, "r1"),
+        now,
+      ),
+    ).toMatchObject({ partySize: 3, status: "confirmed" });
     expect(await repo.update("a", "r1", input({ time: "12:00" }), await versionOf(db, "r1"), now)).toBe("past");
     expect((await db.select().from(reservationTable))[0].memo).toBeNull();
   });
 
   it("수정 폼을 연 뒤 다른 직원이 고치거나 상태를 바꿨으면 덮어쓰지 않는다(낙관적 잠금)", async () => {
     const { db, repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T19:00"), status: "pending", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T19:00"),
+        status: "pending",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     // 두 직원이 같은 버전으로 연 폼에서 인원과 메모를 따로 고쳐 동시에 저장하면, 먼저 저장한 쪽만 남는다.
     const opened = await versionOf(db, "r1");
@@ -134,10 +178,46 @@ describe("ReservationRepository", () => {
 
   it("키오스크: 오늘 끝나지 않은 예약만 뒷자리로 찾고, 도착을 알릴 수 있다", async () => {
     const { repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T18:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
-      { id: "r2", cafeId: "a", name: "박영수", phone: "01099995678", partySize: 4, startsAt: at("2026-11-05T13:00"), status: "seated", createdAt: "2026-10-01T00:00:00.000Z" },
-      { id: "r3", cafeId: "a", name: "최민지", phone: "01011115678", partySize: 3, startsAt: at("2026-11-06T18:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
-      { id: "r4", cafeId: "b", name: "정우성", phone: "01022225678", partySize: 2, startsAt: at("2026-11-05T18:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T18:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
+      {
+        id: "r2",
+        cafeId: "a",
+        name: "박영수",
+        phone: "01099995678",
+        partySize: 4,
+        startsAt: at("2026-11-05T13:00"),
+        status: "seated",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
+      {
+        id: "r3",
+        cafeId: "a",
+        name: "최민지",
+        phone: "01011115678",
+        partySize: 3,
+        startsAt: at("2026-11-06T18:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
+      {
+        id: "r4",
+        cafeId: "b",
+        name: "정우성",
+        phone: "01022225678",
+        partySize: 2,
+        startsAt: at("2026-11-05T18:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     expect((await repo.findForKiosk("a", "5678", now)).map((r) => r.id)).toEqual(["r1"]);
     expect(await repo.checkIn("a", "r1", "0000", now)).toBe("not-found");
@@ -147,9 +227,21 @@ describe("ReservationRepository", () => {
 
   it("두 직원이 동시에 상태를 바꾸면 먼저 바꾼 쪽만 남고, 나중 쪽은 changed로 막는다", async () => {
     const { db, repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T13:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T13:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
-    const results = await Promise.all([repo.setStatus("a", "r1", "seated", now), repo.setStatus("a", "r1", "no_show", now)]);
+    const results = await Promise.all([
+      repo.setStatus("a", "r1", "seated", now),
+      repo.setStatus("a", "r1", "no_show", now),
+    ]);
     expect(results.filter((r) => r === "changed")).toHaveLength(1);
     const winner = results.find((r) => typeof r !== "string") as Reservation;
     expect((await db.select().from(reservationTable))[0].status).toBe(winner.status);
@@ -157,7 +249,16 @@ describe("ReservationRepository", () => {
 
   it("수정하는 사이 입장 처리됐으면 수정이 상태를 되돌리지 않는다", async () => {
     const { db, repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T19:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T19:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     // 수정 창을 연 뒤 입장 처리가 먼저 끝났다. 예전에는 수정이 읽어 둔 '확정'으로 다시 써서 입장이 사라졌다.
     const opened = await versionOf(db, "r1");
@@ -167,7 +268,16 @@ describe("ReservationRepository", () => {
 
     // 동시에 들어와도 어느 순서로 처리되든 입장은 남는다(수정이 먼저면 수정한 뒤 입장).
     const { db: db2, repo: repo2 } = await setup([
-      { id: "r2", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T19:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r2",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T19:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     const opened2 = await versionOf(db2, "r2");
     await Promise.all([
@@ -179,7 +289,16 @@ describe("ReservationRepository", () => {
 
   it("노쇼를 확인하는 사이 예약 시각이 미래로 바뀌면 노쇼로 처리하지 않는다", async () => {
     const { db, repo } = await setup([
-      { id: "r1", cafeId: "a", name: "김철수", phone: "01012345678", partySize: 2, startsAt: at("2026-11-05T13:00"), status: "confirmed", createdAt: "2026-10-01T00:00:00.000Z" },
+      {
+        id: "r1",
+        cafeId: "a",
+        name: "김철수",
+        phone: "01012345678",
+        partySize: 2,
+        startsAt: at("2026-11-05T13:00"),
+        status: "confirmed",
+        createdAt: "2026-10-01T00:00:00.000Z",
+      },
     ]);
     // 13시 예약의 시각 수정(19시)과 노쇼 처리가 겹친다. 노쇼는 읽어 둔 13시로 판단하므로, 그사이 시각이 바뀌었으면
     // 막아야 한다(setStatus는 읽은 상태·시각이 그대로일 때만 쓴다). 어느 쪽이 먼저든 '19시 노쇼'가 되면 안 된다.
@@ -223,7 +342,9 @@ describe("WaitlistRepository", () => {
     if (typeof entry === "string") throw new Error(entry);
     await waits.setStatus("a", entry.id, "seated", before);
 
-    expect(await waits.add("a", guest("010-3333-4444"), new Date("2026-11-05T15:10:00.000Z"))).toMatchObject({ number: 1 });
+    expect(await waits.add("a", guest("010-3333-4444"), new Date("2026-11-05T15:10:00.000Z"))).toMatchObject({
+      number: 1,
+    });
   });
 
   it("등록하면 그날 번호를 매기고 앞에 남은 팀 수를 알려주며, 같은 번호로 두 번은 못 선다", async () => {
@@ -239,7 +360,10 @@ describe("WaitlistRepository", () => {
     const first = await waits.add("a", guest("010-1111-2222"), now);
     await waits.add("a", guest("010-3333-4444", "이영희"), new Date(now.getTime() + 1000));
     if (typeof first === "string") throw new Error(first);
-    expect(await waits.setStatus("a", first.id, "called", now)).toMatchObject({ status: "called", calledAt: now.toISOString() });
+    expect(await waits.setStatus("a", first.id, "called", now)).toMatchObject({
+      status: "called",
+      calledAt: now.toISOString(),
+    });
     expect(await waits.setStatus("a", first.id, "waiting", now)).toBe("invalid-transition");
     expect((await waits.findForKiosk("a", "4444"))[0]).toMatchObject({ number: 2, ahead: 1 });
     expect(await waits.setStatus("a", first.id, "seated", now)).toMatchObject({ status: "seated" });
@@ -281,7 +405,10 @@ describe("테이블 배정", () => {
 
   it("자동 배정은 일행이 앉을 가장 작은 빈 테이블, '배정 안 함'은 비워 둔다", async () => {
     const { repo } = await setup();
-    expect(await repo.create("a", input({ partySize: "3" }), now)).toMatchObject({ tableId: "t_a_B1", tableLabel: "B1" });
+    expect(await repo.create("a", input({ partySize: "3" }), now)).toMatchObject({
+      tableId: "t_a_B1",
+      tableLabel: "B1",
+    });
     expect(await repo.create("a", input({ partySize: "3", phone: phone(1) }), now)).toMatchObject({ tableLabel: "B2" });
     const unassigned = await repo.create("a", input({ table: "none" }), now);
     expect(typeof unassigned !== "string" && unassigned.tableId).toBeUndefined();
@@ -302,39 +429,70 @@ describe("테이블 배정", () => {
   it("빈 테이블이 없으면 자동 배정은 no-table", async () => {
     const { repo } = await setup();
     for (let n = 0; n < 10; n++) {
-      expect(await repo.create("a", input({ partySize: "2", phone: phone(n) }), now)).toMatchObject({ status: "confirmed" });
+      expect(await repo.create("a", input({ partySize: "2", phone: phone(n) }), now)).toMatchObject({
+        status: "confirmed",
+      });
     }
     expect(await repo.create("a", input({ partySize: "2", phone: phone(10) }), now)).toBe("no-table");
     // 2시간 뒤에는 다시 빈다.
-    expect(await repo.create("a", input({ partySize: "2", phone: phone(11), time: "21:00" }), now)).toMatchObject({ tableLabel: "A1" });
+    expect(await repo.create("a", input({ partySize: "2", phone: phone(11), time: "21:00" }), now)).toMatchObject({
+      tableLabel: "A1",
+    });
   });
 
   it("수정할 때 자기 자리는 겹침으로 보지 않고, 쓰지 않게 된 테이블도 원래 배정이면 유지한다", async () => {
     const { db, repo } = await setup();
     const created = await repo.create("a", input({ table: "t_a_A1", partySize: "2" }), now);
     if (typeof created === "string") throw new Error(created);
-    const moved = await repo.update("a", created.id, input({ table: "t_a_A1", partySize: "2", time: "19:30" }), created.version, now);
+    const moved = await repo.update(
+      "a",
+      created.id,
+      input({ table: "t_a_A1", partySize: "2", time: "19:30" }),
+      created.version,
+      now,
+    );
     if (typeof moved === "string") throw new Error(moved);
     expect(moved).toMatchObject({ tableLabel: "A1", startsAt: at("2026-11-05T19:30") });
 
     await createCafeTableRepository(db).setActive("a", "t_a_A1", false);
-    expect(await repo.update("a", created.id, input({ table: "t_a_A1", partySize: "2", memo: "창가" }), moved.version, now)).toMatchObject({
+    expect(
+      await repo.update("a", created.id, input({ table: "t_a_A1", partySize: "2", memo: "창가" }), moved.version, now),
+    ).toMatchObject({
       tableLabel: "A1",
       memo: "창가",
     });
     // 다른 예약은 쓰지 않는 테이블을 새로 받을 수 없다.
-    expect(await repo.create("a", input({ table: "t_a_A1", partySize: "2", time: "13:00", date: "2026-11-06" }), now)).toBe("table-not-found");
+    expect(
+      await repo.create("a", input({ table: "t_a_A1", partySize: "2", time: "13:00", date: "2026-11-06" }), now),
+    ).toBe("table-not-found");
   });
 });
 
 describe("온라인 예약", () => {
   // 지금은 2026-11-05 15:00. 받는 시각: 12:00~20:00(30분 단위), 1시간 뒤부터, 11월 19일까지
   const online = (patch: Record<string, unknown> = {}) =>
-    onlineBookingSchema.parse({ name: "이영희", phone: "010-2222-3333", partySize: "4", date: "2026-11-06", time: "18:00", agreed: true, ...patch });
+    onlineBookingSchema.parse({
+      name: "이영희",
+      phone: "010-2222-3333",
+      partySize: "4",
+      date: "2026-11-06",
+      time: "18:00",
+      agreed: true,
+      ...patch,
+    });
   const oneTable = (seats = 4) => [{ id: "t1", cafeId: "a", label: "T1", seats, active: true }];
 
   async function setupTables(tables: ReturnType<typeof oneTable>) {
-    const db = await createTestDb({ cafes: [cafe("a"), cafe("z", "closed")], games: [], inventory: [], plays: [], users: [], reservations: [], waitlist: [], tables });
+    const db = await createTestDb({
+      cafes: [cafe("a"), cafe("z", "closed")],
+      games: [],
+      inventory: [],
+      plays: [],
+      users: [],
+      reservations: [],
+      waitlist: [],
+      tables,
+    });
     return { db, repo: createReservationRepository(db) };
   }
 
@@ -358,7 +516,9 @@ describe("온라인 예약", () => {
     expect(await repo.book("a", online({ date: "2026-11-20" }), now)).toBe("outside-hours");
     expect(await repo.book("a", { ...online(), partySize: 9 }, now)).toBe("too-many");
     expect(await repo.book("z", online(), now)).toBe("closed-cafe");
-    expect(await repo.book("a", online({ date: "2026-11-05", time: "16:00" }), now)).toMatchObject({ status: "confirmed" });
+    expect(await repo.book("a", online({ date: "2026-11-05", time: "16:00" }), now)).toMatchObject({
+      status: "confirmed",
+    });
   });
 
   it("같은 번호로 그날 이 매장에 끝나지 않은 예약이 있으면 duplicate", async () => {
@@ -374,7 +534,10 @@ describe("온라인 예약", () => {
     const { db, repo } = await setup();
     const first = await repo.book("a", online(), now);
     if (typeof first === "string") throw new Error(first);
-    expect(await repo.book("a", online({ name: "이영희", memo: "다시 보냄" }), now)).toMatchObject({ id: first.id, tableLabel: first.tableLabel });
+    expect(await repo.book("a", online({ name: "이영희", memo: "다시 보냄" }), now)).toMatchObject({
+      id: first.id,
+      tableLabel: first.tableLabel,
+    });
     expect(await db.select().from(reservationTable)).toHaveLength(1);
   });
 

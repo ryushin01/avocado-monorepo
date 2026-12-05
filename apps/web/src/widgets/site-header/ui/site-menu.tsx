@@ -21,13 +21,7 @@ export function SiteMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={
-          <Button
-            variant="ghost"
-            aria-label="메뉴 열기"
-            className="size-12 text-inherit lg:size-16"
-          />
-        }
+        render={<Button variant="ghost" aria-label="메뉴 열기" className="size-12 text-inherit lg:size-16" />}
       >
         <Menu className="size-6 lg:size-8" />
       </SheetTrigger>
@@ -42,12 +36,7 @@ export function SiteMenu() {
             <span lang="en">{BRAND.wordmark}</span>
             <span className="sr-only"> 홈</span>
           </Link>
-          <Button
-            variant="ghost"
-            aria-label="메뉴 닫기"
-            onClick={close}
-            className="size-12 text-inherit lg:size-20"
-          >
+          <Button variant="ghost" aria-label="메뉴 닫기" onClick={close} className="size-12 text-inherit lg:size-20">
             <X className="size-6 lg:size-8" />
           </Button>
         </div>
@@ -76,11 +65,18 @@ function MenuLinks({
   onNavigate: () => void;
 }) {
   return (
-    <nav aria-label={label} className="rounded-lg border-y border-page bg-card px-5 py-3.5 text-card-foreground lg:px-[60px] lg:py-10">
+    <nav
+      aria-label={label}
+      className="rounded-lg border-y border-page bg-card px-5 py-3.5 text-card-foreground lg:px-[60px] lg:py-10"
+    >
       <ul>
         {links.map((link) => (
           <li key={link.href} className="border-b last:border-b-0">
-            <Link href={link.href} onClick={onNavigate} className="flex h-14 items-center justify-between text-base font-bold underline-offset-4 hover:underline lg:h-20 lg:text-xl">
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              className="flex h-14 items-center justify-between text-base font-bold underline-offset-4 hover:underline lg:h-20 lg:text-xl"
+            >
               {link.label}
               <ArrowRight className="size-4 lg:size-6" />
             </Link>

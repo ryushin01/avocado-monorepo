@@ -50,7 +50,7 @@ export const bookingError = (
     headers: { "Cache-Control": "no-store" },
   });
 
-export const bookingJson = <T,>(body: T, status = 200) =>
+export const bookingJson = <T>(body: T, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 /** 예약 API 라우트에서 맨 먼저 부른다. 막으면 보낼 응답, 통과하면 null */

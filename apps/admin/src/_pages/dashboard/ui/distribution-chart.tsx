@@ -2,12 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts";
 
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@avocado/ui/components/chart";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@avocado/ui/components/chart";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
 // 단일 계열이므로 잉크(#111110) 한 색만 쓴다. 흰 바탕 대비 18:1.
@@ -34,20 +29,10 @@ export function DistributionChart({
 }) {
   return (
     <div className="relative">
-      <ChartContainer
-        config={chartConfig}
-        className="aspect-auto h-56 w-full"
-        aria-hidden
-      >
+      <ChartContainer config={chartConfig} className="aspect-auto h-56 w-full" aria-hidden>
         <BarChart accessibilityLayer={false} data={data} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            interval={0}
-            tickMargin={8}
-          />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tickMargin={8} />
           <YAxis hide allowDecimals={false} />
           <ChartTooltip
             cursor={{ fillOpacity: 0.5 }}
@@ -56,10 +41,7 @@ export function DistributionChart({
                 hideIndicator
                 formatter={(value) => (
                   <span>
-                    게임{" "}
-                    <span className="font-medium tabular-nums text-foreground">
-                      {String(value)}종
-                    </span>
+                    게임 <span className="font-medium tabular-nums text-foreground">{String(value)}종</span>
                   </span>
                 )}
               />

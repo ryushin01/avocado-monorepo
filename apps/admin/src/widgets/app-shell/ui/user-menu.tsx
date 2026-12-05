@@ -16,11 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@avocado/ui/components/dropdown-menu";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@avocado/ui/components/sidebar";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@avocado/ui/components/sidebar";
 
 import { ROLE_LABELS, type User } from "@/entities/user";
 
@@ -43,7 +39,9 @@ export function UserMenu({ user, cafeName }: { user: User; cafeName?: string }) 
           >
             {/* 접근 이름은 보이는 이름·역할에 '계정 메뉴'를 덧붙인다(KWCAG 6.5.3). 첫 글자 아바타는 꾸밈이다. */}
             <Avatar className="size-8 rounded-none after:hidden" aria-hidden>
-              <AvatarFallback className="rounded-none bg-foreground text-background">{user.name.slice(0, 1)}</AvatarFallback>
+              <AvatarFallback className="rounded-none bg-foreground text-background">
+                {user.name.slice(0, 1)}
+              </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>

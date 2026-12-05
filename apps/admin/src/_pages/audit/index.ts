@@ -1,3 +1,1 @@
-export {
-  default as AuditPage,
-} from "./ui/audit-page";
+export { default as AuditPage } from "./ui/audit-page";

@@ -13,7 +13,12 @@ describe("createFirstAdmin", () => {
   it("빈 DB에는 임시 비밀번호 상태의 관리자를 만들고, 두 번째부터는 만들지 않는다", async () => {
     const db = await openPglite("memory://");
     const admin = await createFirstAdmin(db, { name: " 박대표 ", email: " Owner@Example.com " }, HASH);
-    expect(admin).toMatchObject({ name: "박대표", email: "owner@example.com", role: "admin", mustChangePassword: true });
+    expect(admin).toMatchObject({
+      name: "박대표",
+      email: "owner@example.com",
+      role: "admin",
+      mustChangePassword: true,
+    });
 
     const login = await createUserRepository(db).findForLogin("owner@example.com");
     expect(login?.passwordHash).toBe(HASH);

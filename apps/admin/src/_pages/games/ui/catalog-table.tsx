@@ -6,14 +6,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { CatalogRowActions } from "./catalog-row-actions";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import {
   formatPlayTime,
   formatPlayers,
@@ -31,9 +24,7 @@ const features = tableFeatures({ rowSortingFeature });
 type Column = ColumnDef<typeof features, CatalogEntry>;
 
 export function formatHolding({ holding }: CatalogEntry) {
-  return holding.cafeCount === 0
-    ? "보유 매장 없음"
-    : `${holding.cafeCount}개 매장 · ${holding.quantity}개`;
+  return holding.cafeCount === 0 ? "보유 매장 없음" : `${holding.cafeCount}개 매장 · ${holding.quantity}개`;
 }
 
 const COLUMNS: Column[] = [
@@ -109,10 +100,7 @@ export function CatalogTable({
 
   const columns = useMemo(() => (canEdit ? [...COLUMNS, ACTIONS] : COLUMNS), [canEdit]);
   const sortKey = filter.sort ?? "name";
-  const sorting = useMemo(
-    () => [{ id: sortKey, desc: filter.order === "desc" }],
-    [sortKey, filter.order],
-  );
+  const sorting = useMemo(() => [{ id: sortKey, desc: filter.order === "desc" }], [sortKey, filter.order]);
 
   const table = useTable({
     features,

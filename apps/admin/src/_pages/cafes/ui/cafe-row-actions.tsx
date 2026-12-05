@@ -51,14 +51,7 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`${cafe.name} 메뉴`}
-              disabled={pending}
-            />
-          }
+          render={<Button variant="ghost" size="icon-sm" aria-label={`${cafe.name} 메뉴`} disabled={pending} />}
         >
           <MoreHorizontal />
         </DropdownMenuTrigger>
@@ -122,9 +115,8 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
           <AlertDialogHeader>
             <AlertDialogTitle>폐점 처리할까요?</AlertDialogTitle>
             <AlertDialogDescription>
-              &lsquo;{cafe.name}&rsquo;을(를) 대시보드 집계와 재고 관리·이용 기록의 매장
-              선택에서 뺍니다. 재고와 이용 기록은 지우지 않으며, 언제든 운영을 다시
-              시작할 수 있습니다.
+              &lsquo;{cafe.name}&rsquo;을(를) 대시보드 집계와 재고 관리·이용 기록의 매장 선택에서 뺍니다. 재고와 이용
+              기록은 지우지 않으며, 언제든 운영을 다시 시작할 수 있습니다.
               {cafe.staffCount > 0 &&
                 ` 소속 스태프 ${cafe.staffCount}명은 다른 매장으로 옮기기 전까지 재고·이용 기록을 볼 수 없습니다.`}
             </AlertDialogDescription>
@@ -134,7 +126,12 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
             <AlertDialogAction
               variant="destructive"
               disabled={pending}
-              onClick={() => run(() => closeCafeAction(cafe.id), () => setCloseOpen(false))}
+              onClick={() =>
+                run(
+                  () => closeCafeAction(cafe.id),
+                  () => setCloseOpen(false),
+                )
+              }
             >
               폐점 처리
             </AlertDialogAction>

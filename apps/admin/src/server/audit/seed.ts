@@ -19,14 +19,61 @@ const SAMPLES: {
   cafeId?: string;
   detail?: string;
 }[] = [
-  { daysAgo: 0, hoursAgo: 2, actorId: "u_staff_gangnam", action: "inventory.update", targetName: "카탄", cafeId: "c_gangnam", detail: "수량 3개 → 4개" },
-  { daysAgo: 0, hoursAgo: 5, actorId: "u_admin", action: "table.add", targetName: "C3", cafeId: "c_seomyeon", detail: "6석" },
-  { daysAgo: 1, hoursAgo: 3, actorId: "u_staff_hongdae", action: "inventory.status", targetName: "스플렌더", cafeId: "c_hongdae", detail: "상태 이용 가능 → 점검 중" },
+  {
+    daysAgo: 0,
+    hoursAgo: 2,
+    actorId: "u_staff_gangnam",
+    action: "inventory.update",
+    targetName: "카탄",
+    cafeId: "c_gangnam",
+    detail: "수량 3개 → 4개",
+  },
+  {
+    daysAgo: 0,
+    hoursAgo: 5,
+    actorId: "u_admin",
+    action: "table.add",
+    targetName: "C3",
+    cafeId: "c_seomyeon",
+    detail: "6석",
+  },
+  {
+    daysAgo: 1,
+    hoursAgo: 3,
+    actorId: "u_staff_hongdae",
+    action: "inventory.status",
+    targetName: "스플렌더",
+    cafeId: "c_hongdae",
+    detail: "상태 이용 가능 → 점검 중",
+  },
   { daysAgo: 2, hoursAgo: 1, actorId: "u_admin", action: "game.update", targetName: "글룸헤이븐" },
-  { daysAgo: 3, hoursAgo: 4, actorId: "u_admin", action: "kiosk.issue", targetName: "입구 키오스크", cafeId: "c_dunsan", detail: "토큰 kio_seed" },
-  { daysAgo: 5, hoursAgo: 2, actorId: "u_staff_pangyo", action: "inventory.add", targetName: "윙스팬", cafeId: "c_pangyo", detail: "수량 2개" },
+  {
+    daysAgo: 3,
+    hoursAgo: 4,
+    actorId: "u_admin",
+    action: "kiosk.issue",
+    targetName: "입구 키오스크",
+    cafeId: "c_dunsan",
+    detail: "토큰 kio_seed",
+  },
+  {
+    daysAgo: 5,
+    hoursAgo: 2,
+    actorId: "u_staff_pangyo",
+    action: "inventory.add",
+    targetName: "윙스팬",
+    cafeId: "c_pangyo",
+    detail: "수량 2개",
+  },
   { daysAgo: 8, hoursAgo: 6, actorId: "u_admin", action: "staff.deactivate", targetName: "정퇴사" },
-  { daysAgo: 12, hoursAgo: 3, actorId: "u_admin", action: "cafe.update", targetName: "부산 서면점", cafeId: "c_seomyeon" },
+  {
+    daysAgo: 12,
+    hoursAgo: 3,
+    actorId: "u_admin",
+    action: "cafe.update",
+    targetName: "부산 서면점",
+    cafeId: "c_seomyeon",
+  },
 ];
 
 /**

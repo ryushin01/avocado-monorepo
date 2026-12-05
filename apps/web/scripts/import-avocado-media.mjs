@@ -29,10 +29,7 @@ const PHOTOS = [
 
 for (const [from, to, width] of PHOTOS) {
   mkdirSync(path.dirname(path.join(out, to)), { recursive: true });
-  await sharp(src(from))
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 72 })
-    .toFile(path.join(out, to));
+  await sharp(src(from)).resize({ width, withoutEnlargement: true }).webp({ quality: 72 }).toFile(path.join(out, to));
 }
 copyFileSync(src("common/icon_top_ten.png"), path.join(out, "top-ten.png"));
 console.log(`사진 ${PHOTOS.length}장과 10위권 배지를 ${out}에 저장했습니다.`);

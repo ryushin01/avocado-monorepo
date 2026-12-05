@@ -55,14 +55,7 @@ export function StaffRowActions({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`${user.name} 메뉴`}
-              disabled={pending}
-            />
-          }
+          render={<Button variant="ghost" size="icon-sm" aria-label={`${user.name} 메뉴`} disabled={pending} />}
         >
           <MoreHorizontal />
         </DropdownMenuTrigger>
@@ -73,11 +66,7 @@ export function StaffRowActions({
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           {user.active ? (
-            <DropdownMenuItem
-              variant="destructive"
-              disabled={isSelf}
-              onClick={() => setLeaveOpen(true)}
-            >
+            <DropdownMenuItem variant="destructive" disabled={isSelf} onClick={() => setLeaveOpen(true)}>
               <UserX />
               퇴사 처리
             </DropdownMenuItem>
@@ -107,17 +96,13 @@ export function StaffRowActions({
           <AlertDialogHeader>
             <AlertDialogTitle>퇴사 처리할까요?</AlertDialogTitle>
             <AlertDialogDescription>
-              &lsquo;{user.name}&rsquo;을(를) 퇴사 처리하면 바로 로그인이 막혀
-              백오피스를 쓸 수 없습니다. 직원 정보는 남아 있어 다시 복직 처리할 수 있습니다.
+              &lsquo;{user.name}&rsquo;을(를) 퇴사 처리하면 바로 로그인이 막혀 백오피스를 쓸 수 없습니다. 직원 정보는
+              남아 있어 다시 복직 처리할 수 있습니다.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>취소</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              disabled={pending}
-              onClick={() => setActive(false)}
-            >
+            <AlertDialogAction variant="destructive" disabled={pending} onClick={() => setActive(false)}>
               퇴사 처리
             </AlertDialogAction>
           </AlertDialogFooter>

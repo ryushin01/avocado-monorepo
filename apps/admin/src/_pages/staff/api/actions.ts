@@ -105,10 +105,7 @@ async function submitUserForm(
   return { status: "success", message: done(result.name) };
 }
 
-export async function createUserAction(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function createUserAction(_prev: FormState, formData: FormData): Promise<FormState> {
   return submitUserForm(
     formData,
     "staff.create",
@@ -118,11 +115,7 @@ export async function createUserAction(
   );
 }
 
-export async function updateUserAction(
-  id: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function updateUserAction(id: string, _prev: FormState, formData: FormData): Promise<FormState> {
   return submitUserForm(
     formData,
     "staff.update",
@@ -149,8 +142,6 @@ export async function setUserActiveAction(id: string, active: boolean): Promise<
   revalidate();
   return {
     ok: true,
-    message: active
-      ? `'${result.name}' 직원을 복직 처리했습니다.`
-      : `'${result.name}' 직원을 퇴사 처리했습니다.`,
+    message: active ? `'${result.name}' 직원을 복직 처리했습니다.` : `'${result.name}' 직원을 퇴사 처리했습니다.`,
   };
 }

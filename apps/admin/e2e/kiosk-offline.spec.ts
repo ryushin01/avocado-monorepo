@@ -43,7 +43,9 @@ test("키오스크: 인터넷이 끊기면 알리고, 새로 열어도 안내 �
   await context.close();
 });
 
-test("키오스크: 끊긴 동안 대기 등록을 누르면 보내는 동안 '뒤로'를 막고, 다시 연결되면 이어서 등록한다", async ({ browser }) => {
+test("키오스크: 끊긴 동안 대기 등록을 누르면 보내는 동안 '뒤로'를 막고, 다시 연결되면 이어서 등록한다", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ viewport: { width: 1024, height: 900 } });
   const kiosk = await context.newPage();
   await kiosk.goto(`${LAUNCHER_URL}/waitlist`);

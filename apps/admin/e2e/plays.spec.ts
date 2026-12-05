@@ -23,7 +23,10 @@ test("이용 시작 → 지금 이용 중 → 반납하면 지난 기록에 남�
 
   const active = page.getByTestId("active-play").filter({ hasText: "9번 테이블" }).filter({ hasText: name });
   await expect(active).toContainText("3명");
-  await page.getByRole("button", { name: `${name} 반납` }).first().click();
+  await page
+    .getByRole("button", { name: `${name} 반납` })
+    .first()
+    .click();
   await expect(page.getByText(new RegExp(`^'${name}'을\\(를\\) 반납했습니다\\. \\(이용 \\d+분\\)$`))).toBeVisible();
   await expect(active).toHaveCount(0);
 

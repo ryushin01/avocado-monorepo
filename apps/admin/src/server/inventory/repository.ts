@@ -35,16 +35,13 @@ export function distributions(games: BoardGame[]) {
   return {
     players: PLAYER_BUCKETS.map((n) => ({
       label: n === last ? `${n}명 이상` : `${n}명`,
-      gameCount: games.filter((g) =>
-        n === last ? g.maxPlayers >= n : g.minPlayers <= n && n <= g.maxPlayers,
-      ).length,
+      gameCount: games.filter((g) => (n === last ? g.maxPlayers >= n : g.minPlayers <= n && n <= g.maxPlayers)).length,
     })),
     playTime: PLAY_TIME_BUCKETS.map(({ label, max }, i) => {
       const min = i === 0 ? 0 : PLAY_TIME_BUCKETS[i - 1].max;
       return {
         label,
-        gameCount: games.filter((g) => g.playTimeMin > min && g.playTimeMin <= max)
-          .length,
+        gameCount: games.filter((g) => g.playTimeMin > min && g.playTimeMin <= max).length,
       };
     }),
   };
@@ -260,9 +257,9 @@ function summarizeRows(
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, maintenanceLimit)
     .map((i) => ({ ...i, game: { ...games.get(i.gameId)! }, inUse: 0, cafe: { ...cafeById.get(i.cafeId)! } }));
-  const activeGames = [
-    ...new Set(items.filter((i) => i.status !== "retired").map((i) => i.gameId)),
-  ].map((id) => games.get(id)!);
+  const activeGames = [...new Set(items.filter((i) => i.status !== "retired").map((i) => i.gameId))].map((id) =>
+    games.get(id)!,
+  );
   return {
     ...distributions(activeGames),
     cafes: scoped.map((cafe) => ({ cafe: { ...cafe }, ...stats(items.filter((i) => i.cafeId === cafe.id)) })),

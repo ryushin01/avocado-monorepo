@@ -2,13 +2,7 @@ import Link from "next/link";
 import { House, ShieldAlert } from "lucide-react";
 
 import { buttonVariants } from "@avocado/ui/components/button";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@avocado/ui/components/card";
 
 export function ForbiddenPage() {
   return (
@@ -19,9 +13,7 @@ export function ForbiddenPage() {
             <ShieldAlert className="size-5 text-destructive" />
             접근 권한이 없습니다
           </CardTitle>
-          <CardDescription>
-            이 페이지는 관리자만 이용할 수 있습니다.
-          </CardDescription>
+          <CardDescription>이 페이지는 관리자만 이용할 수 있습니다.</CardDescription>
         </CardHeader>
         <CardFooter>
           <Link href="/" className={buttonVariants()}>

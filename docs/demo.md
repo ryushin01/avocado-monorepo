@@ -1,10 +1,10 @@
 # 공개 데모
 
-| 앱 | 주소 | 들어가는 법 |
-|---|---|---|
-| 홍보 사이트 | https://avocado-web-ryushin01.vercel.app/ | 바로 |
-| 백오피스 | https://avocado-admin-ryushin01.vercel.app/ | 로그인 화면의 "본사 관리자로 둘러보기" 또는 "강남점 스태프로 둘러보기" (직접 입력: `admin@example.com` / `avocado1234`) |
-| 매장 키오스크 (강남점) | https://avocado-kiosk-ryushin01.vercel.app/ | 바로 |
+| 앱                     | 주소                                        | 들어가는 법                                                                                                             |
+| ---------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 홍보 사이트            | https://avocado-web-ryushin01.vercel.app/   | 바로                                                                                                                    |
+| 백오피스               | https://avocado-admin-ryushin01.vercel.app/ | 로그인 화면의 "본사 관리자로 둘러보기" 또는 "강남점 스태프로 둘러보기" (직접 입력: `admin@example.com` / `avocado1234`) |
+| 매장 키오스크 (강남점) | https://avocado-kiosk-ryushin01.vercel.app/ | 바로                                                                                                                    |
 
 매장·직원·손님은 모두 개발용 시드의 가상 데이터입니다.
 
@@ -37,15 +37,15 @@
 
 포트폴리오 데모가 외부 서비스 장애로 비어 보이지 않도록, 화면에 필요한 자료는 모두 저장소에 있거나 대신할 자료가 있습니다.
 
-| 외부 의존 | 쓰는 곳 | 닿지 않을 때 |
-|---|---|---|
-| 데모 전용 Neon DB(`DATABASE_URL`) | 백오피스 공개 데모 | 25초 안에 열리지 않거나 1분마다 하는 확인(`select 1`)이 실패하면(무료 한도 초과·장애·오프라인) 그 인스턴스의 메모리 PGlite(개발용 시드)로 대신하고, 1분 뒤 다시 시도합니다. 화면 위 데모 안내에 `오프라인 데이터로 표시 중`(`role="status"`)이 붙습니다(`apps/admin/src/db/shared-guard.ts`). 바꾼 내용은 함수마다 다를 수 있습니다. |
-| 백오피스 키오스크 API | 키오스크 처음 화면·보유 게임 | 공개 데모와 개발 중에는 함께 배포한 본사 카탈로그 스냅숏(로컬 썸네일)으로 보여 주고 `오프라인 데이터로 표시 중` 안내를 띄웁니다. 이용 현황은 알 수 없어 숨깁니다. 데모가 아닌 실제 매장 운영에서는 엉뚱한 목록 대신 기존 연결 안내를 보입니다. 예약 확인·대기 등록은 연결 안내를 보입니다. |
-| BoardGameGeek 표지 원본 | 홍보 사이트 게임 칸·게임 화면 | 함께 배포한 썸네일(`/images/games/*.webp`)로 바꿉니다. |
-| 백오피스 예약 API | 홍보 사이트 온라인 예약 | 기존대로 매장 전화번호를 안내합니다. |
-| 글꼴(Geist·Instrument Sans·IBM Plex Mono·Comfortaa·고운돋움) | 세 앱 | npm 패키지의 파일을 함께 배포해 외부 요청이 없습니다(빌드 때도). |
-| Vercel 이미지 최적화(`/_next/image`) | 홍보 사이트 사진·게임 표지 | 사이트 사진(큰 사진·유형 배너·매장 사진·메뉴 배너·10위권 표시)은 이미 줄인 webp라 최적화를 거치지 않고 원본 파일을 보냅니다(`unoptimized`). 무료 요금제 변환 한도를 넘어 402가 나도 그대로 보입니다. 게임 표지는 위처럼 썸네일로 바꿉니다. |
-| PostHog·Sentry | 홍보 사이트 분석, 세 앱 오류 수집 | 키(`NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_SENTRY_DSN`)가 없으면 스크립트를 받지 않습니다. 보내기 실패는 화면에 영향이 없습니다. |
+| 외부 의존                                                    | 쓰는 곳                           | 닿지 않을 때                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 데모 전용 Neon DB(`DATABASE_URL`)                            | 백오피스 공개 데모                | 25초 안에 열리지 않거나 1분마다 하는 확인(`select 1`)이 실패하면(무료 한도 초과·장애·오프라인) 그 인스턴스의 메모리 PGlite(개발용 시드)로 대신하고, 1분 뒤 다시 시도합니다. 화면 위 데모 안내에 `오프라인 데이터로 표시 중`(`role="status"`)이 붙습니다(`apps/admin/src/db/shared-guard.ts`). 바꾼 내용은 함수마다 다를 수 있습니다. |
+| 백오피스 키오스크 API                                        | 키오스크 처음 화면·보유 게임      | 공개 데모와 개발 중에는 함께 배포한 본사 카탈로그 스냅숏(로컬 썸네일)으로 보여 주고 `오프라인 데이터로 표시 중` 안내를 띄웁니다. 이용 현황은 알 수 없어 숨깁니다. 데모가 아닌 실제 매장 운영에서는 엉뚱한 목록 대신 기존 연결 안내를 보입니다. 예약 확인·대기 등록은 연결 안내를 보입니다.                                           |
+| BoardGameGeek 표지 원본                                      | 홍보 사이트 게임 칸·게임 화면     | 함께 배포한 썸네일(`/images/games/*.webp`)로 바꿉니다.                                                                                                                                                                                                                                                                               |
+| 백오피스 예약 API                                            | 홍보 사이트 온라인 예약           | 기존대로 매장 전화번호를 안내합니다.                                                                                                                                                                                                                                                                                                 |
+| 글꼴(Geist·Instrument Sans·IBM Plex Mono·Comfortaa·고운돋움) | 세 앱                             | npm 패키지의 파일을 함께 배포해 외부 요청이 없습니다(빌드 때도).                                                                                                                                                                                                                                                                     |
+| Vercel 이미지 최적화(`/_next/image`)                         | 홍보 사이트 사진·게임 표지        | 사이트 사진(큰 사진·유형 배너·매장 사진·메뉴 배너·10위권 표시)은 이미 줄인 webp라 최적화를 거치지 않고 원본 파일을 보냅니다(`unoptimized`). 무료 요금제 변환 한도를 넘어 402가 나도 그대로 보입니다. 게임 표지는 위처럼 썸네일로 바꿉니다.                                                                                           |
+| PostHog·Sentry                                               | 홍보 사이트 분석, 세 앱 오류 수집 | 키(`NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_SENTRY_DSN`)가 없으면 스크립트를 받지 않습니다. 보내기 실패는 화면에 영향이 없습니다.                                                                                                                                                                                                     |
 
 로컬에서 `.env` 없이 확인하려면 `pnpm install` 뒤 `pnpm dev`(개발 서버) 또는 `pnpm preview`(세 앱 프로덕션 빌드 뒤 실행, 메모리 DB·개발용 시드·로컬 전용 토큰)를 씁니다. CI(`pnpm e2e`)는 두 가지를 검사합니다.
 
@@ -62,9 +62,9 @@
 
 ## Vercel 프로젝트
 
-| 프로젝트 | 루트 폴더 | 환경 변수 (Production) |
-|---|---|---|
-| `avocado-admin` | `apps/admin` | `NEXT_PUBLIC_DEMO_MODE=1`, `NEXT_PUBLIC_DEMO_KIOSK_URL`, `NEXTAUTH_URL`(데모 주소), `NEXTAUTH_SECRET`(데모 전용으로 새로 만든 값), `DATABASE_URL`·`DATABASE_URL_UNPOOLED` 등(Neon 연동이 관리, 저장소 `avocado-demo-db`, 지역 iad1, Free) |
-| `avocado-kiosk` | `apps/launcher` | `NEXT_PUBLIC_DEMO_MODE=1`, `NEXT_PUBLIC_DEMO_BACKOFFICE_URL`, `BACKOFFICE_URL`, `LAUNCHER_CAFE_ID=c_gangnam`, `KIOSK_API_TOKEN=kio_dev_c_gangnam`(시드의 개발용 토큰) |
+| 프로젝트        | 루트 폴더       | 환경 변수 (Production)                                                                                                                                                                                                                    |
+| --------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `avocado-admin` | `apps/admin`    | `NEXT_PUBLIC_DEMO_MODE=1`, `NEXT_PUBLIC_DEMO_KIOSK_URL`, `NEXTAUTH_URL`(데모 주소), `NEXTAUTH_SECRET`(데모 전용으로 새로 만든 값), `DATABASE_URL`·`DATABASE_URL_UNPOOLED` 등(Neon 연동이 관리, 저장소 `avocado-demo-db`, 지역 iad1, Free) |
+| `avocado-kiosk` | `apps/launcher` | `NEXT_PUBLIC_DEMO_MODE=1`, `NEXT_PUBLIC_DEMO_BACKOFFICE_URL`, `BACKOFFICE_URL`, `LAUNCHER_CAFE_ID=c_gangnam`, `KIOSK_API_TOKEN=kio_dev_c_gangnam`(시드의 개발용 토큰)                                                                     |
 
 두 프로젝트 모두 홍보 사이트(`avocado-web`)처럼 이 저장소에 연결돼 `main`에 머지하면 배포되고, 바뀐 앱이 없으면 건너뜁니다(Affected Projects). 키오스크는 `apps/launcher/vercel.json`으로 `main`만 배포합니다.

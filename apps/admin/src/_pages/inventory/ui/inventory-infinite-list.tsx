@@ -7,14 +7,7 @@ import { InventoryRowActions } from "./inventory-row-actions";
 import { formatGameMeta, GameCategoryBadges, GameThumbnail } from "@/entities/game";
 import { InUseBadge, InventoryStatusBadge } from "@/entities/inventory";
 import { InfiniteList } from "@/shared/ui/infinite-list";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import type { InventoryEntry, InventoryFilter } from "@/entities/inventory";
 
 /** 모바일 재고 목록 */
@@ -30,8 +23,7 @@ export function InventoryInfiniteList({
   total: number;
 }) {
   const fetchMore = useCallback(
-    (offset: number, limit: number) =>
-      fetchInventoryAction(cafeId, filter, offset, limit),
+    (offset: number, limit: number) => fetchInventoryAction(cafeId, filter, offset, limit),
     [cafeId, filter],
   );
 
@@ -53,11 +45,7 @@ export function InventoryInfiniteList({
               <InventoryStatusBadge status={entry.status} />
               <InUseBadge count={entry.inUse} />
             </ItemTitle>
-            {entry.game.englishName && (
-              <ItemDescription className="truncate">
-                {entry.game.englishName}
-              </ItemDescription>
-            )}
+            {entry.game.englishName && <ItemDescription className="truncate">{entry.game.englishName}</ItemDescription>}
             <GameCategoryBadges game={entry.game} />
             <p className="text-xs text-muted-foreground">
               {formatGameMeta(entry.game)} · 보유 {entry.quantity}

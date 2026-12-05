@@ -101,8 +101,14 @@ describe("보유 게임", () => {
       .where(eq(inventoryItems.cafeId, CAFE))
       .orderBy(inventoryItems.gameId)
       .limit(3);
-    await db.update(inventoryItems).set({ status: "retired" }).where(and(eq(inventoryItems.cafeId, CAFE), eq(inventoryItems.gameId, first.gameId)));
-    await db.update(inventoryItems).set({ status: "maintenance" }).where(and(eq(inventoryItems.cafeId, CAFE), eq(inventoryItems.gameId, second.gameId)));
+    await db
+      .update(inventoryItems)
+      .set({ status: "retired" })
+      .where(and(eq(inventoryItems.cafeId, CAFE), eq(inventoryItems.gameId, first.gameId)));
+    await db
+      .update(inventoryItems)
+      .set({ status: "maintenance" })
+      .where(and(eq(inventoryItems.cafeId, CAFE), eq(inventoryItems.gameId, second.gameId)));
     await db.insert(playSessions).values(
       Array.from({ length: third.quantity + 1 }, (_, i) => ({
         id: `ps_eq_${i}`,
@@ -153,7 +159,10 @@ describe("보유 게임", () => {
 describe("대기", () => {
   it("등록하면 번호를 받고, 대기 팀 수와 내 순서에 보인다. 같은 번호로 또 등록하면 409", async () => {
     const before = KioskWaitlistStatusSchema.parse(await (await getWaitlist(request("/w"), ctx())).json());
-    const join = await postWaitlist(request("/w", { body: { name: "김대기", phone: "010-0000-7788", partySize: 2 } }), ctx());
+    const join = await postWaitlist(
+      request("/w", { body: { name: "김대기", phone: "010-0000-7788", partySize: 2 } }),
+      ctx(),
+    );
     expect(join.status).toBe(200);
     const { entry } = KioskWaitlistJoinResultSchema.parse(await join.json());
     expect(entry.partySize).toBe(2);
@@ -163,7 +172,10 @@ describe("대기", () => {
     expect(after.waitingTeams).toBe(before.waitingTeams + 1);
     expect(after.mine.map((m) => m.number)).toEqual([entry.number]);
 
-    const again = await postWaitlist(request("/w", { body: { name: "김대기", phone: "010-0000-7788", partySize: 2 } }), ctx());
+    const again = await postWaitlist(
+      request("/w", { body: { name: "김대기", phone: "010-0000-7788", partySize: 2 } }),
+      ctx(),
+    );
     expect(again.status).toBe(409);
     expect((await errorOf(again)).fieldErrors?.phone).toEqual(["이 전화번호로 이미 대기 중입니다."]);
   });

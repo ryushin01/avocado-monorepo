@@ -17,14 +17,7 @@ type FormTextFieldProps = ComponentProps<typeof Input> & {
 };
 
 /** 대화상자 폼의 글자 입력 칸. 라벨·입력·오류 문구를 잇고, 서버가 돌려준 값과 오류를 채운다. */
-export function FormTextField({
-  formState: form,
-  idPrefix,
-  name,
-  label,
-  id: givenId,
-  ...props
-}: FormTextFieldProps) {
+export function FormTextField({ formState: form, idPrefix, name, label, id: givenId, ...props }: FormTextFieldProps) {
   // id를 따로 넘기면 그것을 라벨·오류 문구 연결에도 그대로 쓴다.
   const id = givenId ?? `${idPrefix}-${name}`;
   const invalid = form.invalid(name);

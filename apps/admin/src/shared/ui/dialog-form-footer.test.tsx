@@ -6,7 +6,10 @@ import { Dialog, DialogContent } from "@avocado/ui/components/dialog";
 
 import { DialogFormFooter } from "./dialog-form-footer";
 
-const renderFooter = (props: { pending: boolean; disabled?: boolean }, onSubmit = (event: FormEvent) => event.preventDefault()) =>
+const renderFooter = (
+  props: { pending: boolean; disabled?: boolean },
+  onSubmit = (event: FormEvent) => event.preventDefault(),
+) =>
   render(
     <Dialog open>
       <DialogContent>

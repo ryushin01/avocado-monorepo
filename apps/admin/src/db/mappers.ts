@@ -16,15 +16,15 @@ import type { schema } from "./index";
 type Row<T extends { $inferSelect: unknown }> = T["$inferSelect"];
 /** 새로 넣는 행(시드·테스트). 버전(시퀀스)과 예약의 받은 곳(staff)은 DB 기본값을 쓴다. */
 export type New<T extends { version: number }> = Omit<T, "version" | "source"> & { version?: number } & (T extends {
-  source: infer S;
-}
-  ? { source?: S }
-  : unknown);
+    source: infer S;
+  }
+    ? { source?: S }
+    : unknown);
 type Insert<T extends { $inferInsert: unknown }> = T["$inferInsert"];
 
 const iso = (d: Date | null) => (d ? d.toISOString() : undefined);
 const date = (s: string | undefined) => (s ? new Date(s) : null);
-const opt = <T,>(v: T | null) => v ?? undefined;
+const opt = <T>(v: T | null) => v ?? undefined;
 
 export const toCafe = (r: Row<typeof schema.cafes>): Cafe => ({
   id: r.id,

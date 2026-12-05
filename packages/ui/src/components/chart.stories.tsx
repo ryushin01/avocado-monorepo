@@ -57,23 +57,23 @@ export const Bars: Story = {
         </BarChart>
       </ChartContainer>
       <DataTable label="요일별 이용 횟수 표">
-      <table>
-        <caption>요일별 이용 횟수</caption>
-        <thead>
-          <tr>
-            <th scope="col">요일</th>
-            <th scope="col">이용</th>
-          </tr>
-        </thead>
-        <tbody>
-          {DATA.map((d) => (
-            <tr key={d.day}>
-              <th scope="row">{d.day}</th>
-              <td>{d.plays}회</td>
+        <table>
+          <caption>요일별 이용 횟수</caption>
+          <thead>
+            <tr>
+              <th scope="col">요일</th>
+              <th scope="col">이용</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {DATA.map((d) => (
+              <tr key={d.day}>
+                <th scope="row">{d.day}</th>
+                <td>{d.plays}회</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </DataTable>
     </figure>
   ),

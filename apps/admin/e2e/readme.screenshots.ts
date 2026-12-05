@@ -26,10 +26,13 @@ const shoot = async (page: Page, name: string) => {
 
 /** 텍스트가 있는 요소가 화면 위쪽(viewport 높이의 ratio)에 오도록 스크롤합니다. */
 async function scrollToText(page: Page, text: string, ratio = 0.1) {
-  await page.getByText(text, { exact: false }).first().evaluate((element, at) => {
-    const top = element.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top - window.innerHeight * at, behavior: "instant" });
-  }, ratio);
+  await page
+    .getByText(text, { exact: false })
+    .first()
+    .evaluate((element, at) => {
+      const top = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight * at, behavior: "instant" });
+    }, ratio);
   await page.waitForTimeout(1200);
 }
 
@@ -115,10 +118,13 @@ test.describe("홍보 사이트", () => {
     await page.goto(WEB_URL);
     await shoot(page, "web-home");
     // 유형 소개 사이에서 화면 폭 가득 펼쳐지는 사진
-    await page.getByAltText("붉은 용 피규어와 기사 피규어").first().evaluate((element) => {
-      const rect = element.getBoundingClientRect();
-      window.scrollTo({ top: rect.top + window.scrollY - window.innerHeight * 0.3, behavior: "instant" });
-    });
+    await page
+      .getByAltText("붉은 용 피규어와 기사 피규어")
+      .first()
+      .evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        window.scrollTo({ top: rect.top + window.scrollY - window.innerHeight * 0.3, behavior: "instant" });
+      });
     await page.waitForTimeout(2000);
     await shoot(page, "web-space");
 

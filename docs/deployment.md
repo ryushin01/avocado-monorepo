@@ -34,24 +34,24 @@ DATABASE_URL=postgres://… pnpm --filter @avocado/admin create-admin --email ow
 
 ### 백오피스 (`apps/admin`)
 
-| 변수 | 운영 값 | 비고 |
-|---|---|---|
-| `DATABASE_URL` | 운영 PostgreSQL 주소 | 없으면 서버 디스크의 PGlite를 씀. 운영에서는 반드시 설정 |
-| `NEXTAUTH_URL` | 백오피스의 실제 주소 (`https://…`) | 로그인 후 돌아올 주소 |
-| `NEXTAUTH_SECRET` | 긴 임의 값 (`openssl rand -base64 32`) | 세션 서명용. 저장소의 개발 값을 쓰면 안 됨. 바꾸면 모든 로그인이 풀림 |
-| `SEED_DEMO` | 설정하지 않음 | 시연용 서버에서만 `1` |
-| `CRON_SECRET` | 긴 임의 값 | 하루 한 번 보관 기간이 지난 기록을 지우는 `/api/cron/retention`의 비밀 값. Vercel Cron이 `Authorization: Bearer <값>`으로 보낸다. 없으면 이 경로는 401 |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택) | 없으면 Sentry로 보내지 않음. 아래 "오류 확인" 참고 |
-| `BOOKING_API_TOKEN` | 긴 임의 값 (`openssl rand -base64 32`, 선택) | 홈페이지의 온라인 예약이 부르는 `/api/booking/*`의 토큰. 홈페이지에도 같은 값을 넣는다. 없으면 온라인 예약을 받지 않음(503) |
+| 변수                     | 운영 값                                      | 비고                                                                                                                                                   |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`           | 운영 PostgreSQL 주소                         | 없으면 서버 디스크의 PGlite를 씀. 운영에서는 반드시 설정                                                                                               |
+| `NEXTAUTH_URL`           | 백오피스의 실제 주소 (`https://…`)           | 로그인 후 돌아올 주소                                                                                                                                  |
+| `NEXTAUTH_SECRET`        | 긴 임의 값 (`openssl rand -base64 32`)       | 세션 서명용. 저장소의 개발 값을 쓰면 안 됨. 바꾸면 모든 로그인이 풀림                                                                                  |
+| `SEED_DEMO`              | 설정하지 않음                                | 시연용 서버에서만 `1`                                                                                                                                  |
+| `CRON_SECRET`            | 긴 임의 값                                   | 하루 한 번 보관 기간이 지난 기록을 지우는 `/api/cron/retention`의 비밀 값. Vercel Cron이 `Authorization: Bearer <값>`으로 보낸다. 없으면 이 경로는 401 |
+| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택)                 | 없으면 Sentry로 보내지 않음. 아래 "오류 확인" 참고                                                                                                     |
+| `BOOKING_API_TOKEN`      | 긴 임의 값 (`openssl rand -base64 32`, 선택) | 홈페이지의 온라인 예약이 부르는 `/api/booking/*`의 토큰. 홈페이지에도 같은 값을 넣는다. 없으면 온라인 예약을 받지 않음(503)                            |
 
 ### 런처 (`apps/launcher`, 키오스크마다 하나)
 
-| 변수 | 운영 값 | 비고 |
-|---|---|---|
-| `BACKOFFICE_URL` | 백오피스 주소 | 서버에서만 읽음 (손님 화면에 노출되지 않음) |
-| `LAUNCHER_CAFE_ID` | 이 키오스크가 놓인 매장 id | |
-| `KIOSK_API_TOKEN` | 백오피스 **매장 관리 → 매장 메뉴 → 키오스크 토큰**에서 발급한 값 | 운영에서 없으면 401. 다른 매장의 토큰이면 403. 발급할 때 한 번만 보임 |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택) | 빌드할 때 넣는다. 없으면 Sentry로 보내지 않음 |
+| 변수                     | 운영 값                                                          | 비고                                                                  |
+| ------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `BACKOFFICE_URL`         | 백오피스 주소                                                    | 서버에서만 읽음 (손님 화면에 노출되지 않음)                           |
+| `LAUNCHER_CAFE_ID`       | 이 키오스크가 놓인 매장 id                                       |                                                                       |
+| `KIOSK_API_TOKEN`        | 백오피스 **매장 관리 → 매장 메뉴 → 키오스크 토큰**에서 발급한 값 | 운영에서 없으면 401. 다른 매장의 토큰이면 403. 발급할 때 한 번만 보임 |
+| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택)                                     | 빌드할 때 넣는다. 없으면 Sentry로 보내지 않음                         |
 
 세 변수는 서버를 켤 때의 환경 변수를 읽습니다. 빌드 하나를 여러 매장에 쓸 수 있고, 값을 바꾸면 다시 시작만 하면 됩니다. 빌드할 때 없어도 됩니다(빌드 중에는 백오피스를 부르지 않고, 화면은 요청마다 그립니다). 운영에서 하나라도 빠지면 개발 기본값(강남점, localhost)을 쓰지 않고 백오피스를 부르지 않으며, 빠진 이름을 `launcher_config_missing` 로그로 남깁니다.
 
@@ -59,14 +59,14 @@ DATABASE_URL=postgres://… pnpm --filter @avocado/admin create-admin --email ow
 
 게임 이미지는 `cf.geekdo-images.com`에서 불러옵니다. 아래 변수는 모두 선택입니다. Sentry·PostHog 값이 없으면 아무것도 보내지 않고, 예약 값이 없으면 온라인 예약 화면이 매장 전화번호를 안내합니다.
 
-| 변수 | 설명 |
-|---|---|
-| `BACKOFFICE_URL` | 온라인 예약을 받는 백오피스 주소입니다. 서버에서만 읽습니다(손님 브라우저는 백오피스 주소를 모름). 서버를 켤 때 읽으므로 빌드할 때 없어도 됩니다. |
-| `BOOKING_API_TOKEN` | 백오피스의 `BOOKING_API_TOKEN`과 같은 값입니다. 비밀 값이며 서버에만 있습니다. 방문자 키(접속 주소의 HMAC)를 만들 때도 씁니다. |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN입니다. 브라우저에도 노출되는 값이며 비밀 값이 아닙니다. 빌드할 때 넣습니다. |
-| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | 빌드할 때 소스맵을 올립니다. `SENTRY_AUTH_TOKEN`은 비밀 값입니다. |
-| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog 프로젝트 키입니다. 브라우저에도 노출되는 값이며 비밀 값이 아닙니다. 빌드할 때 넣습니다. |
-| `NEXT_PUBLIC_POSTHOG_HOST` | PostHog 주소입니다. 없으면 `https://us.i.posthog.com`(EU는 `https://eu.i.posthog.com`). 빌드할 때 넣습니다. |
+| 변수                                                | 설명                                                                                                                                              |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BACKOFFICE_URL`                                    | 온라인 예약을 받는 백오피스 주소입니다. 서버에서만 읽습니다(손님 브라우저는 백오피스 주소를 모름). 서버를 켤 때 읽으므로 빌드할 때 없어도 됩니다. |
+| `BOOKING_API_TOKEN`                                 | 백오피스의 `BOOKING_API_TOKEN`과 같은 값입니다. 비밀 값이며 서버에만 있습니다. 방문자 키(접속 주소의 HMAC)를 만들 때도 씁니다.                    |
+| `NEXT_PUBLIC_SENTRY_DSN`                            | Sentry 프로젝트의 DSN입니다. 브라우저에도 노출되는 값이며 비밀 값이 아닙니다. 빌드할 때 넣습니다.                                                 |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | 빌드할 때 소스맵을 올립니다. `SENTRY_AUTH_TOKEN`은 비밀 값입니다.                                                                                 |
+| `NEXT_PUBLIC_POSTHOG_KEY`                           | PostHog 프로젝트 키입니다. 브라우저에도 노출되는 값이며 비밀 값이 아닙니다. 빌드할 때 넣습니다.                                                   |
+| `NEXT_PUBLIC_POSTHOG_HOST`                          | PostHog 주소입니다. 없으면 `https://us.i.posthog.com`(EU는 `https://eu.i.posthog.com`). 빌드할 때 넣습니다.                                       |
 
 Sentry로 보내는 내용은 오류와 스택 정보이고, 쿠키, 헤더, 쿼리 문자열, 사용자 정보, 방문 세션, 이동·클릭 기록은 모으지 않습니다. 오류에 붙는 콜백 인수, 일반 객체로 거부된 Promise의 필드 값, 주소의 `#` 뒤도 보내기 전에 지웁니다(`apps/web/src/shared/config/sentry.ts`). 브라우저는 같은 주소의 `/monitoring`으로 보내므로 CSP를 넓히지 않습니다. 브라우저 SDK는 DSN이 있을 때만 첫 화면 뒤(load 뒤 한가할 때, load가 10초 안에 오지 않으면 그때 바로)에 따로 받고(`apps/web/src/shared/lib/monitoring`), 받는 동안 난 오류는 20개까지 모았다가 보냅니다. 처음부터 받던 때보다 홈의 첫 로딩 JS가 259 kB에서 201 kB(gzip, 옛 브라우저용 `noModule` 폴리필 제외)로 줄었습니다.
 

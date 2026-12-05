@@ -6,9 +6,7 @@ import { firstParam } from "@/shared/lib/search-params";
 import type { PlayHistoryFilter } from "./types";
 
 export const playStartSchema = z.object({
-  gameId: z
-    .string({ error: "이용할 게임을 선택해주세요." })
-    .min(1, "이용할 게임을 선택해주세요."),
+  gameId: z.string({ error: "이용할 게임을 선택해주세요." }).min(1, "이용할 게임을 선택해주세요."),
   playerCount: z.coerce
     .number({ error: "인원을 입력해주세요." })
     .int("인원은 정수여야 합니다.")
@@ -28,9 +26,7 @@ export const playHistoryFilterSchema = z.object({
 });
 
 /** URL 검색 파라미터 → 이용 기록 필터. 알 수 없는 값은 무시한다. */
-export function parsePlayHistoryFilter(
-  params: Record<string, string | string[] | undefined>,
-): PlayHistoryFilter {
+export function parsePlayHistoryFilter(params: Record<string, string | string[] | undefined>): PlayHistoryFilter {
   const date = z.iso.date().safeParse(firstParam(params.date));
   return {
     q: parseGameListFilter(params).q,

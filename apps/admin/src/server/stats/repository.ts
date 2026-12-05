@@ -6,39 +6,20 @@ import { and, gte, inArray, lt } from "drizzle-orm";
 
 import type { Database } from "@/db/index";
 import { toCafe, toGame, toInventoryItem, toPlay } from "@/db/mappers";
-import {
-  cafes as cafeTable,
-  games as gameTable,
-  inventoryItems,
-  playSessions,
-} from "@/db/schema";
-import {
-  DAY,
-  inKst,
-  KST_ZONE,
-  minutesBetween,
-  startOfKstDay,
-  toKstDate,
-} from "@/shared/lib/kst-time";
+import { cafes as cafeTable, games as gameTable, inventoryItems, playSessions } from "@/db/schema";
+import { DAY, inKst, KST_ZONE, minutesBetween, startOfKstDay, toKstDate } from "@/shared/lib/kst-time";
 import type { Cafe } from "@/entities/cafe";
 import type { BoardGame } from "@/entities/game";
 import type { InventoryItem } from "@/entities/inventory";
 import type { PlaySession } from "@/entities/play";
 
-import type {
-  CafeStats,
-  GameTurnover,
-  HeatmapCell,
-  StatPeriod,
-  StatsSummary,
-} from "@/entities/stat";
+import type { CafeStats, GameTurnover, HeatmapCell, StatPeriod, StatsSummary } from "@/entities/stat";
 import { WEEKDAYS } from "@/entities/stat";
 
 const HOUR = 3_600_000;
 
 /** 평균. 값이 없으면 null */
-const average = (values: number[]) =>
-  values.length === 0 ? null : values.reduce((s, v) => s + v, 0) / values.length;
+const average = (values: number[]) => (values.length === 0 ? null : values.reduce((s, v) => s + v, 0) / values.length);
 
 const round1 = (n: number | null) => (n === null ? null : Math.round(n * 10) / 10);
 
@@ -123,8 +104,7 @@ export function summarizeStats(db: StatsData, cafeIds: string[], period: StatPer
   const previous = between(prevFrom, from);
 
   // 일별 (이번 기간 i번째 날 ↔ 지난 기간 i번째 날)
-  const dayIndex = (iso: string, start: number) =>
-    Math.floor((Date.parse(iso) - start) / DAY);
+  const dayIndex = (iso: string, start: number) => Math.floor((Date.parse(iso) - start) / DAY);
   const countByDay = (plays: PlaySession[], start: number) => {
     const counts = Array.from({ length: period }, () => 0);
     for (const p of plays) counts[dayIndex(p.startedAt, start)]++;
@@ -248,11 +228,7 @@ async function loadStatsData(db: Database, cafeIds: string[], from: Date, to: Da
       .select()
       .from(playSessions)
       .where(
-        and(
-          inArray(playSessions.cafeId, cafeIds),
-          gte(playSessions.startedAt, from),
-          lt(playSessions.startedAt, to),
-        ),
+        and(inArray(playSessions.cafeId, cafeIds), gte(playSessions.startedAt, from), lt(playSessions.startedAt, to)),
       ),
     db.select().from(inventoryItems).where(inArray(inventoryItems.cafeId, cafeIds)),
     db.select().from(gameTable),

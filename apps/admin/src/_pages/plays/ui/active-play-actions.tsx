@@ -56,12 +56,7 @@ export function ActivePlayActions({ play }: { play: PlayEntry }) {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`${play.game.name} 이용 메뉴`}
-              disabled={pending}
-            />
+            <Button variant="ghost" size="icon-sm" aria-label={`${play.game.name} 이용 메뉴`} disabled={pending} />
           }
         >
           <MoreHorizontal />
@@ -79,8 +74,8 @@ export function ActivePlayActions({ play }: { play: PlayEntry }) {
           <AlertDialogHeader>
             <AlertDialogTitle>이용 기록을 취소할까요?</AlertDialogTitle>
             <AlertDialogDescription>
-              &lsquo;{play.game.name}&rsquo; 이용 기록을 지웁니다. 잘못 입력했을 때만
-              쓰세요. 지운 기록은 인기 순위에도 들어가지 않습니다.
+              &lsquo;{play.game.name}&rsquo; 이용 기록을 지웁니다. 잘못 입력했을 때만 쓰세요. 지운 기록은 인기 순위에도
+              들어가지 않습니다.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

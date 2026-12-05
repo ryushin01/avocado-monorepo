@@ -5,13 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@avocado/ui/components/card";
 import { Skeleton } from "@avocado/ui/components/skeleton";
 
 import { DemoLogin, LoginForm, type DemoAccount } from "@/features/auth";
@@ -120,7 +114,12 @@ async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchP
   // 같은 사이트 안의 경로로만 돌아간다.
   const callback = firstParam(params.callbackUrl);
   const callbackUrl = callback?.startsWith("/") && !callback.startsWith("//") ? callback : "/";
-  const form = <LoginForm callbackUrl={callbackUrl} initialError={error ? (ERRORS[error] ?? ERRORS.CredentialsSignin) : undefined} />;
+  const form = (
+    <LoginForm
+      callbackUrl={callbackUrl}
+      initialError={error ? (ERRORS[error] ?? ERRORS.CredentialsSignin) : undefined}
+    />
+  );
   if (!isDemoMode()) return form;
   return (
     <>

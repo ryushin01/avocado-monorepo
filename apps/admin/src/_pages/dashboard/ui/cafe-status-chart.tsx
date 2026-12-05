@@ -3,12 +3,7 @@
 import { CircleCheck, Trash2, Wrench, type LucideIcon } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@avocado/ui/components/chart";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@avocado/ui/components/chart";
 import type { CafeInventoryStats } from "@/entities/inventory";
 import { INVENTORY_STATUS_LABELS, type InventoryStatus } from "@/entities/inventory";
 
@@ -25,10 +20,7 @@ const STATUS_STYLE: Record<InventoryStatus, { color: string; icon: LucideIcon }>
 const ORDER = ["available", "maintenance", "retired"] as const;
 
 const chartConfig = Object.fromEntries(
-  ORDER.map((status) => [
-    status,
-    { label: INVENTORY_STATUS_LABELS[status], color: STATUS_STYLE[status].color },
-  ]),
+  ORDER.map((status) => [status, { label: INVENTORY_STATUS_LABELS[status], color: STATUS_STYLE[status].color }]),
 ) satisfies ChartConfig;
 
 /** 관리자용: 매장별 재고 상태 구성 (가로 누적 막대, 게임 종류 수) */
@@ -47,10 +39,7 @@ export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
           const { color, icon: Icon } = STATUS_STYLE[status];
           return (
             <li key={status} className="flex items-center gap-1.5">
-              <span
-                className="size-2.5 shrink-0 rounded-[2px]"
-                style={{ backgroundColor: color }}
-              />
+              <span className="size-2.5 shrink-0 rounded-[2px]" style={{ backgroundColor: color }} />
               <Icon className="size-3.5 text-muted-foreground" />
               {INVENTORY_STATUS_LABELS[status]}
             </li>
@@ -72,13 +61,7 @@ export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
           barCategoryGap={10}
         >
           <CartesianGrid horizontal={false} />
-          <YAxis
-            dataKey="name"
-            type="category"
-            tickLine={false}
-            axisLine={false}
-            width={88}
-          />
+          <YAxis dataKey="name" type="category" tickLine={false} axisLine={false} width={88} />
           <XAxis type="number" hide allowDecimals={false} />
           <ChartTooltip
             cursor={{ fillOpacity: 0.5 }}
@@ -96,9 +79,7 @@ export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
                       />
                       {INVENTORY_STATUS_LABELS[name as InventoryStatus]}
                     </span>
-                    <span className="font-medium tabular-nums text-foreground">
-                      {String(value)}종
-                    </span>
+                    <span className="font-medium tabular-nums text-foreground">{String(value)}종</span>
                   </div>
                 )}
               />

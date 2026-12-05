@@ -8,7 +8,13 @@ const meta = {
   title: "홈페이지/GameTile",
   component: GameTile,
   args: { game: CATALOG_GAMES[0], sizes: "240px" },
-  decorators: [(Story) => <div className="w-60"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof GameTile>;
 
 export default meta;

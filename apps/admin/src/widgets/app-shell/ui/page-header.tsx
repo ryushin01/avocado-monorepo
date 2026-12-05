@@ -2,12 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@avocado/ui/components/breadcrumb";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from "@avocado/ui/components/breadcrumb";
 import { SidebarTrigger } from "@avocado/ui/components/sidebar";
 import { NAV_ICONS } from "../model/nav-icons";
 import { findNavItem } from "../model/navigation";
@@ -25,9 +20,7 @@ export function PageHeader() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbPage className="bo-chip" data-current="">
-              <span className="bo-chip__sign">
-                {Icon ? <Icon className="size-4" aria-hidden /> : "/"}
-              </span>
+              <span className="bo-chip__sign">{Icon ? <Icon className="size-4" aria-hidden /> : "/"}</span>
               <span className="bo-chip__label">{current?.title ?? ""}</span>
             </BreadcrumbPage>
           </BreadcrumbItem>

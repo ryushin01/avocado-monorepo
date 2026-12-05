@@ -27,9 +27,7 @@ export default function StaffPage() {
 async function StaffContent() {
   const me = await requireRole(["admin"]);
   const [users, cafes] = await Promise.all([listUsers(), listCafes()]);
-  const cafeOptions = cafes
-    .filter((c) => c.status === "open")
-    .map((c) => ({ value: c.id, label: c.name }));
+  const cafeOptions = cafes.filter((c) => c.status === "open").map((c) => ({ value: c.id, label: c.name }));
   const activeCount = users.filter((u) => u.active).length;
 
   return (
@@ -43,12 +41,7 @@ async function StaffContent() {
       <p className="text-sm text-muted-foreground">
         재직 {activeCount}명 · 퇴사 {users.length - activeCount}명
       </p>
-      <StaffList
-        users={users}
-        cafes={cafes}
-        cafeOptions={cafeOptions}
-        currentUserId={me.id}
-      />
+      <StaffList users={users} cafes={cafes} cafeOptions={cafeOptions} currentUserId={me.id} />
     </>
   );
 }

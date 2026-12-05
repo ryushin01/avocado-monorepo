@@ -47,7 +47,6 @@ export const addToWaitlist = async (cafeId: string, input: WaitlistInput) =>
   (await waitlist()).add(cafeId, input, new Date());
 export const setWaitlistStatus = async (cafeId: string, id: string, status: WaitlistStatus) =>
   (await waitlist()).setStatus(cafeId, id, status, new Date());
-export const countActiveWaitlist = async (cafeId: string) =>
-  (await waitlist()).countActive(cafeId);
+export const countActiveWaitlist = async (cafeId: string) => (await waitlist()).countActive(cafeId);
 export const findWaitlistForKiosk = async (cafeId: string, last4: string) =>
   (await waitlist()).findForKiosk(cafeId, last4);

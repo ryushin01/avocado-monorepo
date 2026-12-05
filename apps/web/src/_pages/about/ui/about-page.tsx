@@ -48,8 +48,8 @@ export default function AboutPage() {
           <section className="flex flex-col gap-4">
             <h1 className="text-3xl font-bold text-balance md:text-4xl">{BRAND.tagline}</h1>
             <p className="max-w-2xl tracking-tighter text-muted-foreground">
-              {BRAND.name}는 처음 오신 분도, 오래 즐겨 오신 분도 함께 어울릴 수 있는 공간입니다. 오늘 모임에 맞는
-              게임을 찾아 편하게 즐겨보세요.
+              {BRAND.name}는 처음 오신 분도, 오래 즐겨 오신 분도 함께 어울릴 수 있는 공간입니다. 오늘 모임에 맞는 게임을
+              찾아 편하게 즐겨보세요.
             </p>
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, body }) => (
@@ -61,7 +61,6 @@ export default function AboutPage() {
               ))}
             </ul>
           </section>
-
         </div>
 
         <StoreTour />

@@ -87,7 +87,12 @@ export function logError(service: string, event: string, fields: Fields = {}) {
     reporter({
       service,
       event,
-      error: error === undefined ? undefined : error instanceof Error ? redactError(error) : new Error(redactSecrets(String(error))),
+      error:
+        error === undefined
+          ? undefined
+          : error instanceof Error
+            ? redactError(error)
+            : new Error(redactSecrets(String(error))),
       fields: rest,
     });
   } catch {

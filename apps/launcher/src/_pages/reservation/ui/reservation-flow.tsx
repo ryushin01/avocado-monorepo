@@ -40,7 +40,10 @@ export function ReservationFlow() {
     startTransition(async () => {
       const result = await checkInAction(reservation.id, phone4);
       if (!result.ok) {
-        return setStep({ name: "enter", message: result.error?.message ?? "도착을 알리지 못했습니다. 직원에게 문의해주세요." });
+        return setStep({
+          name: "enter",
+          message: result.error?.message ?? "도착을 알리지 못했습니다. 직원에게 문의해주세요.",
+        });
       }
       setStep({ name: "arrived", reservation: result.data.reservation });
     });
@@ -52,9 +55,14 @@ export function ReservationFlow() {
         <CheckCircle2 aria-hidden strokeWidth={1} className="size-14 text-emerald-400" />
         <h2 className="text-4xl tracking-[-0.02em]">도착을 알렸습니다</h2>
         <p className="text-lg text-muted-foreground">
-          {step.reservation.maskedName}님, {formatKstTime(step.reservation.startsAt)} 예약 {step.reservation.partySize}명. 직원이 곧 자리로 안내해드립니다.
+          {step.reservation.maskedName}님, {formatKstTime(step.reservation.startsAt)} 예약 {step.reservation.partySize}
+          명. 직원이 곧 자리로 안내해드립니다.
         </p>
-        <Button size="lg" className={cn(kioskSolidButton, "h-12 px-7 text-base")} onClick={() => setStep({ name: "enter" })}>
+        <Button
+          size="lg"
+          className={cn(kioskSolidButton, "h-12 px-7 text-base")}
+          onClick={() => setStep({ name: "enter" })}
+        >
           처음으로
         </Button>
       </div>

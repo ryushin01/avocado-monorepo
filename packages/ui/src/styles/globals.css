@@ -7,14 +7,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   /*
    * 백오피스·런처는 next/font가 html에 걸어 둔 Geist 변수(--font-geist-sans·--font-geist-mono)를 씁니다.
    * Geist에 없는 한글은 운영체제 고딕으로 이어집니다. 변수가 없는 앱(런처의 고정폭 등)에서도 값이
    * 무효가 되지 않도록 var()에 대체 값을 둡니다. 홍보 사이트(apps/web)는 자기 globals.css에서 다시 정합니다.
    */
   --font-sans:
-    var(--font-geist-sans, system-ui), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR",
-    system-ui, sans-serif;
+    var(--font-geist-sans, system-ui), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
   --font-mono:
     var(--font-geist-mono, ui-monospace), ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo",
     "Malgun Gothic", monospace;
@@ -72,6 +72,7 @@
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
+
   /* 옅은 붉은 배경(destructive/10) 위 붉은 글자도 4.5:1을 넘도록 red-700을 쓴다(red-600은 4.0:1). */
   --destructive: oklch(0.505 0.213 27.518);
   --border: oklch(0.922 0 0);
@@ -109,8 +110,8 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -123,7 +124,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(1 0 0 / 0.1);
   --sidebar-ring: oklch(0.556 0 0);
 }
 
@@ -131,9 +132,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }

@@ -38,9 +38,7 @@ export function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col break-keep bg-page">
         <SkipLink />
-        <SiteMenuProvider
-          categories={CATEGORY_INFO.map(({ key, label }) => ({ key, label }))}
-        >
+        <SiteMenuProvider categories={CATEGORY_INFO.map(({ key, label }) => ({ key, label }))}>
           <div className="flex flex-1 flex-col">{children}</div>
         </SiteMenuProvider>
         <SiteFooter />

@@ -29,13 +29,7 @@ import type { BoardGame } from "@/entities/game";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
-export function AddInventoryDialog({
-  cafeId,
-  cafeName,
-}: {
-  cafeId: string;
-  cafeName: string;
-}) {
+export function AddInventoryDialog({ cafeId, cafeName }: { cafeId: string; cafeName: string }) {
   const [open, setOpen] = useState(false);
   const [games, setGames] = useState<BoardGame[] | null>(null);
   const [loading, startLoading] = useTransition();
@@ -67,8 +61,8 @@ export function AddInventoryDialog({
           <DialogHeader>
             <DialogTitle>재고에 게임 추가</DialogTitle>
             <DialogDescription>
-              카탈로그에서 {cafeName}에 아직 없는 게임을 골라 추가합니다. 추가
-              직후 상태는 &lsquo;이용 가능&rsquo;입니다.
+              카탈로그에서 {cafeName}에 아직 없는 게임을 골라 추가합니다. 추가 직후 상태는 &lsquo;이용
+              가능&rsquo;입니다.
             </DialogDescription>
           </DialogHeader>
 
@@ -104,9 +98,7 @@ export function AddInventoryDialog({
                           <ComboboxItem key={game.id} value={game}>
                             {game.name}
                             {game.englishName && (
-                              <span className="truncate text-xs text-muted-foreground">
-                                {game.englishName}
-                              </span>
+                              <span className="truncate text-xs text-muted-foreground">{game.englishName}</span>
                             )}
                           </ComboboxItem>
                         )}

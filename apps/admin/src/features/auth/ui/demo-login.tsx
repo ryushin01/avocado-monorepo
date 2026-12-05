@@ -18,12 +18,24 @@ const subscribeNothing = () => () => {};
  * 공개 데모 전용: 시드 계정으로 바로 로그인하는 버튼. 비밀번호를 몰라도 둘러볼 수 있게 한다.
  * 데모가 아닐 때는 로그인 화면이 이 컴포넌트를 그리지 않는다.
  */
-export function DemoLogin({ accounts, password, callbackUrl }: { accounts: DemoAccount[]; password: string; callbackUrl: string }) {
+export function DemoLogin({
+  accounts,
+  password,
+  callbackUrl,
+}: {
+  accounts: DemoAccount[];
+  password: string;
+  callbackUrl: string;
+}) {
   const router = useRouter();
   const [error, setError] = useState<string>();
   const [pendingEmail, setPendingEmail] = useState<string>();
   const [pending, startTransition] = useTransition();
-  const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
 
   const login = (email: string) => {
     setPendingEmail(email);
@@ -58,7 +70,11 @@ export function DemoLogin({ accounts, password, callbackUrl }: { accounts: DemoA
           disabled={pending || !hydrated}
           onClick={() => login(account.email)}
         >
-          {pending && pendingEmail === account.email ? <Loader2 className="animate-spin" aria-hidden="true" /> : <LogIn aria-hidden="true" />}
+          {pending && pendingEmail === account.email ? (
+            <Loader2 className="animate-spin" aria-hidden="true" />
+          ) : (
+            <LogIn aria-hidden="true" />
+          )}
           <span className="flex flex-col">
             <span>{account.label}로 둘러보기</span>
             <span className="text-xs font-normal text-muted-foreground">

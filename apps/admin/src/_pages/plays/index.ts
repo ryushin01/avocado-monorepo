@@ -1,3 +1,1 @@
-export {
-  default as PlaysPage,
-} from "./ui/plays-page";
+export { default as PlaysPage } from "./ui/plays-page";

@@ -38,9 +38,7 @@ describe("createRateLimiter", () => {
 
   it("동시에 들어온 요청도 빠짐없이 센다", async () => {
     const limiter = createRateLimiter(await createTestDb());
-    const results = await Promise.all(
-      Array.from({ length: 6 }, () => limiter.consume("a", rule, start)),
-    );
+    const results = await Promise.all(Array.from({ length: 6 }, () => limiter.consume("a", rule, start)));
     expect(results.filter((r) => r.allowed)).toHaveLength(3);
   });
 });

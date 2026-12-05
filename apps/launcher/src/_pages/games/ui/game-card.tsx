@@ -7,8 +7,7 @@ import { cn } from "@avocado/ui/lib/utils";
 import { MonoLabel } from "@/shared/ui/kiosk-header";
 import { AvailabilityBadge } from "./availability-badge";
 
-const range = (min: number, max: number, unit: string) =>
-  min === max ? `${min}${unit}` : `${min}–${max}${unit}`;
+const range = (min: number, max: number, unit: string) => (min === max ? `${min}${unit}` : `${min}–${max}${unit}`);
 
 /**
  * 레퍼런스의 작업 목록처럼 둥근 표지, 고정폭 번호·정보 줄, 큰 이름, 아래 가는 선으로 된 게임 카드.

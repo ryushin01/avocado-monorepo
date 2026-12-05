@@ -11,14 +11,7 @@ import { PopularGamesChart } from "./popular-games-chart";
 import { StatTile } from "./stat-tile";
 import { PageHeading } from "@/widgets/app-shell";
 import { buttonVariants } from "@avocado/ui/components/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@avocado/ui/components/card";
 import { Skeleton } from "@avocado/ui/components/skeleton";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { visibleCafes } from "@/entities/user";
@@ -77,9 +70,7 @@ async function DashboardContent() {
       />
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-        {isAdmin && (
-          <StatTile label="운영 매장" value={totals.cafeCount} unit="개" icon={Store} />
-        )}
+        {isAdmin && <StatTile label="운영 매장" value={totals.cafeCount} unit="개" icon={Store} />}
         <StatTile
           label="보유 게임"
           value={totals.gameCount}
@@ -87,22 +78,9 @@ async function DashboardContent() {
           icon={Dices}
           hint={isAdmin ? "매장이 달라도 같은 게임은 한 번만 셉니다" : undefined}
         />
-        <StatTile
-          label="보유 박스"
-          value={totals.boxCount}
-          unit="개"
-          icon={Boxes}
-          hint="폐기 제외"
-        />
-        <StatTile
-          label="점검 중"
-          value={totals.maintenanceCount}
-          unit="종"
-          icon={Wrench}
-        />
-        {!isAdmin && (
-          <StatTile label="폐기" value={totals.retiredCount} unit="종" icon={Trash2} />
-        )}
+        <StatTile label="보유 박스" value={totals.boxCount} unit="개" icon={Boxes} hint="폐기 제외" />
+        <StatTile label="점검 중" value={totals.maintenanceCount} unit="종" icon={Wrench} />
+        {!isAdmin && <StatTile label="폐기" value={totals.retiredCount} unit="종" icon={Trash2} />}
         <StatTile label="지금 이용 중" value={usage.totals.inUse} unit="건" icon={Timer} />
         <StatTile
           label="오늘 이용"
@@ -118,8 +96,7 @@ async function DashboardContent() {
           <CardHeader>
             <CardTitle>인기 게임 순위</CardTitle>
             <CardDescription>
-              {isAdmin ? "전체 매장" : (myCafe?.name ?? "소속 매장")}에서 많이 이용된
-              게임 1~10위
+              {isAdmin ? "전체 매장" : (myCafe?.name ?? "소속 매장")}에서 많이 이용된 게임 1~10위
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -152,9 +129,7 @@ async function DashboardContent() {
         <Card>
           <CardHeader>
             <CardTitle>유형별 보유 게임</CardTitle>
-            <CardDescription>
-              폐기 제외. 여러 유형에 속한 게임은 각 유형에 모두 셉니다.
-            </CardDescription>
+            <CardDescription>폐기 제외. 여러 유형에 속한 게임은 각 유형에 모두 셉니다.</CardDescription>
           </CardHeader>
           <CardContent>
             <CategoryChart data={summary.categories} />
@@ -164,16 +139,10 @@ async function DashboardContent() {
         <Card>
           <CardHeader>
             <CardTitle>인원수별 플레이 가능 게임</CardTitle>
-            <CardDescription>
-              폐기 제외. 손님 수에 맞는 게임이 몇 종인지 보여줍니다.
-            </CardDescription>
+            <CardDescription>폐기 제외. 손님 수에 맞는 게임이 몇 종인지 보여줍니다.</CardDescription>
           </CardHeader>
           <CardContent>
-            <DistributionChart
-              data={summary.players}
-              caption="인원수별 플레이 가능 게임"
-              bucketHeader="인원"
-            />
+            <DistributionChart data={summary.players} caption="인원수별 플레이 가능 게임" bucketHeader="인원" />
           </CardContent>
         </Card>
         <Card>
@@ -182,11 +151,7 @@ async function DashboardContent() {
             <CardDescription>폐기 제외. 최소 플레이 시간 기준입니다.</CardDescription>
           </CardHeader>
           <CardContent>
-            <DistributionChart
-              data={summary.playTime}
-              caption="플레이 시간별 게임"
-              bucketHeader="최소 플레이 시간"
-            />
+            <DistributionChart data={summary.playTime} caption="플레이 시간별 게임" bucketHeader="최소 플레이 시간" />
           </CardContent>
         </Card>
       </div>

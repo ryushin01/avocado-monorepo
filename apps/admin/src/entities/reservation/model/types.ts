@@ -64,5 +64,4 @@ const TRANSITIONS: Record<ReservationStatus, readonly ReservationStatus[]> = {
   no_show: [],
 };
 
-export const canChangeReservation = (from: ReservationStatus, to: ReservationStatus) =>
-  TRANSITIONS[from].includes(to);
+export const canChangeReservation = (from: ReservationStatus, to: ReservationStatus) => TRANSITIONS[from].includes(to);

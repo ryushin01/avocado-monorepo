@@ -7,29 +7,12 @@ import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@avocado/ui/components/alert";
 import { Badge } from "@avocado/ui/components/badge";
 import { Button } from "@avocado/ui/components/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@avocado/ui/components/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@avocado/ui/components/dialog";
 import { Field, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
 
-import {
-  issueKioskTokenAction,
-  listKioskDevicesAction,
-  revokeKioskDeviceAction,
-} from "../api/actions";
+import { issueKioskTokenAction, listKioskDevicesAction, revokeKioskDeviceAction } from "../api/actions";
 import type { KioskDevice } from "@/entities/cafe";
 import { formatDateTime } from "@/shared/lib/format";
 

@@ -38,7 +38,10 @@ export function ErrorNotice({ error, retry }: { error: unknown; retry: () => voi
             <RotateCw />
             다시 시도
           </Button>
-          <Link href="/" className={buttonVariants({ variant: "outline", className: cn(kioskOutlineButton, "h-16 px-7 text-base") })}>
+          <Link
+            href="/"
+            className={buttonVariants({ variant: "outline", className: cn(kioskOutlineButton, "h-16 px-7 text-base") })}
+          >
             <House />
             처음 화면으로
           </Link>

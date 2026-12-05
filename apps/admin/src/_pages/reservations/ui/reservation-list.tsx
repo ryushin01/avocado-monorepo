@@ -1,29 +1,9 @@
 import { CalendarX, MapPinCheck } from "lucide-react";
 
 import { Badge } from "@avocado/ui/components/badge";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@avocado/ui/components/empty";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@avocado/ui/components/item";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@avocado/ui/components/empty";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 
 import { formatPhone } from "@/entities/guest";
 import type { CafeTable } from "@/entities/cafe";
@@ -67,7 +47,9 @@ export function ReservationList({
             <CalendarX />
           </EmptyMedia>
           <EmptyTitle>예약이 없습니다</EmptyTitle>
-          <EmptyDescription>&lsquo;예약 등록&rsquo;으로 전화 예약을 기록하세요. 손님의 온라인 예약도 여기에 들어옵니다.</EmptyDescription>
+          <EmptyDescription>
+            &lsquo;예약 등록&rsquo;으로 전화 예약을 기록하세요. 손님의 온라인 예약도 여기에 들어옵니다.
+          </EmptyDescription>
         </EmptyHeader>
       </Empty>
     );

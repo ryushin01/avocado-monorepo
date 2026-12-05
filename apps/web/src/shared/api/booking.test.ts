@@ -44,7 +44,8 @@ const closedUrl = urlOf(closedServer);
 await new Promise<void>((resolve) => closedServer.close(() => resolve()));
 
 process.env.BACKOFFICE_URL = backofficeUrl;
-const { BOOKING_CONFIG, fetchBookingAvailability, fetchBookingOptions, submitBooking, visitorKey } = await import("./booking");
+const { BOOKING_CONFIG, fetchBookingAvailability, fetchBookingOptions, submitBooking, visitorKey } =
+  await import("./booking");
 
 const json = (status: number, body: unknown) => () => ({ status, json: body });
 const logs = () => vi.mocked(console.error).mock.calls.map(([line]) => JSON.parse(line as string));
@@ -92,7 +93,12 @@ describe("백오피스 예약 API 호출", () => {
   });
 
   it("빈 시각은 매장 경로에 날짜·인원을 붙여 묻는다", async () => {
-    const body = { cafe: { id: "c a", name: "강남점" }, date: "2026-11-21", partySize: 2, slots: [{ time: "18:00", available: true }] };
+    const body = {
+      cafe: { id: "c a", name: "강남점" },
+      date: "2026-11-21",
+      partySize: 2,
+      slots: [{ time: "18:00", available: true }],
+    };
     reply = json(200, body);
 
     expect(await fetchBookingAvailability("c a", "2026-11-21", 2)).toEqual({ ok: true, data: body });
@@ -100,12 +106,20 @@ describe("백오피스 예약 API 호출", () => {
   });
 
   it("손님이 고칠 수 있는 거절(빈자리 없음 등)은 문구·칸과 함께 rejected", async () => {
-    const error = { code: "full", message: "그 시각에는 빈 테이블이 없습니다.", fieldErrors: { time: ["그 시각에는 빈 테이블이 없습니다."] } };
+    const error = {
+      code: "full",
+      message: "그 시각에는 빈 테이블이 없습니다.",
+      fieldErrors: { time: ["그 시각에는 빈 테이블이 없습니다."] },
+    };
     reply = json(409, error);
 
     expect(await submitBooking("c_a", request)).toEqual({ ok: false, reason: "rejected", error });
     const [sent] = received;
-    expect([sent.method, sent.headers["content-type"], JSON.parse(sent.body)]).toEqual(["POST", "application/json", request]);
+    expect([sent.method, sent.headers["content-type"], JSON.parse(sent.body)]).toEqual([
+      "POST",
+      "application/json",
+      request,
+    ]);
     expect(logs()).toEqual([]);
   });
 
@@ -142,7 +156,9 @@ describe("백오피스 예약 API 호출", () => {
       const pending = fetchBookingOptions();
       await vi.advanceTimersByTimeAsync(5000);
       expect(await pending).toEqual({ ok: false, reason: "unreachable" });
-      expect(logs()).toEqual([expect.objectContaining({ event: "booking_unreachable", message: expect.stringContaining("5000ms") })]);
+      expect(logs()).toEqual([
+        expect.objectContaining({ event: "booking_unreachable", message: expect.stringContaining("5000ms") }),
+      ]);
     } finally {
       vi.useRealTimers();
     }

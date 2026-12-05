@@ -66,14 +66,7 @@ export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`${game.name} 메뉴`}
-              disabled={pending}
-            />
-          }
+          render={<Button variant="ghost" size="icon-sm" aria-label={`${game.name} 메뉴`} disabled={pending} />}
         >
           <MoreHorizontal />
         </DropdownMenuTrigger>
@@ -90,10 +83,7 @@ export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
               <RefreshCw className="size-3.5" />
               상태 변경
             </DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={entry.status}
-              onValueChange={changeStatus}
-            >
+            <DropdownMenuRadioGroup value={entry.status} onValueChange={changeStatus}>
               {INVENTORY_STATUSES.map((status) => (
                 <DropdownMenuRadioItem key={status} value={status} closeOnClick>
                   {INVENTORY_STATUS_LABELS[status]}
@@ -102,29 +92,22 @@ export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            variant="destructive"
-            onClick={() => setRemoveOpen(true)}
-          >
+          <DropdownMenuItem variant="destructive" onClick={() => setRemoveOpen(true)}>
             <Trash2 />
             재고에서 제외
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <InventoryEditDialog
-        entry={entry}
-        open={editOpen}
-        onOpenChange={setEditOpen}
-      />
+      <InventoryEditDialog entry={entry} open={editOpen} onOpenChange={setEditOpen} />
 
       <AlertDialog open={removeOpen} onOpenChange={setRemoveOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>재고에서 제외할까요?</AlertDialogTitle>
             <AlertDialogDescription>
-              &lsquo;{game.name}&rsquo;을(를) 이 매장 재고에서 제외합니다.
-              카탈로그와 다른 매장의 재고에는 영향이 없습니다.
+              &lsquo;{game.name}&rsquo;을(를) 이 매장 재고에서 제외합니다. 카탈로그와 다른 매장의 재고에는 영향이
+              없습니다.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

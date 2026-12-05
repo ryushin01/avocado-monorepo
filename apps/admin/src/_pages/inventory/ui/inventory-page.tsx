@@ -30,9 +30,7 @@ export default function InventoryPage({ searchParams }: PageProps<"/inventory">)
   );
 }
 
-async function InventoryContent({
-  searchParams,
-}: Pick<PageProps<"/inventory">, "searchParams">) {
+async function InventoryContent({ searchParams }: Pick<PageProps<"/inventory">, "searchParams">) {
   const params = await searchParams;
   const [user, cafes] = await Promise.all([getCurrentUser(), listCafes()]);
   // 스태프는 cafe 파라미터와 관계없이 소속 매장만 본다.
@@ -57,13 +55,10 @@ async function InventoryContent({
   const first = await listInventory(cafe.id, filter, pageRange(1));
   const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
   const page = Math.min(parsePage(params), pageCount);
-  const current =
-    page === 1 ? first : await listInventory(cafe.id, filter, pageRange(page));
+  const current = page === 1 ? first : await listInventory(cafe.id, filter, pageRange(page));
 
   const cafeOptions =
-    user.role === "admin"
-      ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name }))
-      : undefined;
+    user.role === "admin" ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name })) : undefined;
 
   return (
     <>
@@ -77,13 +72,7 @@ async function InventoryContent({
         }
         actions={<AddInventoryDialog cafeId={cafe.id} cafeName={cafe.name} />}
       />
-      <ListToolbar
-        key={listKey}
-        action="/inventory"
-        values={listParams}
-        cafes={cafeOptions}
-        showStatus
-      />
+      <ListToolbar key={listKey} action="/inventory" values={listParams} cafes={cafeOptions} showStatus />
       <p className="text-sm text-muted-foreground">보유 {first.total}종</p>
 
       {first.total === 0 ? (
@@ -92,12 +81,7 @@ async function InventoryContent({
         <>
           <div className="hidden flex-col gap-4 md:flex">
             <InventoryTable entries={current.items} />
-            <ListPagination
-              page={page}
-              pageCount={pageCount}
-              path="/inventory"
-              params={listParams}
-            />
+            <ListPagination page={page} pageCount={pageCount} path="/inventory" params={listParams} />
           </div>
           <div className="md:hidden">
             <InventoryInfiniteList

@@ -1,6 +1,4 @@
-export type {
-  WaitlistInput,
-} from "./model/schema";
+export type { WaitlistInput } from "./model/schema";
 export {
   WAITLIST_STATUS_LABELS,
   ACTIVE_WAITLIST_STATUSES,
@@ -8,6 +6,4 @@ export {
   type WaitlistStatus,
   type WaitlistEntry,
 } from "./model/types";
-export {
-  WaitlistStatusBadge,
-} from "./ui/waitlist-status-badge";
+export { WaitlistStatusBadge } from "./ui/waitlist-status-badge";

@@ -7,14 +7,7 @@ import { CatalogRowActions } from "./catalog-row-actions";
 import { formatHolding } from "./catalog-table";
 import { formatGameMeta, GameCategoryBadges, GameThumbnail } from "@/entities/game";
 import { InfiniteList } from "@/shared/ui/infinite-list";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import type { CatalogEntry, GameListFilter } from "@/entities/game";
 
 /** 모바일 카탈로그 목록 */
@@ -29,10 +22,7 @@ export function CatalogInfiniteList({
   total: number;
   canEdit: boolean;
 }) {
-  const fetchMore = useCallback(
-    (offset: number, limit: number) => fetchCatalogAction(filter, offset, limit),
-    [filter],
-  );
+  const fetchMore = useCallback((offset: number, limit: number) => fetchCatalogAction(filter, offset, limit), [filter]);
 
   return (
     <InfiniteList
@@ -48,11 +38,7 @@ export function CatalogInfiniteList({
           </ItemMedia>
           <ItemContent className="min-w-0 gap-1.5">
             <ItemTitle>{game.name}</ItemTitle>
-            {game.englishName && (
-              <ItemDescription className="truncate">
-                {game.englishName}
-              </ItemDescription>
-            )}
+            {game.englishName && <ItemDescription className="truncate">{game.englishName}</ItemDescription>}
             <GameCategoryBadges game={game} />
             <p className="text-xs text-muted-foreground">
               {formatGameMeta(game)} · {formatHolding(game)}

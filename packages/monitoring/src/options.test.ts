@@ -40,7 +40,13 @@ describe("scrubEvent", () => {
     const event = scrubEvent({
       type: undefined,
       user: { id: "u1", email: "a@b.c" },
-      request: { url: "https://a.b/x", headers: { cookie: "s" }, cookies: { s: "1" }, data: "phone=010", query_string: "phone4=1234" },
+      request: {
+        url: "https://a.b/x",
+        headers: { cookie: "s" },
+        cookies: { s: "1" },
+        data: "phone=010",
+        query_string: "phone4=1234",
+      },
     } as ErrorEvent);
     expect(event).toEqual({ type: undefined, request: { url: "https://a.b/x" } });
   });
@@ -72,9 +78,17 @@ describe("scrubBreadcrumb", () => {
   it("요청 기록의 주소에서 쿼리 문자열과 # 뒤를 뺀다", () => {
     const crumb = scrubBreadcrumb({
       category: "fetch",
-      data: { method: "GET", url: "https://admin.example.com/api/kiosk/cafes/c_a/reservations?phone4=5678#x", status_code: 200 },
+      data: {
+        method: "GET",
+        url: "https://admin.example.com/api/kiosk/cafes/c_a/reservations?phone4=5678#x",
+        status_code: 200,
+      },
     });
-    expect(crumb?.data).toEqual({ method: "GET", url: "https://admin.example.com/api/kiosk/cafes/c_a/reservations", status_code: 200 });
+    expect(crumb?.data).toEqual({
+      method: "GET",
+      url: "https://admin.example.com/api/kiosk/cafes/c_a/reservations",
+      status_code: 200,
+    });
   });
 
   it("오류에 붙은 기록도 보내기 전에 거른다", () => {
@@ -84,6 +98,8 @@ describe("scrubBreadcrumb", () => {
         { category: "fetch", data: { url: "https://admin.example.com/a?phone4=1234" } },
       ],
     } as ErrorEvent;
-    expect(scrubEvent(event)?.breadcrumbs).toEqual([{ category: "fetch", data: { url: "https://admin.example.com/a" } }]);
+    expect(scrubEvent(event)?.breadcrumbs).toEqual([
+      { category: "fetch", data: { url: "https://admin.example.com/a" } },
+    ]);
   });
 });

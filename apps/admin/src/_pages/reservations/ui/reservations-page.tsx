@@ -49,7 +49,10 @@ async function ReservationsContent({ searchParams }: Pick<PageProps<"/reservatio
     return (
       <>
         <PageHeading icon="reservations" title="예약·대기" />
-        <ListEmpty title="관리할 매장이 없습니다" description="소속 매장이 없거나 폐점했습니다. 관리자에게 문의해주세요." />
+        <ListEmpty
+          title="관리할 매장이 없습니다"
+          description="소속 매장이 없거나 폐점했습니다. 관리자에게 문의해주세요."
+        />
       </>
     );
   }
@@ -123,7 +126,11 @@ async function ReservationsContent({ searchParams }: Pick<PageProps<"/reservatio
             {date === today && " (오늘)"}
           </h2>
           <nav aria-label="날짜 이동" className="flex items-center gap-1">
-            <Link href={dayHref(-1)} className={buttonVariants({ variant: "outline", size: "icon-sm" })} aria-label="전날">
+            <Link
+              href={dayHref(-1)}
+              className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+              aria-label="전날"
+            >
               <ChevronLeft />
             </Link>
             {date !== today && (
@@ -134,7 +141,11 @@ async function ReservationsContent({ searchParams }: Pick<PageProps<"/reservatio
                 오늘
               </Link>
             )}
-            <Link href={dayHref(1)} className={buttonVariants({ variant: "outline", size: "icon-sm" })} aria-label="다음날">
+            <Link
+              href={dayHref(1)}
+              className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+              aria-label="다음날"
+            >
               <ChevronRight />
             </Link>
           </nav>

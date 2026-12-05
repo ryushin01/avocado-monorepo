@@ -20,10 +20,7 @@ type FormValues = Record<string, string | string[]>;
  */
 export function useDialogForm(
   action: (prev: FormState, formData: FormData) => Promise<FormState>,
-  {
-    defaults,
-    onSuccess,
-  }: { defaults: FormValues; onSuccess: () => void },
+  { defaults, onSuccess }: { defaults: FormValues; onSuccess: () => void },
 ) {
   const [state, formAction, pending] = useActionState(
     async (prev: DialogFormState, formData: FormData): Promise<DialogFormState> => {

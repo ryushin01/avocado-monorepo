@@ -1,12 +1,5 @@
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import { AUDIT_ACTION_LABELS, type AuditEntry } from "@/entities/audit";
 import { formatDateTime } from "@/shared/lib/format";
 

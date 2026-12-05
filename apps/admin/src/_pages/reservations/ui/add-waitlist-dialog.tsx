@@ -41,7 +41,9 @@ export function AddWaitlistDialog({ cafeId }: { cafeId: string }) {
         <form action={form.formAction} noValidate>
           <DialogHeader>
             <DialogTitle>현장 대기 등록</DialogTitle>
-            <DialogDescription>카운터에서 직접 받은 대기를 등록합니다. 번호는 오늘 순서대로 매겨집니다.</DialogDescription>
+            <DialogDescription>
+              카운터에서 직접 받은 대기를 등록합니다. 번호는 오늘 순서대로 매겨집니다.
+            </DialogDescription>
           </DialogHeader>
           <FieldGroup className="py-4">
             <FormErrorAlert message={form.formError} />

@@ -31,7 +31,9 @@ describe("GET /api/cron/retention", () => {
     prune.mockResolvedValue({ reservations: 2, waitlistEntries: 1, auditLogs: 0, loginAttempts: 0, rateLimits: 3 });
     const response = await call("Bearer s3cret");
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ removed: { reservations: 2, waitlistEntries: 1, auditLogs: 0, loginAttempts: 0, rateLimits: 3 } });
+    expect(await response.json()).toEqual({
+      removed: { reservations: 2, waitlistEntries: 1, auditLogs: 0, loginAttempts: 0, rateLimits: 3 },
+    });
     expect(JSON.parse(info.mock.calls[0][0] as string)).toMatchObject({ event: "retention_pruned", reservations: 2 });
   });
 

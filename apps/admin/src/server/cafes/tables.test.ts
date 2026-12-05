@@ -12,7 +12,15 @@ const now = new Date("2026-11-05T06:00:00.000Z");
 
 async function setup() {
   // 테이블을 주지 않으면 매장마다 시드 배치(A1~A4 2인, B1~B4 4인, C1~C2 6인)가 들어간다.
-  const db = await createTestDb({ cafes: [cafe("a"), cafe("b")], games: [], inventory: [], plays: [], users: [], reservations: [], waitlist: [] });
+  const db = await createTestDb({
+    cafes: [cafe("a"), cafe("b")],
+    games: [],
+    inventory: [],
+    plays: [],
+    users: [],
+    reservations: [],
+    waitlist: [],
+  });
   return createCafeTableRepository(db);
 }
 
@@ -27,7 +35,12 @@ describe("CafeTableRepository", () => {
   it("같은 매장에 같은 이름(공백·대소문자 무시)이 있으면 더하지 않는다", async () => {
     const tables = await setup();
     expect(await tables.add("a", { label: "a 1", seats: 4 }, now)).toBe("duplicate-label");
-    expect(await tables.add("b", { label: "창가 1", seats: 4 }, now)).toMatchObject({ cafeId: "b", label: "창가 1", seats: 4, active: true });
+    expect(await tables.add("b", { label: "창가 1", seats: 4 }, now)).toMatchObject({
+      cafeId: "b",
+      label: "창가 1",
+      seats: 4,
+      active: true,
+    });
     expect(await tables.add("없는매장", { label: "D1", seats: 4 }, now)).toBe("not-found");
   });
 

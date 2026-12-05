@@ -2,13 +2,7 @@ import { FileQuestion, House } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@avocado/ui/components/button";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@avocado/ui/components/card";
 
 export function NotFoundPage() {
   return (

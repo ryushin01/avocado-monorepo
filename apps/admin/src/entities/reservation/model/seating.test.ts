@@ -2,9 +2,23 @@ import { describe, expect, it } from "vitest";
 
 import type { CafeTable } from "@/entities/cafe/@x/reservation";
 
-import { bookableDates, isBookableTime, kstStartsAt, onlineBookingTimes, overlaps, pickTable, seatProblem } from "./seating";
+import {
+  bookableDates,
+  isBookableTime,
+  kstStartsAt,
+  onlineBookingTimes,
+  overlaps,
+  pickTable,
+  seatProblem,
+} from "./seating";
 
-const table = (label: string, seats: number, active = true): CafeTable => ({ id: label, cafeId: "a", label, seats, active });
+const table = (label: string, seats: number, active = true): CafeTable => ({
+  id: label,
+  cafeId: "a",
+  label,
+  seats,
+  active,
+});
 const TABLES = [table("B1", 4), table("A2", 2), table("A1", 2), table("C1", 6), table("A3", 2, false)];
 const at = (kst: string) => new Date(`2026-11-20T${kst}:00+09:00`).toISOString();
 
@@ -35,7 +49,10 @@ describe("pickTable", () => {
   });
 
   it("그 시각 앞뒤 2시간에 예약이 있는 테이블과 쓰지 않는 테이블은 건너뛴다", () => {
-    const taken = [{ tableId: "A1", startsAt: at("17:00") }, { tableId: "A2", startsAt: at("19:30") }];
+    const taken = [
+      { tableId: "A1", startsAt: at("17:00") },
+      { tableId: "A2", startsAt: at("19:30") },
+    ];
     expect(pickTable(TABLES, taken, at("18:00"), 2)?.label).toBe("B1");
     // 쓰지 않는 A3는 비어 있어도 배정하지 않는다.
     expect(TABLES.find((t) => t.label === "A3")).toBeDefined();

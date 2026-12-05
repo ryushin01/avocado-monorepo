@@ -46,13 +46,7 @@ export function Sparkline({
             isAnimationActive={false}
           />
         )}
-        <Line
-          dataKey="current"
-          stroke="var(--color-current)"
-          strokeWidth={2}
-          dot={false}
-          isAnimationActive={false}
-        />
+        <Line dataKey="current" stroke="var(--color-current)" strokeWidth={2} dot={false} isAnimationActive={false} />
       </LineChart>
     </ChartContainer>
   );

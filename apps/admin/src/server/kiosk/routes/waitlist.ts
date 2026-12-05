@@ -6,11 +6,7 @@ import type { KioskWaitlistJoinResult, KioskWaitlistStatus } from "@avocado/doma
 import { kioskError, kioskJson, rejectOverKioskLimit, rejectUnauthorizedKiosk } from "@/server/kiosk/auth";
 import { findOpenCafe } from "@/server/kiosk/open-cafe";
 import { toKioskWaitlistEntry } from "@/server/kiosk/to-kiosk-guest";
-import {
-  addToWaitlist,
-  countActiveWaitlist,
-  findWaitlistForKiosk,
-} from "@/server/reservations/data";
+import { addToWaitlist, countActiveWaitlist, findWaitlistForKiosk } from "@/server/reservations/data";
 import { phoneLast4Schema } from "@/entities/reservation/index.server";
 import { waitlistInputSchema } from "@/entities/waitlist/index.server";
 

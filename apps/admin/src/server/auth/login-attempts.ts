@@ -20,7 +20,10 @@ export function createLoginAttemptRepository(db: Database) {
   return {
     /** 잠겨 있으면 풀리는 시각 */
     async lockedUntil(email: string, now: Date): Promise<Date | null> {
-      const [row] = await db.select().from(loginAttempts).where(eq(loginAttempts.email, key(email)));
+      const [row] = await db
+        .select()
+        .from(loginAttempts)
+        .where(eq(loginAttempts.email, key(email)));
       return row?.lockedUntil && row.lockedUntil > now ? row.lockedUntil : null;
     },
 

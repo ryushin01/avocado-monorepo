@@ -1,6 +1,4 @@
-export type {
-  GameInput,
-} from "./model/schema";
+export type { GameInput } from "./model/schema";
 export { compareCatalog, nextGameSort, type GameSortKey } from "./model/sort";
 export {
   GAME_CATEGORIES,

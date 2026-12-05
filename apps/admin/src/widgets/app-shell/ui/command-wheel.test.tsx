@@ -125,7 +125,13 @@ describe("CommandWheel", () => {
     await openWheel();
 
     expect(screen.queryByRole("button", { name: "화면 이동: 직원 관리" })).not.toBeInTheDocument();
-    for (const name of ["현재 화면: 게임 등록", "현재 화면: 검색", "현재 화면: 새로 고침", "보기: 사이드바 접기·펴기", "보기: 전체 화면"]) {
+    for (const name of [
+      "현재 화면: 게임 등록",
+      "현재 화면: 검색",
+      "현재 화면: 새로 고침",
+      "보기: 사이드바 접기·펴기",
+      "보기: 전체 화면",
+    ]) {
       expect(screen.getByRole("button", { name })).toBeInTheDocument();
     }
   });

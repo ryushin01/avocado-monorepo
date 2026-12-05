@@ -39,7 +39,10 @@ const revalidate = () => revalidatePath("/", "layout");
 async function submitCafeForm(
   formData: FormData,
   action: AuditAction,
-  save: (input: ReturnType<typeof cafeInputSchema.parse>, values: Record<string, string | string[]>) => Promise<Cafe | string>,
+  save: (
+    input: ReturnType<typeof cafeInputSchema.parse>,
+    values: Record<string, string | string[]>,
+  ) => Promise<Cafe | string>,
   done: (name: string) => string,
 ): Promise<FormState> {
   const values = formDataToObject(formData);
@@ -69,18 +72,11 @@ async function submitCafeForm(
   return { status: "success", message: done(result.name) };
 }
 
-export async function createCafeAction(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function createCafeAction(_prev: FormState, formData: FormData): Promise<FormState> {
   return submitCafeForm(formData, "cafe.create", createCafe, (name) => `'${name}'을(를) 등록했습니다.`);
 }
 
-export async function updateCafeAction(
-  id: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function updateCafeAction(id: string, _prev: FormState, formData: FormData): Promise<FormState> {
   return submitCafeForm(
     formData,
     "cafe.update",
@@ -139,7 +135,12 @@ export async function issueKioskTokenAction(
 ): Promise<{ ok: true; token: string; device: KioskDevice } | { ok: false; message: string }> {
   const actor = await getCurrentUser();
   if (!canManageOrganization(actor)) return { ok: false, message: FORBIDDEN };
-  const parsed = z.string().trim().min(1, "기기 이름을 입력해주세요.").max(30, "기기 이름은 30자 이하여야 합니다.").safeParse(name);
+  const parsed = z
+    .string()
+    .trim()
+    .min(1, "기기 이름을 입력해주세요.")
+    .max(30, "기기 이름은 30자 이하여야 합니다.")
+    .safeParse(name);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
   const result = await (await kioskDevices()).issue(cafeId, parsed.data, new Date());
   if (result === "closed-cafe") return { ok: false, message: "폐점한 매장에는 발급할 수 없습니다." };
@@ -180,8 +181,7 @@ export async function listCafeTablesAction(cafeId: string): Promise<CafeTable[]>
 }
 
 export type AddCafeTableResult =
-  | { ok: true; table: CafeTable; message: string }
-  | { ok: false; message: string; field?: "label" | "seats" };
+  { ok: true; table: CafeTable; message: string } | { ok: false; message: string; field?: "label" | "seats" };
 
 export async function addCafeTableAction(
   cafeId: string,
@@ -196,7 +196,8 @@ export async function addCafeTableAction(
   }
   const result = await addCafeTable(cafeId, parsed.data);
   if (result === "not-found") return { ok: false, message: NOT_FOUND };
-  if (result === "duplicate-label") return { ok: false, message: "같은 이름의 테이블이 이미 있습니다.", field: "label" };
+  if (result === "duplicate-label")
+    return { ok: false, message: "같은 이름의 테이블이 이미 있습니다.", field: "label" };
   await recordAudit(actor, { action: "table.add", targetName: result.label, cafeId, detail: `${result.seats}석` });
   revalidatePath("/reservations");
   return { ok: true, table: result, message: `'${result.label}' 테이블(${result.seats}석)을 추가했습니다.` };
@@ -208,7 +209,11 @@ export async function setCafeTableActiveAction(cafeId: string, id: string, activ
   if (!canManageOrganization(actor)) return { ok: false, message: FORBIDDEN };
   const result = await setCafeTableActive(cafeId, id, active);
   if (typeof result === "string") return { ok: false, message: TABLE_NOT_FOUND };
-  await recordAudit(actor, { action: active ? "table.activate" : "table.deactivate", targetName: result.label, cafeId });
+  await recordAudit(actor, {
+    action: active ? "table.activate" : "table.deactivate",
+    targetName: result.label,
+    cafeId,
+  });
   revalidatePath("/reservations");
   return {
     ok: true,

@@ -3,7 +3,7 @@
 //   pnpm check                 모든 단계를 차례로(static → build → lhci → e2e → stories → visual)
 //   pnpm check <단계> [인자...]  한 단계만. e2e는 뒤 인자를 Playwright에 넘긴다(예: pnpm check e2e --shard=1/2)
 // 단계
-//   static   보안 감사·타입 검사·린트·단위 테스트 커버리지와 기준 비교(scripts/coverage-report.mjs)
+//   static   보안 감사·서식(Prettier)·CSS 린트(Stylelint)·타입 검사·린트·단위 테스트 커버리지와 기준 비교(scripts/coverage-report.mjs)
 //   build    세 앱 빌드와 번들 예산(size-limit: 홍보 사이트·백오피스·키오스크)
 //   lhci     홍보 사이트 Lighthouse 기준. CI 밖에서는 결과를 파일로만 남긴다(.lighthouseci)
 //   e2e      Playwright E2E(오프라인·접근성 포함). 앞 단계의 빌드를 쓴다
@@ -35,6 +35,8 @@ const affected = process.env.CHECK_AFFECTED === "1" ? ["--affected"] : [];
 const PHASES = {
   static() {
     run("pnpm", ["audit", "--prod", "--audit-level", "high"]);
+    run("pnpm", ["format:check"]);
+    run("pnpm", ["lint:css"]);
     run("pnpm", ["turbo", "run", "typecheck", "lint", "test:coverage", ...affected]);
     run("node", ["scripts/coverage-report.mjs"]);
   },
@@ -56,7 +58,9 @@ const PHASES = {
   visual() {
     if (process.platform === "linux") {
       if (!existsSync(join(root, "packages/ui/storybook-static/index.json"))) run("pnpm", ["build-storybook"]);
-      run("pnpm", ["--filter", "@avocado/admin", "exec", "playwright", "test", "--project=visual", ...rest], { VISUAL: "1" });
+      run("pnpm", ["--filter", "@avocado/admin", "exec", "playwright", "test", "--project=visual", ...rest], {
+        VISUAL: "1",
+      });
       return;
     }
     visualInDocker();
@@ -69,7 +73,9 @@ function visualInDocker() {
     console.warn("⚠ Docker가 없어 시각 회귀를 건너뜁니다. CI(visual 작업)에서 확인합니다.");
     return;
   }
-  const version = JSON.parse(readFileSync(join(root, "apps/admin/node_modules/@playwright/test/package.json"), "utf8")).version;
+  const version = JSON.parse(
+    readFileSync(join(root, "apps/admin/node_modules/@playwright/test/package.json"), "utf8"),
+  ).version;
   const pnpm = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).packageManager;
   const args = rest.map((a) => `'${a.replaceAll("'", "'\\''")}'`).join(" ");
   // 저장소를 읽기 전용으로 붙이고, 의존성·빌드 결과를 빼고 tmpfs로 복사한 뒤 리눅스용으로 설치한다.

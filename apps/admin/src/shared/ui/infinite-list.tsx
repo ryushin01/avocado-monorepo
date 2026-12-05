@@ -179,11 +179,7 @@ export function InfiniteList<T>({
   return (
     <div className="flex flex-col gap-3">
       <div ref={listRef}>
-        <ItemGroup
-          className="relative block"
-          style={{ height: virtualizer.getTotalSize() }}
-          aria-label={label}
-        >
+        <ItemGroup className="relative block" style={{ height: virtualizer.getTotalSize() }} aria-label={label}>
           {virtualizer.getVirtualItems().map((row) => (
             <div
               key={row.key}
@@ -225,9 +221,7 @@ export function InfiniteList<T>({
             다시 시도
           </Button>
         )}
-        {status === "idle" && !hasMore && items.length > LIST_PAGE_SIZE && (
-          <span>모두 불러왔습니다</span>
-        )}
+        {status === "idle" && !hasMore && items.length > LIST_PAGE_SIZE && <span>모두 불러왔습니다</span>}
       </div>
     </div>
   );

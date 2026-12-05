@@ -7,7 +7,13 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tool
 const meta = {
   title: "부품/Tooltip",
   component: Tooltip,
-  decorators: [(Story) => <TooltipProvider><Story /></TooltipProvider>],
+  decorators: [
+    (Story) => (
+      <TooltipProvider>
+        <Story />
+      </TooltipProvider>
+    ),
+  ],
 } satisfies Meta<typeof Tooltip>;
 
 export default meta;

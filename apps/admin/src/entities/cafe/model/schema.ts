@@ -3,8 +3,7 @@ import { z } from "zod";
 import { TABLE_SEATS_MAX } from "./table";
 
 /** 빈 문자열은 값 없음(undefined)으로 본다. */
-const optionalText = (schema: z.ZodType<string>) =>
-  z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+const optionalText = (schema: z.ZodType<string>) => z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
 
 export const cafeInputSchema = z.object({
   name: z

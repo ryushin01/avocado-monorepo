@@ -7,7 +7,13 @@ const meta = {
   title: "부품/Textarea",
   component: Textarea,
   args: { rows: 3, maxLength: 100 },
-  decorators: [(Story) => <div className="w-80"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-80">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

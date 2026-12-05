@@ -44,8 +44,7 @@ export function toKioskGames(entries: KioskInventoryRow[], origin: string): Kios
         playTimeMin: game.playTimeMin,
         playTimeMax: game.playTimeMax,
         difficulty: game.difficulty,
-        availability:
-          status === "maintenance" ? "unavailable" : availableCount > 0 ? "available" : "in-use",
+        availability: status === "maintenance" ? "unavailable" : availableCount > 0 ? "available" : "in-use",
         availableCount,
       };
     });

@@ -18,21 +18,15 @@ const RETRIES = 2;
 const args = process.argv.slice(2);
 const force = args.includes("--force");
 const avocadoDir =
-  args.find((a) => !a.startsWith("--")) ??
-  fileURLToPath(new URL("../../../../avocado-master/", import.meta.url));
+  args.find((a) => !a.startsWith("--")) ?? fileURLToPath(new URL("../../../../avocado-master/", import.meta.url));
 const assetsDir = fileURLToPath(new URL("../assets/", import.meta.url));
 const outDir = path.join(assetsDir, "games");
 mkdirSync(outDir, { recursive: true });
 
 // 로딩 중·이미지 없음에 쓰는 자리표시 (avocado 목록 화면의 배경 카드)
-copyFileSync(
-  path.join(avocadoDir, "public/images/list/bg.png"),
-  path.join(assetsDir, "game-placeholder.png"),
-);
+copyFileSync(path.join(avocadoDir, "public/images/list/bg.png"), path.join(assetsDir, "game-placeholder.png"));
 
-const games = JSON.parse(
-  readFileSync(path.join(avocadoDir, "public/data/boardgameAllData.json"), "utf8"),
-).result;
+const games = JSON.parse(readFileSync(path.join(avocadoDir, "public/data/boardgameAllData.json"), "utf8")).result;
 
 async function download(url) {
   for (let attempt = 0; ; attempt++) {

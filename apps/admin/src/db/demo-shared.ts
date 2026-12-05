@@ -135,7 +135,9 @@ export function createDemoResetter({ intervalMs, seed, retryMs = 10_000, onError
           return { outcome: "fresh" as const, resetAt: state.resetAt.getTime() };
         }
         const { data, passwordHash } = await seed(new Date(now));
-        await tx.execute(sql.raw(`truncate table ${APP_TABLES.map((name) => `"${name}"`).join(", ")} restart identity cascade`));
+        await tx.execute(
+          sql.raw(`truncate table ${APP_TABLES.map((name) => `"${name}"`).join(", ")} restart identity cascade`),
+        );
         await insertSeedData(tx as unknown as Database, data, passwordHash);
         const resetAt = new Date(now);
         await tx

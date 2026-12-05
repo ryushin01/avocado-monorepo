@@ -43,7 +43,9 @@ async function settle(page: Page) {
 async function snap(page: Page, name: string, mask: ReturnType<Page["locator"]>[] = []) {
   await settle(page);
   // 한 화면이 달라도 나머지 화면까지 모두 비교하도록 soft로 본다.
-  await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask, animations: "disabled", caret: "hide" });
+  await expect
+    .soft(page)
+    .toHaveScreenshot(`${name}.png`, { fullPage: true, mask, animations: "disabled", caret: "hide" });
 }
 
 test.describe("홍보 사이트", () => {
@@ -66,7 +68,8 @@ test.describe("홍보 사이트", () => {
         await page.goto(`${WEB_URL}${path}`);
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
         // 예약 화면은 서버의 오늘 날짜로 날짜 선택지와 안내 문구가 그려지므로 날마다 달라진다. 그 자리만 가린다.
-        const today = name === "reservation" ? [page.locator("#booking-date"), page.getByText(/까지 예약할 수 있습니다/)] : [];
+        const today =
+          name === "reservation" ? [page.locator("#booking-date"), page.getByText(/까지 예약할 수 있습니다/)] : [];
         await snap(page, `web-${name}-${size}`, today);
       }
     });
@@ -79,7 +82,11 @@ test.describe("백오피스", () => {
     ["mobile", VIEWPORTS.mobile],
   ] as const) {
     test(`로그인 화면 (${size})`, async ({ browser }) => {
-      const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, viewport, reducedMotion: "reduce" });
+      const context = await browser.newContext({
+        storageState: { cookies: [], origins: [] },
+        viewport,
+        reducedMotion: "reduce",
+      });
       await blockExternal(context);
       const page = await context.newPage();
       await page.goto("/login");
@@ -89,12 +96,18 @@ test.describe("백오피스", () => {
     });
 
     test(`보드게임·비밀번호 변경 화면 (${size})`, async ({ browser }) => {
-      const context = await browser.newContext({ storageState: USERS.admin.storageState, viewport, reducedMotion: "reduce" });
+      const context = await browser.newContext({
+        storageState: USERS.admin.storageState,
+        viewport,
+        reducedMotion: "reduce",
+      });
       await blockExternal(context);
       const page = await context.newPage();
       await page.goto("/games");
       await expect(page.getByRole("heading", { level: 1, name: /^보드게임/ })).toBeVisible();
-      await expect(size === "mobile" ? page.getByTestId("list-item").first() : page.locator("tbody tr").first()).toBeVisible();
+      await expect(
+        size === "mobile" ? page.getByTestId("list-item").first() : page.locator("tbody tr").first(),
+      ).toBeVisible();
       // 목록은 화면 근처만 그리므로 첫 화면만 찍는다.
       await settle(page);
       await expect(page).toHaveScreenshot(`admin-games-${size}.png`, { animations: "disabled", caret: "hide" });

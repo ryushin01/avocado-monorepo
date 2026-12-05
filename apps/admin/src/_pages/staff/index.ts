@@ -1,3 +1,1 @@
-export {
-  default as StaffPage,
-} from "./ui/staff-page";
+export { default as StaffPage } from "./ui/staff-page";

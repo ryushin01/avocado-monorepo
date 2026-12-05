@@ -23,7 +23,12 @@ const game = (id: string, name: string): New<BoardGame> => ({
   difficulty: "easy",
   createdAt: "2026-10-01T00:00:00.000Z",
 });
-const item = (cafeId: string, gameId: string, quantity: number, status: InventoryItem["status"] = "available"): New<InventoryItem> => ({
+const item = (
+  cafeId: string,
+  gameId: string,
+  quantity: number,
+  status: InventoryItem["status"] = "available",
+): New<InventoryItem> => ({
   cafeId,
   gameId,
   quantity,
@@ -139,7 +144,11 @@ describe("StatsRepository.summarize", () => {
   it("시드 데이터로 28일을 보면 지난 기간까지 모두 채워진다", async () => {
     const data = createSeedData({ users: [], reservations: [], waitlist: [] }, now);
     const db = await createTestDb(data, now);
-    const s = await createStatsRepository(db).summarize(data.cafes.map((c) => c.id), 28, now);
+    const s = await createStatsRepository(db).summarize(
+      data.cafes.map((c) => c.id),
+      28,
+      now,
+    );
     expect(s.daily.every((d) => d.current > 0 && d.previous > 0)).toBe(true);
     expect(s.turnover.length).toBeGreaterThan(50);
   });

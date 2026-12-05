@@ -21,7 +21,14 @@ export const DEMO_DB_PATH = "/api/demo/db";
 
 type Method = "all" | "execute";
 type ProxyQuery = { sql: string; params: unknown[]; method: Method; session?: string };
-type ProxyError = { message: string; code?: string; detail?: string; constraint?: string; table?: string; column?: string };
+type ProxyError = {
+  message: string;
+  code?: string;
+  detail?: string;
+  constraint?: string;
+  table?: string;
+  column?: string;
+};
 
 /** 서버끼리만 아는 열쇠. 로그인 비밀값에서 만들어 따로 환경 변수를 두지 않는다. */
 function proxyKey(): string | undefined {
@@ -30,7 +37,8 @@ function proxyKey(): string | undefined {
 }
 
 // BigInt는 JSON으로 바꿀 수 없어 글자로 보낸다(PostgreSQL 드라이버가 int8을 글자로 주는 것과 같다).
-const toJson = (value: unknown) => JSON.stringify(value, (_key, v: unknown) => (typeof v === "bigint" ? v.toString() : v));
+const toJson = (value: unknown) =>
+  JSON.stringify(value, (_key, v: unknown) => (typeof v === "bigint" ? v.toString() : v));
 
 /* ---------------- 보내는 쪽: 화면·API 라우트가 쓰는 Drizzle ---------------- */
 
@@ -38,9 +46,12 @@ const toJson = (value: unknown) => JSON.stringify(value, (_key, v: unknown) => (
 export function openDemoProxyDb(baseUrl: string): Database {
   const url = new URL(DEMO_DB_PATH, baseUrl).toString();
   const connect = (inLine: Line, session?: string) =>
-    drizzle(async (sql, params, method) => ({ rows: await inLine(() => send(url, { sql, params, method, session })) }), {
-      schema,
-    });
+    drizzle(
+      async (sql, params, method) => ({ rows: await inLine(() => send(url, { sql, params, method, session })) }),
+      {
+        schema,
+      },
+    );
   const db = connect(sharedLine);
   // pg-proxy 드라이버는 트랜잭션을 지원하지 않아 직접 만든다. begin부터 commit·rollback까지 같은 세션 번호를 붙여,
   // 받는 쪽이 그사이 다른 쿼리를 끼우지 않게 한다(중첩 트랜잭션·tx.rollback()은 쓰지 않는다).
@@ -144,7 +155,12 @@ const PARSERS = {
 /** 보내는 쪽이 begin 뒤 이만큼 아무것도 보내지 않으면 되돌리고 잠금을 푼다(요청이 중간에 끊긴 경우). */
 const SESSION_IDLE_MS = 10_000;
 
-type Session = { tx: Transaction; finish: (rollback: boolean) => void; done: Promise<void>; timer?: ReturnType<typeof setTimeout> };
+type Session = {
+  tx: Transaction;
+  finish: (rollback: boolean) => void;
+  done: Promise<void>;
+  timer?: ReturnType<typeof setTimeout>;
+};
 const globalForProxy = globalThis as { demoDbSessions?: Map<string, Session> };
 const sessions = (globalForProxy.demoDbSessions ??= new Map());
 

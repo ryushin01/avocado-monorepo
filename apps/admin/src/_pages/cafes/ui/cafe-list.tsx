@@ -2,31 +2,13 @@ import Link from "next/link";
 
 import { CafeRowActions } from "./cafe-row-actions";
 import { Badge } from "@avocado/ui/components/badge";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@avocado/ui/components/item";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import { CAFE_STATUS_LABELS, type CafeOverview } from "@/entities/cafe";
 import { buildListHref } from "@/shared/lib/list";
 
 function CafeStatusBadge({ cafe }: { cafe: CafeOverview }) {
-  return (
-    <Badge variant={cafe.status === "open" ? "default" : "outline"}>
-      {CAFE_STATUS_LABELS[cafe.status]}
-    </Badge>
-  );
+  return <Badge variant={cafe.status === "open" ? "default" : "outline"}>{CAFE_STATUS_LABELS[cafe.status]}</Badge>;
 }
 
 function CafeName({ cafe }: { cafe: CafeOverview }) {
@@ -100,12 +82,10 @@ export function CafeList({ cafes }: { cafes: CafeOverview[] }) {
                 <CafeName cafe={cafe} />
                 <CafeStatusBadge cafe={cafe} />
               </ItemTitle>
-              <ItemDescription>
-                {[cafe.region, cafe.address, cafe.phone].filter(Boolean).join(" · ")}
-              </ItemDescription>
+              <ItemDescription>{[cafe.region, cafe.address, cafe.phone].filter(Boolean).join(" · ")}</ItemDescription>
               <p className="text-xs text-muted-foreground tabular-nums">
-                {cafe.openedAt} 개점 · 게임 {cafe.gameCount}종 · 스태프 {cafe.staffCount}명 ·
-                이용 중 {cafe.inUseCount}건
+                {cafe.openedAt} 개점 · 게임 {cafe.gameCount}종 · 스태프 {cafe.staffCount}명 · 이용 중 {cafe.inUseCount}
+                건
               </p>
             </ItemContent>
             <ItemActions className="self-start">

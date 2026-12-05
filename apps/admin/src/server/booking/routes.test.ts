@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { BookingAvailabilitySchema, BookingErrorSchema, BookingOptionsSchema, BookingResultSchema } from "@avocado/domain/booking";
+import {
+  BookingAvailabilitySchema,
+  BookingErrorSchema,
+  BookingOptionsSchema,
+  BookingResultSchema,
+} from "@avocado/domain/booking";
 
 const mocks = vi.hoisted(() => ({
   consume: vi.fn(),
@@ -14,7 +19,10 @@ vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 vi.mock("@/db/server", () => ({ getDb: async () => ({}) }));
 vi.mock("@/server/rate-limit/repository", () => ({ createRateLimiter: () => ({ consume: mocks.consume }) }));
 vi.mock("@/server/cafes/data", () => ({ listCafes: mocks.listCafes }));
-vi.mock("@/server/reservations/data", () => ({ bookOnline: mocks.bookOnline, bookingAvailability: mocks.bookingAvailability }));
+vi.mock("@/server/reservations/data", () => ({
+  bookOnline: mocks.bookOnline,
+  bookingAvailability: mocks.bookingAvailability,
+}));
 
 import { checkBookingAccess } from "./auth";
 import { GET as getAvailability } from "./routes/availability";
@@ -195,7 +203,10 @@ describe("POST /api/booking/cafes/[cafeId]/reservations", () => {
     expect(BookingResultSchema.parse(JSON.parse(text))).toEqual({
       reservation: { id: "r_1", cafeName: "c_a점", startsAt: "2026-11-21T09:00:00.000Z", partySize: 4, table: "B1" },
     });
-    expect(mocks.bookOnline.mock.calls[0][1]).toMatchObject({ phone: "01022223333", startsAt: "2026-11-21T09:00:00.000Z" });
+    expect(mocks.bookOnline.mock.calls[0][1]).toMatchObject({
+      phone: "01022223333",
+      startsAt: "2026-11-21T09:00:00.000Z",
+    });
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/reservations");
     expect(mocks.consume.mock.calls[0][0]).toBe("booking:book:unknown");
   });

@@ -38,7 +38,8 @@ const RESERVATION_ERRORS: Record<ReservationError, string> = {
   "too-early": "예약 시각이 지나야 노쇼로 처리할 수 있습니다.",
   changed: "다른 직원이 먼저 이 예약을 바꿨습니다. 목록을 새로고침해 확인해주세요.",
   "no-table": "그 시각에 앉을 수 있는 빈 테이블이 없습니다. 테이블을 직접 고르거나 '배정 안 함'으로 받아주세요.",
-  "table-taken": "고른 테이블에는 그 시각 앞뒤 2시간 안에 다른 예약이 있습니다. 다른 테이블이나 '자동 배정'을 골라주세요.",
+  "table-taken":
+    "고른 테이블에는 그 시각 앞뒤 2시간 안에 다른 예약이 있습니다. 다른 테이블이나 '자동 배정'을 골라주세요.",
   "table-too-small": "고른 테이블의 좌석이 인원보다 적습니다. 다른 테이블이나 '자동 배정'을 골라주세요.",
   "table-not-found": "고른 테이블을 쓸 수 없습니다. 목록을 새로고침해주세요.",
 };
@@ -80,7 +81,12 @@ export async function saveReservationAction(
   if (result === "past") {
     return { status: "error", fieldErrors: { time: [RESERVATION_ERRORS.past] }, values };
   }
-  if (result === "no-table" || result === "table-taken" || result === "table-too-small" || result === "table-not-found") {
+  if (
+    result === "no-table" ||
+    result === "table-taken" ||
+    result === "table-too-small" ||
+    result === "table-not-found"
+  ) {
     return { status: "error", fieldErrors: { table: [RESERVATION_ERRORS[result]] }, values };
   }
   if (result === "changed") {
@@ -114,11 +120,7 @@ export async function changeReservationStatusAction(
   };
 }
 
-export async function addWaitlistAction(
-  cafeId: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function addWaitlistAction(cafeId: string, _prev: FormState, formData: FormData): Promise<FormState> {
   const values = formDataToObject(formData);
   if (!(await hasAccess(cafeId))) return formError(values, FORBIDDEN);
   const parsed = waitlistInputSchema.safeParse(values);

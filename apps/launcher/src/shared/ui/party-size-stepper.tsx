@@ -31,13 +31,25 @@ export function PartySizeStepper({
       aria-label={labelledBy ? undefined : "인원"}
     >
       <input type="hidden" name={name} value={value} />
-      <Button type="button" variant="outline" className={cn(kioskOutlineButton, "size-14")} onClick={() => set(value - 1)} aria-label="인원 줄이기">
+      <Button
+        type="button"
+        variant="outline"
+        className={cn(kioskOutlineButton, "size-14")}
+        onClick={() => set(value - 1)}
+        aria-label="인원 줄이기"
+      >
         <Minus className="size-6" strokeWidth={1.5} />
       </Button>
       <span className="w-24 text-center text-4xl tabular-nums" aria-live="polite">
         {value}명
       </span>
-      <Button type="button" variant="outline" className={cn(kioskOutlineButton, "size-14")} onClick={() => set(value + 1)} aria-label="인원 늘리기">
+      <Button
+        type="button"
+        variant="outline"
+        className={cn(kioskOutlineButton, "size-14")}
+        onClick={() => set(value + 1)}
+        aria-label="인원 늘리기"
+      >
         <Plus className="size-6" strokeWidth={1.5} />
       </Button>
     </div>

@@ -20,8 +20,10 @@ const LOGIC_MIN = 80;
  * 요청 시점만 표시하고 저장소를 부르는 얇은 data.ts·인증 설정·DB 연결(db/server.ts)은 Next.js 실행 환경이 필요해 E2E가 본다.
  */
 const LOGIC = {
-  include: /\/src\/(server|db)\/|\/src\/entities\/[^/]+\/model\/|\/src\/shared\/(lib|api|config)\/|\/src\/_pages\/[^/]+\/model\/|\/packages\/(domain|logger|monitoring)\//,
-  exclude: /\/migrations\/|\/data\.ts$|\/api\/actions\.ts$|\/use-[^/]+\.tsx?$|\.tsx$|\/server\/auth\/(options|current-user)\.ts$|\/src\/db\/server\.ts$|\/kiosk-actions\.ts$|\/shared\/lib\/monitoring\.ts$|\/monitoring\/src\/sentry\.ts$/,
+  include:
+    /\/src\/(server|db)\/|\/src\/entities\/[^/]+\/model\/|\/src\/shared\/(lib|api|config)\/|\/src\/_pages\/[^/]+\/model\/|\/packages\/(domain|logger|monitoring)\//,
+  exclude:
+    /\/migrations\/|\/data\.ts$|\/api\/actions\.ts$|\/use-[^/]+\.tsx?$|\.tsx$|\/server\/auth\/(options|current-user)\.ts$|\/src\/db\/server\.ts$|\/kiosk-actions\.ts$|\/shared\/lib\/monitoring\.ts$|\/monitoring\/src\/sentry\.ts$/,
 };
 
 const pct = (covered, total) => (total === 0 ? 100 : Math.floor((covered / total) * 10_000) / 100);
@@ -68,7 +70,10 @@ for (const dir of packages) {
     if (floor && total[m] < floor[m]) failures.push(`${name} 전체 ${m} ${total[m]}% < 기준선 ${floor[m]}%`);
     if (logic && logic[m] < LOGIC_MIN) failures.push(`${name} 로직 ${m} ${logic[m]}% < ${LOGIC_MIN}%`);
   }
-  if (update) next[name] = Object.fromEntries(METRICS.map((m) => [m, Math.max(floor?.[m] ?? 0, Math.floor(total[m] * 100) / 100)]));
+  if (update)
+    next[name] = Object.fromEntries(
+      METRICS.map((m) => [m, Math.max(floor?.[m] ?? 0, Math.floor(total[m] * 100) / 100)]),
+    );
   rows.push({ name, total, logic, floor });
 }
 
@@ -90,7 +95,10 @@ const table = [
       logic ? cell(logic.lines, LOGIC_MIN) : "-",
       logic ? cell(logic.branches, LOGIC_MIN) : "-",
       floor ? `${floor.lines}% · ${floor.branches}%` : "없음",
-    ].join(" | ").replace(/^/, "| ").concat(" |"),
+    ]
+      .join(" | ")
+      .replace(/^/, "| ")
+      .concat(" |"),
   ),
   "",
 ].join("\n");

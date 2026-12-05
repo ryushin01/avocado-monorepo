@@ -44,7 +44,7 @@
 
 ## 5. 코드 스타일
 
-- ESLint 9(`packages/config`, FSD 경계 규칙, jsx-a11y recommended 전부, `eslint-config-prettier`). 서식: Prettier(`.prettierrc.json`, `printWidth` 120, 나머지는 기본값)이고 `pnpm format`·`pnpm format:check`입니다. CSS는 Stylelint(`.stylelintrc.json`, `stylelint-config-standard`, Tailwind at-rule·BEM·유틸리티 이스케이프 허용, `pnpm lint:css`)입니다. 커밋 때 husky가 lint-staged로 바뀐 파일에만 ESLint·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
+- ESLint 9(`packages/config`, FSD 경계 규칙, jsx-a11y recommended 전부, `eslint-config-prettier`). 서식: Prettier(`.prettierrc.json`, `printWidth` 120, 나머지는 기본값)이고 `pnpm format`·`pnpm format:check`입니다. CSS는 Stylelint(`.stylelintrc.json`, `stylelint-config-standard`, Tailwind at-rule·BEM·유틸리티 이스케이프 허용, `pnpm lint:css`)입니다. 커밋 때 husky가 lint-staged(`lint-staged.config.mjs`)로 바뀐 파일에만 ESLint(앱·패키지 폴더별)·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
 - React Compiler를 켜 두었으므로 성능만을 위한 `useMemo`·`useCallback`·`memo`를 새로 넣지 않고 Hooks 규칙을 지킵니다.
 - UI는 shadcn/ui만 씁니다. 없으면 `packages/ui`에서 `pnpm dlx shadcn@latest add <이름>`으로 추가하고, 다른 UI 라이브러리를 들이지 않습니다. Base UI의 `render` prop, 아이콘은 lucide-react. 폼 패턴·차트·오류 처리·변경 이력(`recordAudit`) 규칙과 알려진 함정은 `docs/conventions.md`를 따릅니다.
 - 컴포넌트마다 옆에 `<이름>.stories.tsx`를 둡니다. 앱의 표시용 컴포넌트 스토리 제목은 `백오피스/`, `키오스크/`, `홈페이지/`로 시작하고 같은 Storybook에 나옵니다.

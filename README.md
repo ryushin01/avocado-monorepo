@@ -1,6 +1,6 @@
 # 보드게임 카페 프랜차이즈 모노레포
 
-[![CI](https://github.com/ryushin01/avocado-monorepo/actions/workflows/ci.yml/badge.svg)](https://github.com/ryushin01/avocado-monorepo/actions/workflows/ci.yml)
+[![CI](https://github.com/ryushin01/avocado-monorepo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/avocado-monorepo/actions/workflows/ci.yml)
 
 **공개 데모:** [홍보 사이트](https://avocado-web-ryushin01.vercel.app/) · [백오피스](https://avocado-admin-ryushin01.vercel.app/) · [키오스크](https://avocado-kiosk-ryushin01.vercel.app/) ([둘러보는 법](docs/demo.md))
 
@@ -150,6 +150,10 @@ docs/
 | [백오피스 구조](apps/admin/docs/architecture.md)                   | 도메인 모델, 권한, 키오스크·온라인 예약 API, 테이블 배정, 렌더링 규칙 |
 | [런처](apps/launcher/README.md), [홍보 사이트](apps/web/README.md) | 앱별 안내                                                             |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md)                     | 키오스크 예약 확인·도착 알림, 현장 대기 등록, 대여와 반납             |
+| [운영 런북](docs/RUNBOOK.md)                                       | 확인할 곳, 되돌리기, 데모 DB·이미지 한도 같은 문제별 조치             |
+| [보안 정책](SECURITY.md)                                           | 제보 방법, 비밀값, 인증·헤더, 개인정보 보관                           |
+| [로드맵](ROADMAP.md)                                               | 버전별 흐름과 다음 후보                                               |
+| [결정 기록(ADR)](docs/adr/001-nextjs-monorepo-separate-apps.md)    | 모노레포·세 앱 분리 배포·백오피스 화면과 백엔드 통합                  |
 | [변경 기록](CHANGELOG.md)                                          | 버전별 변경                                                           |
 
 ## 웹 폰트

@@ -1,6 +1,6 @@
 # avocado-monorepo — 에이전트 작업 안내
 
-`next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/conventions.md`, `docs/development.md`, `docs/demo.md`, `docs/deployment.md`에 있습니다.
+`next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/conventions.md`, `docs/development.md`, `docs/demo.md`, `docs/deployment.md`, `docs/RUNBOOK.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -31,7 +31,7 @@
 ## 4. 검사·테스트 명령
 
 - 완료 기준: 루트에서 `pnpm check`(CI와 같은 검사, `scripts/check.mjs`)가 통과해야 합니다. 한 단계만은 `pnpm check static|build|lhci|e2e|stories|visual`.
-- CI(`.github/workflows/ci.yml`)는 같은 단계를 작업으로 나눠 부릅니다: `changes`(문서만 바뀌면 건너뜀) → `static`(감사·타입·린트·커버리지, PR은 `--affected`) · `build`(빌드·번들 예산) → `e2e`(2개로 샤딩) · `lighthouse` · `visual`(Playwright 공식 이미지 안) · `stories` → `check`(모두 모아 판정, main 보호의 필수 검사 이름). 캐시: pnpm, `.turbo/cache`(빌드 결과를 E2E·Lighthouse·시각 회귀가 다시 씀), `.next/cache`, Playwright 브라우저. 원격 캐시는 쓰지 않습니다.
+- CI(`.github/workflows/ci.yml`)는 같은 단계를 작업으로 나눠 부릅니다: `changes`(문서만 바뀌면 건너뜀) → `static`(감사·서식·CSS 린트·타입·린트·커버리지, PR은 `--affected`) · `build`(빌드·번들 예산) → `e2e`(2개로 샤딩) · `lighthouse` · `visual`(Playwright 공식 이미지 안) · `stories` → `check`(모두 모아 판정, main 보호의 필수 검사 이름). 캐시: pnpm, `.turbo/cache`(빌드 결과를 E2E·Lighthouse·시각 회귀가 다시 씀), `.next/cache`, Playwright 브라우저. 원격 캐시는 쓰지 않습니다.
 - 커버리지: 전체는 `coverage-baseline.json` 아래로, 로직 계층(서버·저장소·model·lib·api·설정, 기준은 `scripts/coverage-report.mjs`)은 80% 아래로 내려가면 실패합니다. 표는 CI 작업 요약에 나옵니다.
 - 시각 회귀: `e2e/visual.spec.ts`(세 앱 주요 화면, 데스크톱·모바일·키오스크)와 `visual-stories.spec.ts`(모든 스토리). 기준 이미지 `e2e/__screenshots__`는 리눅스 결과물이라 macOS에서는 `pnpm check visual`이 Docker(tmpfs) 안에서 돕니다. 화면을 바꿨으면 `pnpm check visual --update-snapshots=all`로 다시 만들거나 CI `visual` 실패 결과물의 `__screenshots__`를 받아 커밋합니다. CI 이미지 버전(`mcr.microsoft.com/playwright:v…`)은 `@playwright/test`와 같게 둡니다.
 - 타입 검사는 TypeScript 7(`tsc7`), 도구는 TypeScript 6입니다. 각 패키지의 `typescript`는 `~6.0.3`으로 고정하고 7로 올리지 않습니다(lint가 실패). 편집기와 결과가 다르면 `pnpm typecheck`를 기준으로 삼습니다.
@@ -44,7 +44,7 @@
 
 ## 5. 코드 스타일
 
-- ESLint 9(`packages/config`, FSD 경계 규칙, jsx-a11y recommended 전부). 서식: Prettier·Biome 설정이 없습니다(표준과 다른 점). ESLint와 주변 코드 서식을 따릅니다.
+- ESLint 9(`packages/config`, FSD 경계 규칙, jsx-a11y recommended 전부, `eslint-config-prettier`). 서식: Prettier(`.prettierrc.json`, `printWidth` 120, 나머지는 기본값)이고 `pnpm format`·`pnpm format:check`입니다. CSS는 Stylelint(`.stylelintrc.json`, `stylelint-config-standard`, Tailwind at-rule·BEM·유틸리티 이스케이프 허용, `pnpm lint:css`)입니다. 커밋 때 husky가 lint-staged로 바뀐 파일에만 ESLint·Stylelint(`--fix`)와 Prettier를 돌립니다(`prepare`가 설치, CI에서는 실패해도 넘어감).
 - React Compiler를 켜 두었으므로 성능만을 위한 `useMemo`·`useCallback`·`memo`를 새로 넣지 않고 Hooks 규칙을 지킵니다.
 - UI는 shadcn/ui만 씁니다. 없으면 `packages/ui`에서 `pnpm dlx shadcn@latest add <이름>`으로 추가하고, 다른 UI 라이브러리를 들이지 않습니다. Base UI의 `render` prop, 아이콘은 lucide-react. 폼 패턴·차트·오류 처리·변경 이력(`recordAudit`) 규칙과 알려진 함정은 `docs/conventions.md`를 따릅니다.
 - 컴포넌트마다 옆에 `<이름>.stories.tsx`를 둡니다. 앱의 표시용 컴포넌트 스토리 제목은 `백오피스/`, `키오스크/`, `홈페이지/`로 시작하고 같은 Storybook에 나옵니다.

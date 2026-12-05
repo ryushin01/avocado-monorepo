@@ -11,13 +11,11 @@ import { resolveServerTree } from "./resolve-server-tree";
  * 주소가 바뀌거나 서버 액션이 데이터를 바꾸면(revalidatePath → data-version) 그 주소의 서버 컴포넌트 트리를 브라우저에서 다시 푼다.
  * 서버 코드가 던진 redirect()·forbidden()·notFound()는 이동하거나 fallbacks의 화면으로 바꾼다.
  */
-export type StaticDemoRoute = (
-  path: string,
-  searchParams: Record<string, string>,
-) => { element: ReactNode; title?: string };
+/** 주소 → 그릴 서버 컴포넌트 트리. 화면 제목은 라우트 파일의 metadata·generateMetadata가 정한다. */
+export type StaticDemoRoute = (path: string, searchParams: Record<string, string>) => ReactNode;
 
 type Fallbacks = { forbidden?: ReactNode; notFound?: ReactNode; loading?: ReactNode };
-type Outcome = { tree: ReactNode; title?: string; redirectTo?: string };
+type Outcome = { tree: ReactNode; redirectTo?: string };
 
 let last: { key: string; promise: Promise<Outcome> } | undefined;
 
@@ -41,13 +39,11 @@ function RouteView({ route, fallbacks }: { route: StaticDemoRoute; fallbacks: Fa
   const router = useRouter();
   const version = useSyncExternalStore(subscribeDataVersion, getDataVersion, getDataVersion);
   const key = `${pathname}?${search}#${version}`;
-  const { tree, title, redirectTo } = use(cachedRoute(key, () => resolveRoute(route, pathname, search, fallbacks)));
+  const { tree, redirectTo } = use(cachedRoute(key, () => resolveRoute(route, pathname, search, fallbacks)));
 
   useEffect(() => {
     if (redirectTo) router.replace(redirectTo);
-    // Next.js가 루트 레이아웃의 제목을 다시 넣은 뒤에 화면 제목을 쓴다.
-    else if (title) document.title = title;
-  }, [redirectTo, title, router]);
+  }, [redirectTo, router]);
   return tree;
 }
 
@@ -63,12 +59,12 @@ function resolveRoute(
   search: string,
   fallbacks: Fallbacks,
 ): Promise<Outcome> {
-  const { element, title } = route(normalizePath(pathname), Object.fromEntries(new URLSearchParams(search)));
+  const element = route(normalizePath(pathname), Object.fromEntries(new URLSearchParams(search)));
   // 렌더링 중에 컴포넌트를 부르면 지금 그리는 컴포넌트의 훅에 섞이므로, 렌더링이 끝난 뒤(마이크로태스크)에 푼다.
   return Promise.resolve(element)
     .then(resolveServerTree)
     .then(
-      (tree) => ({ tree, title }),
+      (tree) => ({ tree }),
       (error: unknown) => interrupt(error, fallbacks),
     );
 }

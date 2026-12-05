@@ -44,16 +44,5 @@
   },
   "engines": {
     "node": ">=24"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,mjs,cjs}": [
-      "eslint --fix --no-warn-ignored --max-warnings 0",
-      "prettier --write"
-    ],
-    "*.css": [
-      "stylelint --fix --max-warnings 0",
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml}": "prettier --write"
   }
 }

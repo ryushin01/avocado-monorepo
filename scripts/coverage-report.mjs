@@ -105,6 +105,11 @@ const table = [
 
 console.log(table);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table}\n`);
+if (rows.length === 0 && process.env.CHECK_AFFECTED === "1") {
+  // PR에서 바뀐 패키지만 검사할 때(--affected) 루트 설정만 바뀌면 테스트할 패키지가 없다.
+  console.log("바뀐 패키지가 없어 커버리지 비교를 건너뜁니다.");
+  process.exit(0);
+}
 if (rows.length === 0) {
   console.error("coverage-summary.json이 없습니다. 먼저 pnpm test:coverage를 실행하세요.");
   process.exit(1);

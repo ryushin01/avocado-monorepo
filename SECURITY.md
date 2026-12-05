@@ -6,7 +6,7 @@ avocado-monorepo는 가상 데이터를 쓰는 포트폴리오 프로젝트입�
 
 ## 취약점 제보
 
-- 공개 이슈에 재현 방법·토큰·손님 정보를 적지 마세요. 이슈에는 "보안 제보"라는 사실만 남기면 담당자가 비공개로 이어 갑니다(https://github.com/ryushin01/avocado-monorepo/issues).
+- 저장소 Security 탭 → Report a vulnerability(비공개 제보)로 알려 주세요. 공개 이슈에 취약점 내용을 쓰지 마세요.
 - 제보에는 영향 범위, 재현 순서, 확인한 버전(`package.json`의 `version`)을 포함해 주세요.
 
 ## 비밀값

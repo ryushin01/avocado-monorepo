@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-05
+
+### 추가
+
+- 번들 분석: 앱마다 `analyze` 스크립트와 루트 `pnpm analyze:web`·`analyze:admin`·`analyze:launcher`. 세 앱이 Turbopack이라 webpack 전용 `@next/bundle-analyzer` 대신 Next.js 내장 `next analyze`를 쓴다. 의존성·빌드 결과는 그대로다.
+
+### 바뀜
+
+- `SECURITY.md` 취약점 제보를 저장소 Security 탭의 Report a vulnerability(비공개 제보)로 안내한다.
+
 ## [1.3.2] - 2026-12-05
 
 ### 추가

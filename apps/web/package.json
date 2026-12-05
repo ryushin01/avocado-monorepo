@@ -1,10 +1,11 @@
 {
   "name": "@avocado/web",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "scripts": {
     "dev": "copy-catalog-assets public && next dev --port 3002",
     "build": "copy-catalog-assets public && next build",
+    "analyze": "next analyze",
     "start": "next start --port 3002",
     "preview": "BACKOFFICE_URL=http://localhost:3000 BOOKING_API_TOKEN=local-preview-booking next start --port 3002",
     "lint": "eslint && steiger ./src",

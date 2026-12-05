@@ -8,7 +8,13 @@ import { Input } from "./input";
 const meta = {
   title: "부품/Field",
   component: Field,
-  decorators: [(Story) => <div className="w-96"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-96">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Field>;
 
 export default meta;

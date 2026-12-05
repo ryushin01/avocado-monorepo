@@ -1,13 +1,7 @@
 import { CalendarDays, Clock, Timer, Users } from "lucide-react";
 import { Suspense } from "react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@avocado/ui/components/card";
 import { Skeleton } from "@avocado/ui/components/skeleton";
 
 import { PageHeading } from "@/widgets/app-shell";
@@ -58,7 +52,10 @@ async function StatsContent({ searchParams }: Pick<PageProps<"/stats">, "searchP
     return (
       <>
         <PageHeading icon="stats" title="통계" />
-        <ListEmpty title="볼 수 있는 매장이 없습니다" description="소속 매장이 없거나 폐점했습니다. 관리자에게 문의해주세요." />
+        <ListEmpty
+          title="볼 수 있는 매장이 없습니다"
+          description="소속 매장이 없거나 폐점했습니다. 관리자에게 문의해주세요."
+        />
       </>
     );
   }

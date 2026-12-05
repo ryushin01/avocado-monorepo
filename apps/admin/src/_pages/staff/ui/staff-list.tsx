@@ -1,31 +1,13 @@
 import { StaffRowActions } from "./staff-row-actions";
 import type { CafeOption } from "./staff-form-dialog";
 import { Badge } from "@avocado/ui/components/badge";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@avocado/ui/components/item";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@avocado/ui/components/item";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import { ROLE_LABELS, type User } from "@/entities/user";
 import type { Cafe } from "@/entities/cafe";
 
 function StatusBadge({ user }: { user: User }) {
-  return (
-    <Badge variant={user.active ? "default" : "outline"}>
-      {user.active ? "재직" : "퇴사"}
-    </Badge>
-  );
+  return <Badge variant={user.active ? "default" : "outline"}>{user.active ? "재직" : "퇴사"}</Badge>;
 }
 
 function Name({ user, isSelf }: { user: User; isSelf: boolean }) {
@@ -88,11 +70,7 @@ export function StaffList({
                   <StatusBadge user={user} />
                 </TableCell>
                 <TableCell>
-                  <StaffRowActions
-                    user={user}
-                    cafes={cafeOptions}
-                    isSelf={user.id === currentUserId}
-                  />
+                  <StaffRowActions user={user} cafes={cafeOptions} isSelf={user.id === currentUserId} />
                 </TableCell>
               </TableRow>
             ))}
@@ -114,11 +92,7 @@ export function StaffList({
               </p>
             </ItemContent>
             <ItemActions className="self-start">
-              <StaffRowActions
-                user={user}
-                cafes={cafeOptions}
-                isSelf={user.id === currentUserId}
-              />
+              <StaffRowActions user={user} cafes={cafeOptions} isSelf={user.id === currentUserId} />
             </ItemActions>
           </Item>
         ))}

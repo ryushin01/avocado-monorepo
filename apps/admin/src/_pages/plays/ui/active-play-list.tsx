@@ -2,13 +2,7 @@ import { Timer } from "lucide-react";
 
 import { GameThumbnail } from "@/entities/game";
 import { ActivePlayActions } from "./active-play-actions";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@avocado/ui/components/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@avocado/ui/components/empty";
 import {
   Item,
   ItemActions,
@@ -32,9 +26,7 @@ export function ActivePlayList({ plays, now }: { plays: PlayEntry[]; now: number
             <Timer />
           </EmptyMedia>
           <EmptyTitle>이용 중인 게임이 없습니다</EmptyTitle>
-          <EmptyDescription>
-            손님이 게임을 가져가면 &lsquo;이용 시작&rsquo;으로 기록하세요.
-          </EmptyDescription>
+          <EmptyDescription>손님이 게임을 가져가면 &lsquo;이용 시작&rsquo;으로 기록하세요.</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -50,8 +42,7 @@ export function ActivePlayList({ plays, now }: { plays: PlayEntry[]; now: number
             <ItemTitle className="truncate">{play.game.name}</ItemTitle>
             <ItemDescription>{formatPlayMeta(play)}</ItemDescription>
             <p className="text-xs text-muted-foreground tabular-nums">
-              {formatTime(play.startedAt)} 시작 ·{" "}
-              <ElapsedTime since={play.startedAt} serverNow={now} />
+              {formatTime(play.startedAt)} 시작 · <ElapsedTime since={play.startedAt} serverNow={now} />
             </p>
           </ItemContent>
           <ItemActions>

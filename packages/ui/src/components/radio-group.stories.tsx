@@ -21,7 +21,9 @@ export const TimeSlots: Story = {
   render: () => (
     <FieldSet className="w-96">
       <FieldLegend id="radio-time-legend">방문 시각</FieldLegend>
-      <FieldDescription id={descriptionIdOf("radio-time")}>예약하면 2시간 동안 테이블 하나를 맡아 둡니다.</FieldDescription>
+      <FieldDescription id={descriptionIdOf("radio-time")}>
+        예약하면 2시간 동안 테이블 하나를 맡아 둡니다.
+      </FieldDescription>
       <RadioGroup
         name="time"
         defaultValue="18:30"

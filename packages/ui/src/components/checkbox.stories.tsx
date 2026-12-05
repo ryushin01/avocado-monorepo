@@ -7,7 +7,13 @@ import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from ".
 const meta = {
   title: "부품/Checkbox",
   component: Checkbox,
-  decorators: [(Story) => <div className="w-96"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-96">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

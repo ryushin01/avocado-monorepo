@@ -64,9 +64,7 @@ export function createPlayRepository(db: Database): PlayRepository {
     ]);
     return rows.flatMap((r) => {
       const available = r.inventory_items.quantity - (inUse.get(r.games.id) ?? 0);
-      return available > 0
-        ? [{ game: toGame(r.games), available, quantity: r.inventory_items.quantity }]
-        : [];
+      return available > 0 ? [{ game: toGame(r.games), available, quantity: r.inventory_items.quantity }] : [];
     });
   }
 
@@ -132,19 +130,17 @@ export function createPlayRepository(db: Database): PlayRepository {
         .from(playSessions)
         .innerJoin(games, eq(games.id, playSessions.gameId))
         .where(
-          and(
-            inArray(playSessions.cafeId, cafeIds),
-            gte(playSessions.startedAt, from),
-            lt(playSessions.startedAt, to),
-          ),
+          and(inArray(playSessions.cafeId, cafeIds), gte(playSessions.startedAt, from), lt(playSessions.startedAt, to)),
         )
         .groupBy(games.id);
-      return rows
-        .map((r) => ({ game: toGame(r.game), playCount: r.playCount }))
-        // 이용 횟수가 같으면 이름순
-        .sort((a, b) => b.playCount - a.playCount || byGameName(a.game, b.game))
-        .slice(0, limit)
-        .map((entry, i) => ({ rank: i + 1, ...entry }));
+      return (
+        rows
+          .map((r) => ({ game: toGame(r.game), playCount: r.playCount }))
+          // 이용 횟수가 같으면 이름순
+          .sort((a, b) => b.playCount - a.playCount || byGameName(a.game, b.game))
+          .slice(0, limit)
+          .map((entry, i) => ({ rank: i + 1, ...entry }))
+      );
     },
 
     async listActive(cafeId) {
@@ -231,11 +227,7 @@ export function createPlayRepository(db: Database): PlayRepository {
     },
 
     async return(cafeId, id) {
-      const [row] = await db
-        .update(playSessions)
-        .set({ returnedAt: new Date() })
-        .where(active(cafeId, id))
-        .returning();
+      const [row] = await db.update(playSessions).set({ returnedAt: new Date() }).where(active(cafeId, id)).returning();
       if (!row) return null;
       const [game] = await db.select().from(games).where(eq(games.id, row.gameId));
       return { ...toPlay(row), game: toGame(game) };

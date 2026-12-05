@@ -20,7 +20,13 @@ const meta = {
     today: "2026-11-20",
   },
   parameters: { layout: "padded" },
-  decorators: [(Story) => <div className="rounded-lg bg-card p-6 text-card-foreground"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="rounded-lg bg-card p-6 text-card-foreground">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BookingSearch>;
 
 export default meta;

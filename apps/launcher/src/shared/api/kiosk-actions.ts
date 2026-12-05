@@ -1,11 +1,6 @@
 "use server";
 
-import {
-  checkInReservation,
-  fetchWaitlist,
-  joinWaitlist,
-  lookupReservations,
-} from "./backoffice";
+import { checkInReservation, fetchWaitlist, joinWaitlist, lookupReservations } from "./backoffice";
 import type { KioskWaitlistEntry } from "@avocado/domain/kiosk";
 
 // 손님 화면의 서버 액션. 백오피스 주소·토큰은 서버에만 두고 여기서 대신 부른다.

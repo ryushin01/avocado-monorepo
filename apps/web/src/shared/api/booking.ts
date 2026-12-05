@@ -44,15 +44,17 @@ export function missingBookingConfig(): string[] {
  * - unreachable: 연결 실패·서버 오류·토큰 오류·약속과 다른 응답
  */
 export type BookingApiResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; reason: "off" | "rejected" | "unreachable"; error?: BookingError };
+  { ok: true; data: T } | { ok: false; reason: "off" | "rejected" | "unreachable"; error?: BookingError };
 
 /**
  * 방문자 키: 접속 주소(x-forwarded-for의 첫 값)의 HMAC. 백오피스가 방문자마다 요청 수를 셀 때만 쓰며, 원래 주소는 보내지 않는다.
  */
 export function visitorKey(forwardedFor: string | null): string {
   const address = forwardedFor?.split(",")[0]?.trim() || "unknown";
-  return createHmac("sha256", BOOKING_CONFIG.apiToken || "dev").update(address).digest("hex").slice(0, 32);
+  return createHmac("sha256", BOOKING_CONFIG.apiToken || "dev")
+    .update(address)
+    .digest("hex")
+    .slice(0, 32);
 }
 
 /** 버퍼로 받은 본문을 JSON으로 읽는다. 비었거나 JSON이 아니면 undefined(뒤의 zod 검증이 걸러 낸다). */

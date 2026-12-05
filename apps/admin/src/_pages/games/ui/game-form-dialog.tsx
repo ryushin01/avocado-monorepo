@@ -13,22 +13,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@avocado/ui/components/dialog";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from "@avocado/ui/components/field";
+import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
 import type { FormState } from "@/shared/lib/form";
 import {
   GAME_CATEGORIES,
@@ -157,7 +144,6 @@ function GameForm({
         <FormErrorAlert message={form.formError} />
         {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
         <Fragment key={form.formKey}>
-
           {textField("name", "게임 이름")}
           {textField("englishName", "영문 이름 (선택)")}
           {textField("imageUrl", "이미지 주소 (선택)", {
@@ -177,10 +163,7 @@ function GameForm({
                     defaultChecked={list("categories").includes(category)}
                     {...fieldA11y("game-categories", invalid("categories"))}
                   />
-                  <FieldLabel
-                    htmlFor={`game-category-${category}`}
-                    className="font-normal"
-                  >
+                  <FieldLabel htmlFor={`game-category-${category}`} className="font-normal">
                     {GAME_CATEGORY_LABELS[category]}
                   </FieldLabel>
                 </Field>
@@ -192,11 +175,7 @@ function GameForm({
           <div className="grid grid-cols-2 gap-4">
             <Field data-invalid={invalid("difficulty")} className="col-span-2">
               <FieldLabel htmlFor="game-difficulty">난이도</FieldLabel>
-              <Select
-                name="difficulty"
-                items={DIFFICULTY_ITEMS}
-                defaultValue={text("difficulty") || "normal"}
-              >
+              <Select name="difficulty" items={DIFFICULTY_ITEMS} defaultValue={text("difficulty") || "normal"}>
                 <SelectTrigger
                   id="game-difficulty"
                   className="w-full"

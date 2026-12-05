@@ -24,8 +24,18 @@ import {
   removeInventory,
   updateInventory,
 } from "@/server/inventory/data";
-import { INVENTORY_STATUS_LABELS, type InventoryEntry, type InventoryFilter, type InventoryStatus } from "@/entities/inventory";
-import { inventoryAddSchema, inventoryEditSchema, inventoryFilterSchema, inventoryStatusSchema } from "@/entities/inventory/index.server";
+import {
+  INVENTORY_STATUS_LABELS,
+  type InventoryEntry,
+  type InventoryFilter,
+  type InventoryStatus,
+} from "@/entities/inventory";
+import {
+  inventoryAddSchema,
+  inventoryEditSchema,
+  inventoryFilterSchema,
+  inventoryStatusSchema,
+} from "@/entities/inventory/index.server";
 import type { ListResult } from "@/shared/lib/list";
 
 import { describeInventoryChange } from "../model/describe-change";
@@ -46,11 +56,7 @@ function revalidate() {
   revalidatePath("/plays"); // 빌려줄 수 있는 게임
 }
 
-export async function addInventoryAction(
-  cafeId: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function addInventoryAction(cafeId: string, _prev: FormState, formData: FormData): Promise<FormState> {
   const values = formDataToObject(formData);
   const actor = await getCurrentUser();
   if (!canManageInventory(actor, cafeId)) return formError(values, FORBIDDEN);
@@ -143,11 +149,7 @@ export async function changeInventoryStatusAction(
   };
 }
 
-export async function removeInventoryAction(
-  cafeId: string,
-  gameId: string,
-  gameName: string,
-): Promise<ActionResult> {
+export async function removeInventoryAction(cafeId: string, gameId: string, gameName: string): Promise<ActionResult> {
   const actor = await getCurrentUser();
   if (!canManageInventory(actor, cafeId)) return { ok: false, message: FORBIDDEN };
   const result = await removeInventory(cafeId, gameId);
@@ -171,18 +173,11 @@ export async function fetchInventoryAction(
   limit: number,
 ): Promise<ListResult<InventoryEntry>> {
   if (!(await hasAccess(cafeId))) return { items: [], total: 0 };
-  return listInventory(
-    cafeId,
-    inventoryFilterSchema.parse(filter),
-    rangeSchema.parse({ offset, limit }),
-  );
+  return listInventory(cafeId, inventoryFilterSchema.parse(filter), rangeSchema.parse({ offset, limit }));
 }
 
 /** 재고 추가 창의 게임 검색 */
-export async function searchAddableGamesAction(
-  cafeId: string,
-  q: string,
-): Promise<BoardGame[]> {
+export async function searchAddableGamesAction(cafeId: string, q: string): Promise<BoardGame[]> {
   if (!(await hasAccess(cafeId))) return [];
   return listAddableGames(cafeId, z.string().trim().max(100).parse(q) || undefined);
 }

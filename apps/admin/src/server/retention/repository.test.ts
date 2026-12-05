@@ -51,12 +51,24 @@ describe("RetentionRepository", () => {
       { key: "kiosk:now", count: 3, windowStartedAt: ago(0, 30_000) },
     ]);
 
-    expect(await repo.prune(now)).toEqual({ reservations: 0, waitlistEntries: 0, auditLogs: 1, loginAttempts: 1, rateLimits: 1 });
+    expect(await repo.prune(now)).toEqual({
+      reservations: 0,
+      waitlistEntries: 0,
+      auditLogs: 1,
+      loginAttempts: 1,
+      rateLimits: 1,
+    });
     expect((await db.select().from(auditLogs)).map((a) => a.id)).toEqual(["a_keep"]);
     expect((await db.select().from(loginAttempts)).map((a) => a.email)).toEqual(["now@example.com"]);
     expect((await db.select().from(rateLimits)).map((r) => r.key)).toEqual(["kiosk:now"]);
     // 다시 불러도 더 지울 것이 없다.
-    expect(await repo.prune(now)).toEqual({ reservations: 0, waitlistEntries: 0, auditLogs: 0, loginAttempts: 0, rateLimits: 0 });
+    expect(await repo.prune(now)).toEqual({
+      reservations: 0,
+      waitlistEntries: 0,
+      auditLogs: 0,
+      loginAttempts: 0,
+      rateLimits: 0,
+    });
   });
 
   it("변경 이력의 2년은 달력으로 센다(윤년이 끼면 730일보다 길다)", async () => {

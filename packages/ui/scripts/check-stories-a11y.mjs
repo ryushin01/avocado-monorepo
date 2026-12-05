@@ -18,9 +18,19 @@ if (!existsSync(join(root, "index.json"))) {
   process.exit(1);
 }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+};
 const server = createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)).replace(/^(\.\.[/\\])+/, "");
+  const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)).replace(
+    /^(\.\.[/\\])+/,
+    "",
+  );
   const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
   if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404).end();
@@ -47,16 +57,24 @@ try {
       .then(() => true)
       .catch(() => false);
     if (!rendered) {
-      const reason = (await page.locator("#error-message").textContent().catch(() => null))?.trim() || "시간 안에 그려지지 않음";
+      const reason =
+        (
+          await page
+            .locator("#error-message")
+            .textContent()
+            .catch(() => null)
+        )?.trim() || "시간 안에 그려지지 않음";
       failures.push(`${story.title} › ${story.name}: 그리지 못함 — ${reason.slice(0, 300)}`);
       continue;
     }
     // 열린 상태 스토리(대화상자·메뉴·알림)는 마운트 뒤 나타나며 움직이므로, 애니메이션이 끝난 모습을 검사한다.
     await page.waitForTimeout(200);
-    await page.evaluate(() => Promise.race([
-      Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))),
-      new Promise((resolve) => setTimeout(resolve, 3000)),
-    ]));
+    await page.evaluate(() =>
+      Promise.race([
+        Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]),
+    );
     // portal(body 아래)로 그리는 팝업도 보도록 문서 전체를 검사한다. 부품 하나만 놓인 화면이라
     // 페이지 단위 규칙(랜드마크, h1, 본문 바로가기)은 끈다(앱 화면은 E2E의 axe가 본다).
     // 백오피스·키오스크 스토리는 개편 화면이라 사용자 지시로 글자 대비(color-contrast)를 검사하지 않는다. 다른 규칙은 그대로 본다.
@@ -72,7 +90,10 @@ try {
         .analyze(),
     );
     for (const v of violations) {
-      for (const node of v.nodes) failures.push(`${story.title} › ${story.name}: ${v.id} ${node.target.join(" ")} — ${node.failureSummary?.replace(/\s+/g, " ")}`);
+      for (const node of v.nodes)
+        failures.push(
+          `${story.title} › ${story.name}: ${v.id} ${node.target.join(" ")} — ${node.failureSummary?.replace(/\s+/g, " ")}`,
+        );
     }
   }
 } finally {

@@ -58,31 +58,72 @@ export function createRetentionRepository(db: Database, { batchSize = BATCH_SIZE
         reservations: await inBatches(() =>
           db
             .delete(reservations)
-            .where(inArray(reservations.id, db.select({ id: reservations.id }).from(reservations).where(lt(reservations.startsAt, guests)).limit(batchSize)))
+            .where(
+              inArray(
+                reservations.id,
+                db
+                  .select({ id: reservations.id })
+                  .from(reservations)
+                  .where(lt(reservations.startsAt, guests))
+                  .limit(batchSize),
+              ),
+            )
             .returning({ id: reservations.id }),
         ),
         waitlistEntries: await inBatches(() =>
           db
             .delete(waitlistEntries)
-            .where(inArray(waitlistEntries.id, db.select({ id: waitlistEntries.id }).from(waitlistEntries).where(lt(waitlistEntries.createdAt, guests)).limit(batchSize)))
+            .where(
+              inArray(
+                waitlistEntries.id,
+                db
+                  .select({ id: waitlistEntries.id })
+                  .from(waitlistEntries)
+                  .where(lt(waitlistEntries.createdAt, guests))
+                  .limit(batchSize),
+              ),
+            )
             .returning({ id: waitlistEntries.id }),
         ),
         auditLogs: await inBatches(() =>
           db
             .delete(auditLogs)
-            .where(inArray(auditLogs.id, db.select({ id: auditLogs.id }).from(auditLogs).where(lt(auditLogs.at, audit)).limit(batchSize)))
+            .where(
+              inArray(
+                auditLogs.id,
+                db.select({ id: auditLogs.id }).from(auditLogs).where(lt(auditLogs.at, audit)).limit(batchSize),
+              ),
+            )
             .returning({ id: auditLogs.id }),
         ),
         loginAttempts: await inBatches(() =>
           db
             .delete(loginAttempts)
-            .where(inArray(loginAttempts.email, db.select({ email: loginAttempts.email }).from(loginAttempts).where(lt(loginAttempts.lastFailedAt, counters)).limit(batchSize)))
+            .where(
+              inArray(
+                loginAttempts.email,
+                db
+                  .select({ email: loginAttempts.email })
+                  .from(loginAttempts)
+                  .where(lt(loginAttempts.lastFailedAt, counters))
+                  .limit(batchSize),
+              ),
+            )
             .returning({ email: loginAttempts.email }),
         ),
         rateLimits: await inBatches(() =>
           db
             .delete(rateLimits)
-            .where(inArray(rateLimits.key, db.select({ key: rateLimits.key }).from(rateLimits).where(lt(rateLimits.windowStartedAt, counters)).limit(batchSize)))
+            .where(
+              inArray(
+                rateLimits.key,
+                db
+                  .select({ key: rateLimits.key })
+                  .from(rateLimits)
+                  .where(lt(rateLimits.windowStartedAt, counters))
+                  .limit(batchSize),
+              ),
+            )
             .returning({ key: rateLimits.key }),
         ),
       };

@@ -31,7 +31,10 @@ describe("parseBookingQuery", () => {
 
   it("처음 열었을 때는 submitted가 아니다(매장 오류를 보이지 않음)", () => {
     expect(parseBookingQuery({}, options).submitted).toBe(false);
-    expect(parseBookingQuery({ date: "2026-11-21", people: "2" }, options)).toMatchObject({ cafe: undefined, submitted: true });
+    expect(parseBookingQuery({ date: "2026-11-21", people: "2" }, options)).toMatchObject({
+      cafe: undefined,
+      submitted: true,
+    });
   });
 
   it("같은 이름이 여러 번 오면 첫 값을 쓴다", () => {
@@ -67,7 +70,12 @@ describe("경계값 (date-fns로 바꾼 계산)", () => {
   });
 
   it("바꾸기 전(Intl) 날짜 표시와 1년 동안 같다", () => {
-    const before = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" });
+    const before = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "long",
+      day: "numeric",
+      weekday: "short",
+    });
     const start = Date.parse("2026-01-01T03:00:00Z");
     for (let day = 0; day < 366; day++) {
       const t = start + day * 86_400_000;

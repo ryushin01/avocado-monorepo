@@ -28,11 +28,7 @@ const game = (id: string, name: string, categories: BoardGame["categories"]): Ne
   difficulty: "normal",
   createdAt: "2026-10-01T00:00:00.000Z",
 });
-const item = (
-  cafeId: string,
-  gameId: string,
-  patch: Partial<New<InventoryItem>> = {},
-): New<InventoryItem> => ({
+const item = (cafeId: string, gameId: string, patch: Partial<New<InventoryItem>> = {}): New<InventoryItem> => ({
   cafeId,
   gameId,
   quantity: 1,
@@ -142,11 +138,18 @@ describe("InventoryRepository", () => {
     const { db, repo } = await setup();
     await db.insert(playSessions).values(
       [
-      { id: "p1", cafeId: "a", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
-      { id: "p2", cafeId: "a", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
-      // 반납한 기록과 다른 매장 기록은 세지 않는다.
-      { id: "p3", cafeId: "a", gameId: "g1", startedAt: "2026-11-01T09:00:00.000Z", returnedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
-      { id: "p4", cafeId: "b", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
+        { id: "p1", cafeId: "a", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
+        { id: "p2", cafeId: "a", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
+        // 반납한 기록과 다른 매장 기록은 세지 않는다.
+        {
+          id: "p3",
+          cafeId: "a",
+          gameId: "g1",
+          startedAt: "2026-11-01T09:00:00.000Z",
+          returnedAt: "2026-11-01T10:00:00.000Z",
+          playerCount: 2,
+        },
+        { id: "p4", cafeId: "b", gameId: "g1", startedAt: "2026-11-01T10:00:00.000Z", playerCount: 2 },
       ].map(fromPlay),
     );
     expect((await repo.list("a")).items.map((e) => [e.gameId, e.inUse])).toEqual([
@@ -199,9 +202,7 @@ describe("InventoryRepository", () => {
       maintenanceCount: 2,
       retiredCount: 1,
     });
-    const byCategory = Object.fromEntries(
-      summary.categories.map((c) => [c.category, [c.gameCount, c.boxCount]]),
-    );
+    const byCategory = Object.fromEntries(summary.categories.map((c) => [c.category, [c.gameCount, c.boxCount]]));
     expect(byCategory).toMatchObject({
       family: [1, 3], // b의 카탄은 폐기라 제외
       strategy: [1, 3],
@@ -248,13 +249,7 @@ describe("distributions", () => {
   });
 
   it("최소 플레이 시간으로 구간을 나누고, 경계값은 아래 구간에 넣는다", () => {
-    const { playTime } = distributions([
-      g(2, 4, 30),
-      g(2, 4, 31),
-      g(2, 4, 60),
-      g(2, 4, 120),
-      g(2, 4, 121),
-    ]);
+    const { playTime } = distributions([g(2, 4, 30), g(2, 4, 31), g(2, 4, 60), g(2, 4, 120), g(2, 4, 121)]);
     expect(playTime.map((p) => p.gameCount)).toEqual([1, 2, 0, 1, 1]);
   });
 
@@ -274,13 +269,11 @@ describe("createSeedInventory", () => {
     // 매장 순서대로 55% · 65% · 75% · 55% · 65% 안팎을 보유한다.
     const expected = [0.55, 0.65, 0.75, 0.55, 0.65];
     db.cafes.forEach((c, i) => {
-      const ratio =
-        db.inventory.filter((item) => item.cafeId === c.id).length / db.games.length;
+      const ratio = db.inventory.filter((item) => item.cafeId === c.id).length / db.games.length;
       expect(Math.abs(ratio - expected[i])).toBeLessThan(0.12);
     });
     // 상태도 한쪽으로 쏠리지 않는다 (대부분 이용 가능, 일부 점검 중·폐기).
-    const share = (status: string) =>
-      db.inventory.filter((i) => i.status === status).length / db.inventory.length;
+    const share = (status: string) => db.inventory.filter((i) => i.status === status).length / db.inventory.length;
     expect(share("available")).toBeGreaterThan(0.75);
     expect(share("maintenance")).toBeGreaterThan(0.03);
     expect(share("retired")).toBeGreaterThan(0.005);

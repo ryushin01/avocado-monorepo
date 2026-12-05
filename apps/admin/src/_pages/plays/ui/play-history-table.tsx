@@ -1,12 +1,5 @@
 import { GameNameCell } from "@/entities/game";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import { formatDateTime, formatMinutes, formatTime } from "@/shared/lib/format";
 import { minutesBetween } from "@/shared/lib/kst-time";
 import type { PlayEntry } from "@/entities/play";
@@ -28,9 +21,7 @@ export function PlayHistoryTable({ plays }: { plays: PlayEntry[] }) {
         <TableBody>
           {plays.map((play) => (
             <TableRow key={play.id}>
-              <TableCell className="whitespace-nowrap tabular-nums">
-                {formatDateTime(play.startedAt)}
-              </TableCell>
+              <TableCell className="whitespace-nowrap tabular-nums">{formatDateTime(play.startedAt)}</TableCell>
               <TableCell>
                 <GameNameCell game={play.game} />
               </TableCell>

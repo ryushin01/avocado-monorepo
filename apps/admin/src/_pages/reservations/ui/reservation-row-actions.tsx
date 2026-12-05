@@ -32,7 +32,11 @@ import { ReservationFormDialog } from "./reservation-form-dialog";
 
 const CONFIRM: Partial<Record<ReservationStatus, { title: string; body: string; label: string }>> = {
   cancelled: { title: "예약을 취소할까요?", body: "취소한 예약은 다시 되돌릴 수 없습니다.", label: "예약 취소" },
-  no_show: { title: "노쇼로 처리할까요?", body: "예약 시각이 지나도록 오지 않은 손님으로 기록합니다.", label: "노쇼 처리" },
+  no_show: {
+    title: "노쇼로 처리할까요?",
+    body: "예약 시각이 지나도록 오지 않은 손님으로 기록합니다.",
+    label: "노쇼 처리",
+  },
 };
 
 /** 입장은 가장 자주 쓰므로 버튼으로, 나머지는 메뉴에 둔다. 끝난 예약에는 아무 작업도 없다. */
@@ -66,7 +70,13 @@ export function ReservationRowActions({
 
   return (
     <div className="flex items-center justify-end gap-1">
-      <Button size="sm" variant="outline" disabled={pending} onClick={() => change("seated")} aria-label={`${name} 입장`}>
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={pending}
+        onClick={() => change("seated")}
+        aria-label={`${name} 입장`}
+      >
         <DoorOpen />
         입장
       </Button>

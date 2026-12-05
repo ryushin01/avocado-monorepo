@@ -46,7 +46,10 @@ async function dump(file: string) {
   if (url) {
     const result = spawnSync("pg_dump", [...options, "--file", file, url], { stdio: "inherit" });
     if (result.error) {
-      console.error("pg_dump를 실행하지 못했습니다. PostgreSQL 클라이언트 도구를 설치하거나 호스팅의 백업 기능을 쓰세요.", result.error.message);
+      console.error(
+        "pg_dump를 실행하지 못했습니다. PostgreSQL 클라이언트 도구를 설치하거나 호스팅의 백업 기능을 쓰세요.",
+        result.error.message,
+      );
       return 1;
     }
     if (result.status !== 0) return result.status ?? 1;

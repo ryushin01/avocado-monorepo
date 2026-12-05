@@ -24,10 +24,7 @@ export function formDataToObject(formData: FormData) {
   return result;
 }
 
-export function formError(
-  values: Record<string, string | string[]>,
-  error: z.ZodError | string,
-): FormState {
+export function formError(values: Record<string, string | string[]>, error: z.ZodError | string): FormState {
   return typeof error === "string"
     ? { status: "error", formError: error, fieldErrors: {}, values }
     : {

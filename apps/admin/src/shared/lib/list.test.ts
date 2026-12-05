@@ -27,9 +27,9 @@ describe("getPageWindow", () => {
 describe("buildListHref", () => {
   it("조건을 유지하고 빈 값과 1페이지는 생략한다", () => {
     expect(buildListHref("/games", {}, 1)).toBe("/games");
-    expect(
-      buildListHref("/inventory", { cafe: "c_1", q: "카탄", status: undefined }, 3),
-    ).toBe("/inventory?cafe=c_1&q=%EC%B9%B4%ED%83%84&page=3");
+    expect(buildListHref("/inventory", { cafe: "c_1", q: "카탄", status: undefined }, 3)).toBe(
+      "/inventory?cafe=c_1&q=%EC%B9%B4%ED%83%84&page=3",
+    );
   });
 });
 

@@ -8,10 +8,7 @@ export function canManageCatalog(user: Pick<User, "role">) {
 }
 
 /** 관리자는 모든 매장, 스태프는 소속 매장의 재고만 관리한다. */
-export function canManageInventory(
-  user: Pick<User, "role" | "cafeId">,
-  cafeId: string,
-) {
+export function canManageInventory(user: Pick<User, "role" | "cafeId">, cafeId: string) {
   return user.role === "admin" || user.cafeId === cafeId;
 }
 
@@ -39,11 +36,7 @@ export function visibleCafes(user: Pick<User, "role" | "cafeId">, cafes: Cafe[])
  * 화면에 보여줄 매장을 정한다. 스태프는 요청과 관계없이 소속 매장,
  * 관리자는 요청한 매장(없거나 잘못되면 첫 매장).
  */
-export function resolveCafe(
-  user: Pick<User, "role" | "cafeId">,
-  cafes: Cafe[],
-  requestedId?: string,
-): Cafe | null {
+export function resolveCafe(user: Pick<User, "role" | "cafeId">, cafes: Cafe[], requestedId?: string): Cafe | null {
   const allowed = visibleCafes(user, cafes);
   return allowed.find((c) => c.id === requestedId) ?? allowed[0] ?? null;
 }

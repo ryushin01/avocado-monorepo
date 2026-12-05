@@ -58,7 +58,9 @@ const PHASES = {
   visual() {
     if (process.platform === "linux") {
       if (!existsSync(join(root, "packages/ui/storybook-static/index.json"))) run("pnpm", ["build-storybook"]);
-      run("pnpm", ["--filter", "@avocado/admin", "exec", "playwright", "test", "--project=visual", ...rest], { VISUAL: "1" });
+      run("pnpm", ["--filter", "@avocado/admin", "exec", "playwright", "test", "--project=visual", ...rest], {
+        VISUAL: "1",
+      });
       return;
     }
     visualInDocker();
@@ -71,7 +73,9 @@ function visualInDocker() {
     console.warn("⚠ Docker가 없어 시각 회귀를 건너뜁니다. CI(visual 작업)에서 확인합니다.");
     return;
   }
-  const version = JSON.parse(readFileSync(join(root, "apps/admin/node_modules/@playwright/test/package.json"), "utf8")).version;
+  const version = JSON.parse(
+    readFileSync(join(root, "apps/admin/node_modules/@playwright/test/package.json"), "utf8"),
+  ).version;
   const pnpm = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).packageManager;
   const args = rest.map((a) => `'${a.replaceAll("'", "'\\''")}'`).join(" ");
   // 저장소를 읽기 전용으로 붙이고, 의존성·빌드 결과를 빼고 tmpfs로 복사한 뒤 리눅스용으로 설치한다.

@@ -9,7 +9,15 @@ import type { CafeTable } from "@/entities/cafe";
 
 import { ReservationFormDialog } from "./reservation-form-dialog";
 
-export function CreateReservationButton({ cafeId, date, tables }: { cafeId: string; date: string; tables: CafeTable[] }) {
+export function CreateReservationButton({
+  cafeId,
+  date,
+  tables,
+}: {
+  cafeId: string;
+  date: string;
+  tables: CafeTable[];
+}) {
   const [open, setOpen] = useState(false);
   return (
     <ReservationFormDialog

@@ -34,7 +34,10 @@ export function createCafeTableRepository(db: Database) {
       return db.transaction(async (tx) => {
         const [cafe] = await tx.select({ id: cafes.id }).from(cafes).where(eq(cafes.id, cafeId)).for("update");
         if (!cafe) return "not-found" as const;
-        const labels = await tx.select({ label: cafeTables.label }).from(cafeTables).where(eq(cafeTables.cafeId, cafeId));
+        const labels = await tx
+          .select({ label: cafeTables.label })
+          .from(cafeTables)
+          .where(eq(cafeTables.cafeId, cafeId));
         if (labels.some((t) => sameLabel(t.label, input.label))) return "duplicate-label" as const;
         const [row] = await tx
           .insert(cafeTables)

@@ -10,11 +10,7 @@ import type { InventoryFilter } from "@/entities/inventory";
 
 const repository = async () => createInventoryRepository(await getDb());
 
-export async function listInventory(
-  cafeId: string,
-  filter?: InventoryFilter,
-  range?: ListRange,
-) {
+export async function listInventory(cafeId: string, filter?: InventoryFilter, range?: ListRange) {
   await connection();
   return (await repository()).list(cafeId, filter, range);
 }
@@ -32,12 +28,7 @@ export async function getInventory(cafeId: string, gameId: string) {
   return (await repository()).get(cafeId, gameId);
 }
 
-export async function updateInventory(
-  cafeId: string,
-  gameId: string,
-  patch: InventoryUpdate,
-  version?: number,
-) {
+export async function updateInventory(cafeId: string, gameId: string, patch: InventoryUpdate, version?: number) {
   return (await repository()).update(cafeId, gameId, patch, version);
 }
 

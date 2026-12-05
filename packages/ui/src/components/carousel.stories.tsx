@@ -23,7 +23,9 @@ export const Default: Story = {
           {GAMES.map((name) => (
             <CarouselItem key={name}>
               <Card>
-                <CardContent className="flex aspect-video items-center justify-center text-lg font-bold">{name}</CardContent>
+                <CardContent className="flex aspect-video items-center justify-center text-lg font-bold">
+                  {name}
+                </CardContent>
               </Card>
             </CarouselItem>
           ))}

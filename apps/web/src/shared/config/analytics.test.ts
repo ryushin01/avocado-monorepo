@@ -98,7 +98,10 @@ describe("stripUrlQueries 쿼리 키 추적", () => {
   });
 
   it("주소가 함께 오지 않아도 알려진 광고 식별자는 뺀다", () => {
-    expect(stripUrlQueries({ properties: { $session_entry_gad_source: "1", gad_campaignid: "2", metric: "LCP" } })?.properties).toEqual({
+    expect(
+      stripUrlQueries({ properties: { $session_entry_gad_source: "1", gad_campaignid: "2", metric: "LCP" } })
+        ?.properties,
+    ).toEqual({
       metric: "LCP",
     });
   });

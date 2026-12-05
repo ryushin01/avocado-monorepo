@@ -20,7 +20,11 @@ export function LoginForm({ callbackUrl, initialError }: { callbackUrl: string; 
   const [pending, startTransition] = useTransition();
   // 하이드레이션 전에 제출하면 onSubmit이 없어 브라우저가 폼을 GET으로 보내 비밀번호가 주소에 실린다.
   // 그래서 준비될 때까지 버튼을 막는다(기본 버튼이 비활성이면 Enter로도 제출되지 않는다).
-  const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

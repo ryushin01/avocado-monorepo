@@ -66,4 +66,4 @@ export const kioskError = (status: number, message: string, fieldErrors?: KioskA
     headers: { "Cache-Control": "no-store" },
   });
 
-export const kioskJson = <T,>(body: T) => Response.json(body, { headers: { "Cache-Control": "no-store" } });
+export const kioskJson = <T>(body: T) => Response.json(body, { headers: { "Cache-Control": "no-store" } });

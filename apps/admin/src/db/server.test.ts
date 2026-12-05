@@ -33,7 +33,8 @@ describe("getDb (공개 데모, DATABASE_URL 없음)", () => {
 
     // 방문자가 바꾼 내용
     await db.update(cafes).set({ name: "바뀐 매장" });
-    const names = async (target: typeof db) => (await target.select({ name: cafes.name }).from(cafes)).map((c) => c.name);
+    const names = async (target: typeof db) =>
+      (await target.select({ name: cafes.name }).from(cafes)).map((c) => c.name);
     expect(new Set(await names(await getDemoOwnerDb()))).toEqual(new Set(["바뀐 매장"]));
 
     vi.setSystemTime(Date.now() + DEMO_RESET_MINUTES * 60_000 + 1);

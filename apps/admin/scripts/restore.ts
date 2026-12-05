@@ -17,7 +17,9 @@ import { openPglite } from "@/db/index";
 async function main() {
   const [file, dataDir = ".data/pglite-restored"] = process.argv.slice(2);
   if (!file) {
-    console.error("백업 파일을 정해 주세요. 예: pnpm --filter @avocado/admin db:restore backups/avocado-202611160300.sql");
+    console.error(
+      "백업 파일을 정해 주세요. 예: pnpm --filter @avocado/admin db:restore backups/avocado-202611160300.sql",
+    );
     return 1;
   }
   if (existsSync(dataDir)) {
@@ -45,7 +47,9 @@ const errorCode = (error: unknown) => {
 main().then(
   (code) => process.exit(code),
   (error) => {
-    console.error(`복원하지 못했습니다${errorCode(error)}. pg_dump 형식의 백업 파일인지 확인하고, 새 폴더로 다시 실행하세요.`);
+    console.error(
+      `복원하지 못했습니다${errorCode(error)}. pg_dump 형식의 백업 파일인지 확인하고, 새 폴더로 다시 실행하세요.`,
+    );
     process.exit(1);
   },
 );

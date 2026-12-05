@@ -41,9 +41,7 @@ export function createSeedPlays(
   const table = (key: string) => `${1 + Math.floor(hash01(key) * 12)}번`;
 
   for (const cafe of cafes) {
-    const owned = inventory.filter(
-      (i) => i.cafeId === cafe.id && i.status !== "retired" && gameIndex.has(i.gameId),
-    );
+    const owned = inventory.filter((i) => i.cafeId === cafe.id && i.status !== "retired" && gameIndex.has(i.gameId));
     if (owned.length === 0) continue;
 
     const base = owned.map((item) => {
@@ -62,9 +60,7 @@ export function createSeedPlays(
       // 한국 날짜의 요일
       const weekday = new Date(dayStart + 9 * 3_600_000).getUTCDay();
       const weekend = weekday === 0 || weekday === 6;
-      const count = Math.round(
-        (10 + hash01(`${cafe.id}:${d}:n`) * 10) * (weekend ? 1.6 : 1),
-      );
+      const count = Math.round((10 + hash01(`${cafe.id}:${d}:n`) * 10) * (weekend ? 1.6 : 1));
 
       // 그날의 가중치 (유행에 따라 0.3배~1.7배)
       const weights = base.map((b) => b.weight * (1 + 0.7 * Math.sin(d / 8 + b.phase)));
@@ -80,11 +76,8 @@ export function createSeedPlays(
         }
         const game = gameById.get(base[pick].gameId)!;
         // 12시~23시 사이에 시작해서, 게임의 플레이 시간 범위 안에서 반납한다.
-        const start =
-          dayStart + (12 * 60 + Math.floor(hash01(`${key}:t`) * 11 * 60)) * MINUTE;
-        const duration =
-          game.playTimeMin +
-          Math.floor(hash01(`${key}:d`) * (game.playTimeMax - game.playTimeMin + 1));
+        const start = dayStart + (12 * 60 + Math.floor(hash01(`${key}:t`) * 11 * 60)) * MINUTE;
+        const duration = game.playTimeMin + Math.floor(hash01(`${key}:d`) * (game.playTimeMax - game.playTimeMin + 1));
         const end = start + Math.min(duration, 240) * MINUTE;
         if (end > nowTime) continue;
         plays.push({

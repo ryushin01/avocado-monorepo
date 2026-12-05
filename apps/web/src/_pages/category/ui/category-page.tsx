@@ -17,9 +17,7 @@ export function generateStaticParams() {
   return CATEGORY_INFO.map((c) => ({ category: c.key }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/games/[category]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/games/[category]">): Promise<Metadata> {
   const category = findCategory((await params).category);
   return category
     ? pageMetadata({ title: category.label, description: category.description, path: `/games/${category.key}` })
@@ -100,7 +98,10 @@ async function SortedGames({
       <ul className="-mx-5 grid grid-cols-2 bg-page md:grid-cols-3 lg:mx-0 xl:grid-cols-4 2xl:grid-cols-5">
         {games.map((game) => (
           <li key={game.bggId}>
-            <GameTile game={game} sizes="(min-width: 1536px) 14vw, (min-width: 1280px) 17vw, (min-width: 1024px) 23vw, (min-width: 768px) 33vw, 50vw" />
+            <GameTile
+              game={game}
+              sizes="(min-width: 1536px) 14vw, (min-width: 1280px) 17vw, (min-width: 1024px) 23vw, (min-width: 768px) 33vw, 50vw"
+            />
           </li>
         ))}
       </ul>

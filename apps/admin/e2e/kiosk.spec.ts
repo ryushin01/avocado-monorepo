@@ -168,7 +168,9 @@ test("키오스크 대기 등록 버튼을 빠르게 두 번 눌러도 한 번�
   await expect(page.getByTestId("waitlist-entry").filter({ hasText: name })).toHaveCount(1);
 });
 
-test("키오스크 결과 화면은 30초 동안 만지지 않으면 경고하고, 계속 보기로 연장하며, 그대로 두면 처음 화면으로 돌아간다", async ({ browser }) => {
+test("키오스크 결과 화면은 30초 동안 만지지 않으면 경고하고, 계속 보기로 연장하며, 그대로 두면 처음 화면으로 돌아간다", async ({
+  browser,
+}) => {
   const kiosk = await (await browser.newContext({ viewport: { width: 1024, height: 900 } })).newPage();
   await kiosk.clock.install();
   await kiosk.goto(`${LAUNCHER_URL}/waitlist`);

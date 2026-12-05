@@ -13,19 +13,12 @@ const count = (label: string, max: number) =>
     .max(max, `${label}은(는) ${max} 이하여야 합니다.`);
 
 /** 빈 문자열은 값 없음(undefined)으로 본다. */
-const optionalText = (schema: z.ZodType<string>) =>
-  z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+const optionalText = (schema: z.ZodType<string>) => z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
 
 export const gameInputSchema = z
   .object({
-    name: z
-      .string()
-      .trim()
-      .min(1, "게임 이름을 입력해주세요.")
-      .max(100, "게임 이름은 100자 이하여야 합니다."),
-    englishName: optionalText(
-      z.string().trim().max(100, "영문 이름은 100자 이하여야 합니다."),
-    ),
+    name: z.string().trim().min(1, "게임 이름을 입력해주세요.").max(100, "게임 이름은 100자 이하여야 합니다."),
+    englishName: optionalText(z.string().trim().max(100, "영문 이름은 100자 이하여야 합니다.")),
     imageUrl: optionalText(
       z.url({
         protocol: /^https?$/,
@@ -63,9 +56,7 @@ export const gameListFilterSchema = z.object({
 });
 
 /** URL 검색 파라미터 → 카탈로그 필터. 알 수 없는 값은 무시한다. */
-export function parseGameListFilter(
-  params: Record<string, string | string[] | undefined>,
-): GameListFilter {
+export function parseGameListFilter(params: Record<string, string | string[] | undefined>): GameListFilter {
   const q = firstParam(params.q)?.trim();
   const category = z.enum(GAME_CATEGORIES).safeParse(firstParam(params.category));
   const sort = z.enum(GAME_SORT_KEYS).safeParse(firstParam(params.sort));

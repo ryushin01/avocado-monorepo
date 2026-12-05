@@ -17,7 +17,11 @@ export function NotFoundPage() {
   return (
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-8">
       <PageHeader title="NOT FOUND" />
-      <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 scroll-mt-14 items-center justify-center p-6 lg:col-span-6 lg:scroll-mt-0">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex min-w-0 flex-1 scroll-mt-14 items-center justify-center p-6 lg:col-span-6 lg:scroll-mt-0"
+      >
         <Empty className="border bg-background">
           <EmptyHeader>
             <EmptyMedia variant="icon">

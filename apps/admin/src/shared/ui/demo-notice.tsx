@@ -10,8 +10,8 @@ export function DemoNotice({ offline = false }: { offline?: boolean }) {
   return (
     <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 md:px-6 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-50">
       <p>
-        <strong className="font-semibold">공개 데모</strong> · 가상 데이터이며, 바꾼 내용은 {DEMO_RESET_MINUTES}분마다 처음
-        상태로 돌아갑니다.
+        <strong className="font-semibold">공개 데모</strong> · 가상 데이터이며, 바꾼 내용은 {DEMO_RESET_MINUTES}분마다
+        처음 상태로 돌아갑니다.
         {kioskUrl && (
           <>
             {" "}
@@ -29,8 +29,8 @@ export function DemoNotice({ offline = false }: { offline?: boolean }) {
       </p>
       {offline && (
         <p role="status" className="mt-1 font-medium">
-          오프라인 데이터로 표시 중 · 공유 데모 DB에 연결할 수 없어 이 서버의 임시 데이터로 보여 드립니다. 바꾼 내용은 화면마다
-          다르게 보이거나 곧 사라질 수 있습니다.
+          오프라인 데이터로 표시 중 · 공유 데모 DB에 연결할 수 없어 이 서버의 임시 데이터로 보여 드립니다. 바꾼 내용은
+          화면마다 다르게 보이거나 곧 사라질 수 있습니다.
         </p>
       )}
     </div>

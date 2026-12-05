@@ -7,7 +7,13 @@ const meta = {
   component: ConnectionError,
   args: { reason: "unreachable" },
   argTypes: { reason: { control: "select", options: ["unreachable", "not-found", "rejected"] } },
-  decorators: [(Story) => <div className="w-[32rem]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[32rem]">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ConnectionError>;
 
 export default meta;

@@ -19,8 +19,7 @@ export async function loginAs(context: BrowserContext, user: (typeof USERS)[keyo
   await context.addCookies(state.cookies);
 }
 
-export const rowOf = (page: Page, name: string) =>
-  page.locator("tbody tr").filter({ hasText: name });
+export const rowOf = (page: Page, name: string) => page.locator("tbody tr").filter({ hasText: name });
 
 export const listItems = (page: Page) => page.getByTestId("list-item");
 

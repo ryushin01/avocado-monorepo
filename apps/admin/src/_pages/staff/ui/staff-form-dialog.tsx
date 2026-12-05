@@ -12,21 +12,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@avocado/ui/components/dialog";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@avocado/ui/components/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
 import { ROLE_LABELS, ROLES, type Role, type User } from "@/entities/user";
 import type { FormState } from "@/shared/lib/form";
 import { FormTextField } from "@/shared/ui/form-text-field";
@@ -212,11 +200,7 @@ function StaffFields({
           <Field data-invalid={form.invalid("cafeId")}>
             <FieldLabel htmlFor="staff-cafe">소속 매장</FieldLabel>
             <Select name="cafeId" items={cafes} defaultValue={form.text("cafeId") || null}>
-              <SelectTrigger
-                id="staff-cafe"
-                className="w-full"
-                {...fieldA11y("staff-cafe", form.invalid("cafeId"))}
-              >
+              <SelectTrigger id="staff-cafe" className="w-full" {...fieldA11y("staff-cafe", form.invalid("cafeId"))}>
                 <SelectValue placeholder="매장 선택" />
               </SelectTrigger>
               <SelectContent>

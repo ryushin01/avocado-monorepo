@@ -1,15 +1,7 @@
 import { hasRole, type Role, type User } from "@/entities/user";
 
 export type NavIcon =
-  | "dashboard"
-  | "stats"
-  | "cafes"
-  | "games"
-  | "inventory"
-  | "plays"
-  | "reservations"
-  | "staff"
-  | "audit";
+  "dashboard" | "stats" | "cafes" | "games" | "inventory" | "plays" | "reservations" | "staff" | "audit";
 
 export type NavItem = {
   title: string;
@@ -45,7 +37,5 @@ export function getNavItemsFor(user: Pick<User, "role">) {
 }
 
 export function findNavItem(pathname: string) {
-  return NAV_ITEMS.find((item) =>
-    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
-  );
+  return NAV_ITEMS.find((item) => (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)));
 }

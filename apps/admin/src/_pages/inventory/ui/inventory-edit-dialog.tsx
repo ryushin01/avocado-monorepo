@@ -5,27 +5,11 @@ import { Fragment, useState } from "react";
 import { editInventoryAction } from "../api/actions";
 import { FormErrorAlert } from "@/shared/ui/form-error-alert";
 import { useDialogForm } from "@/shared/lib/use-dialog-form";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@avocado/ui/components/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@avocado/ui/components/dialog";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
-import {
-  INVENTORY_STATUSES,
-  INVENTORY_STATUS_LABELS,
-  type InventoryEntry,
-} from "@/entities/inventory";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
+import { INVENTORY_STATUSES, INVENTORY_STATUS_LABELS, type InventoryEntry } from "@/entities/inventory";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
@@ -53,32 +37,21 @@ export function InventoryEditDialog({
   );
 }
 
-function InventoryEditForm({
-  entry: latest,
-  onSaved,
-}: {
-  entry: InventoryEntry;
-  onSaved: () => void;
-}) {
+function InventoryEditForm({ entry: latest, onSaved }: { entry: InventoryEntry; onSaved: () => void }) {
   // 창을 연 시점의 값. 열려 있는 동안 화면이 다시 받아져도 이 값과 버전을 쓰고,
   // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않는다.
   const [entry] = useState(latest);
-  const form = useDialogForm(
-    editInventoryAction.bind(null, entry.cafeId, entry.gameId),
-    {
-      defaults: { quantity: String(entry.quantity), status: entry.status },
-      onSuccess: onSaved,
-    },
-  );
+  const form = useDialogForm(editInventoryAction.bind(null, entry.cafeId, entry.gameId), {
+    defaults: { quantity: String(entry.quantity), status: entry.status },
+    onSuccess: onSaved,
+  });
 
   return (
     <form action={form.formAction} noValidate>
       <input type="hidden" name="version" value={entry.version} />
       <DialogHeader>
         <DialogTitle>재고 수정</DialogTitle>
-        <DialogDescription>
-          &lsquo;{entry.game.name}&rsquo;의 보유 수량과 상태를 수정합니다.
-        </DialogDescription>
+        <DialogDescription>&lsquo;{entry.game.name}&rsquo;의 보유 수량과 상태를 수정합니다.</DialogDescription>
       </DialogHeader>
 
       <FieldGroup className="py-4">
@@ -100,11 +73,7 @@ function InventoryEditForm({
           </Field>
           <Field data-invalid={form.invalid("status")}>
             <FieldLabel htmlFor="inventory-status">상태</FieldLabel>
-            <Select
-              name="status"
-              items={STATUS_ITEMS}
-              defaultValue={form.text("status")}
-            >
+            <Select name="status" items={STATUS_ITEMS} defaultValue={form.text("status")}>
               <SelectTrigger
                 id="inventory-status"
                 className="w-full"

@@ -15,7 +15,12 @@ export default defineConfig([
   {
     // 이 엔티티들은 화면은 한 곳에서만 쓰지만, 같은 타입·규칙을 서버 코드(src/server, src/db)도 쓴다.
     // Steiger는 레이어 밖의 참조를 세지 않아 페이지로 합치라고 하는데, 합치면 서버 코드가 화면 레이어를 가져와야 한다.
-    files: ["./src/entities/guest/**", "./src/entities/reservation/**", "./src/entities/waitlist/**", "./src/entities/stat/**"],
+    files: [
+      "./src/entities/guest/**",
+      "./src/entities/reservation/**",
+      "./src/entities/waitlist/**",
+      "./src/entities/stat/**",
+    ],
     rules: { "fsd/insignificant-slice": "off" },
   },
 ]);

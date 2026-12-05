@@ -47,7 +47,10 @@ async function pressDigits(kiosk: Page, digits: string) {
 test.describe("오프라인 · 홍보 사이트", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("홈·유형·게임 화면이 외부 요청 없이 내용과 함께 뜨고, 표지는 로컬 썸네일로 대신한다", async ({ context, page }) => {
+  test("홈·유형·게임 화면이 외부 요청 없이 내용과 함께 뜨고, 표지는 로컬 썸네일로 대신한다", async ({
+    context,
+    page,
+  }) => {
     const blocked = await blockExternal(context);
 
     await page.goto(WEB_URL);
@@ -173,7 +176,8 @@ test.describe("오프라인 · 백오피스", () => {
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
       if (path === "/" || path === "/stats") await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
       if (tables.has(path)) await expect(page.locator("tbody tr").first()).toBeVisible();
-      if (path === "/reservations") await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
+      if (path === "/reservations")
+        await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
       if (path === "/password") await expect(page.getByLabel("지금 비밀번호")).toBeVisible();
       await expectImagesLoaded(page);
       await expectNoViolations(page, { ignoreContrast: true });
@@ -181,7 +185,10 @@ test.describe("오프라인 · 백오피스", () => {
     });
   }
 
-  test("모바일 목록과 테이블 배정: 고른 테이블로 예약을 등록하면 목록에 그 테이블이 보인다", async ({ context, page }) => {
+  test("모바일 목록과 테이블 배정: 고른 테이블로 예약을 등록하면 목록에 그 테이블이 보인다", async ({
+    context,
+    page,
+  }) => {
     const blocked = await blockExternal(context);
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -213,7 +220,11 @@ test.describe("오프라인 · 백오피스", () => {
     expect(blocked).toEqual([]);
   });
 
-  test("실시간 반영: 열어 둔 직원 화면에 키오스크 대기 등록이 새로고침 없이 나타난다", async ({ browser, context, page }) => {
+  test("실시간 반영: 열어 둔 직원 화면에 키오스크 대기 등록이 새로고침 없이 나타난다", async ({
+    browser,
+    context,
+    page,
+  }) => {
     const blocked = await blockExternal(context);
     const name = `오프실시간${Date.now() % 100000}`;
     await page.goto("/reservations?cafe=c_dunsan");
@@ -294,7 +305,11 @@ test.describe("오프라인 · 키오스크", () => {
     await page.getByLabel("휴대전화").fill(phone);
     await page.getByRole("button", { name: "대기 등록", exact: true }).click();
     await expect(page.getByText("대기 등록을 마쳤습니다").filter({ visible: true })).toBeVisible();
-    const ticket = (await page.getByText(/^\d+번$/).filter({ visible: true }).textContent()) ?? "";
+    const ticket =
+      (await page
+        .getByText(/^\d+번$/)
+        .filter({ visible: true })
+        .textContent()) ?? "";
     expect(ticket).toMatch(/^\d+번$/);
     await expectNoViolations(page, { ignoreContrast: true });
 

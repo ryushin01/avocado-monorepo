@@ -71,7 +71,11 @@ describe("공개 데모 DB 중계", () => {
   }
 
   it("트랜잭션을 쓰는 저장소 함수(현장 대기 등록)가 같은 DB에 남는다", async () => {
-    const result = await createWaitlistRepository(remote).add("c_gangnam", { name: "데모손님", phone: "01055551234", partySize: 2 }, new Date());
+    const result = await createWaitlistRepository(remote).add(
+      "c_gangnam",
+      { name: "데모손님", phone: "01055551234", partySize: 2 },
+      new Date(),
+    );
     expect(result).toMatchObject({ name: "데모손님", status: "waiting" });
     const line = await createWaitlistRepository(owner).listToday("c_gangnam", new Date());
     expect(line.map((e) => e.name)).toContain("데모손님");
@@ -99,7 +103,10 @@ describe("공개 데모 DB 중계", () => {
         tx.select().from(schema.cafes).where(eq(schema.cafes.id, "c_gangnam")).for("update"),
         tx.select({ id: schema.games.id }).from(schema.games),
       ]);
-      await tx.update(schema.cafes).set({ name: `${cafeRows[0].name} ${gameRows.length}` }).where(eq(schema.cafes.id, "c_gangnam"));
+      await tx
+        .update(schema.cafes)
+        .set({ name: `${cafeRows[0].name} ${gameRows.length}` })
+        .where(eq(schema.cafes.id, "c_gangnam"));
       return `${cafeRows[0].name} ${gameRows.length}`;
     });
     const [cafe] = await owner.select().from(schema.cafes).where(eq(schema.cafes.id, "c_gangnam"));
@@ -132,14 +139,21 @@ describe("공개 데모 DB 중계", () => {
 
   it("PostgreSQL 오류의 code를 그대로 넘긴다", async () => {
     const [cafe] = await owner.select().from(schema.cafes);
-    const error = (await remote.insert(schema.cafes).values(cafe).catch((e: unknown) => e)) as Error & { code?: string; cause?: { code?: string } };
+    const error = (await remote
+      .insert(schema.cafes)
+      .values(cafe)
+      .catch((e: unknown) => e)) as Error & { code?: string; cause?: { code?: string } };
     expect(error).toBeInstanceOf(Error);
     expect(error.cause?.code ?? error.code).toBe("23505");
   });
 
   it("열쇠가 맞지 않으면 없는 경로처럼 404를 돌려준다", async () => {
     const response = await handleDemoDbRequest(
-      new Request("http://demo.test/api/demo/db", { method: "POST", headers: { "x-demo-db-key": "wrong" }, body: "{}" }),
+      new Request("http://demo.test/api/demo/db", {
+        method: "POST",
+        headers: { "x-demo-db-key": "wrong" },
+        body: "{}",
+      }),
       async () => pgliteOf(owner)!,
     );
     expect(response.status).toBe(404);

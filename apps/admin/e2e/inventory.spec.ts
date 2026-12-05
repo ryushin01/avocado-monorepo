@@ -1,13 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import {
-  listItemAt,
-  listItems,
-  loginAs,
-  rowOf,
-  USERS,
-  waitForMobileList,
-} from "./helpers";
+import { listItemAt, listItems, loginAs, rowOf, USERS, waitForMobileList } from "./helpers";
 
 // 병렬로 도는 테스트끼리 재고가 섞이지 않도록, 데이터를 바꾸는 테스트마다 다른 매장을 쓴다.
 // 홍대점은 읽기 전용 테스트(스태프·대시보드)가 쓰므로 바꾸지 않는다.
@@ -104,9 +97,7 @@ test.describe("재고 관리 (관리자)", () => {
 
     await page.getByRole("button", { name: `${name} 메뉴` }).click();
     await page.getByRole("menuitemradio", { name: "이용 가능" }).click();
-    await expect(
-      page.getByText(`'${name}' 상태를 '이용 가능'(으)로 변경했습니다.`),
-    ).toBeVisible();
+    await expect(page.getByText(`'${name}' 상태를 '이용 가능'(으)로 변경했습니다.`)).toBeVisible();
     await expect(rowOf(page, name)).toContainText("이용 가능");
   });
 
@@ -165,18 +156,13 @@ test.describe("모바일 재고 목록", () => {
     await listItemAt(page, 21).scrollIntoViewIfNeeded();
 
     const target = listItemAt(page, 21);
-    const name = (await target.getByRole("button").getAttribute("aria-label"))!.replace(
-      / 메뉴$/,
-      "",
-    );
+    const name = (await target.getByRole("button").getAttribute("aria-label"))!.replace(/ 메뉴$/, "");
     const next = (await target.textContent())!.includes("폐기") ? "이용 가능" : "폐기";
 
     await page.getByRole("button", { name: `${name} 메뉴` }).click();
     await page.getByRole("menuitemradio", { name: next }).click();
 
-    await expect(
-      page.getByText(`'${name}' 상태를 '${next}'(으)로 변경했습니다.`),
-    ).toBeVisible();
+    await expect(page.getByText(`'${name}' 상태를 '${next}'(으)로 변경했습니다.`)).toBeVisible();
     await expect(listItems(page).filter({ hasText: name })).toContainText(next);
     // 이미 불러온 범위는 유지된다.
     await expect(listItemAt(page, 21)).toBeAttached();

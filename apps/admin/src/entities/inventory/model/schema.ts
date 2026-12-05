@@ -16,9 +16,7 @@ const quantity = z.coerce
   .max(99, "보유 수량은 99 이하여야 합니다.");
 
 export const inventoryAddSchema = z.object({
-  gameId: z
-    .string({ error: "추가할 게임을 선택해주세요." })
-    .min(1, "추가할 게임을 선택해주세요."),
+  gameId: z.string({ error: "추가할 게임을 선택해주세요." }).min(1, "추가할 게임을 선택해주세요."),
   quantity,
 });
 
@@ -34,9 +32,7 @@ export const inventoryFilterSchema = z.object({
 });
 
 /** URL 검색 파라미터 → 재고 필터. 알 수 없는 값은 무시한다. */
-export function parseInventoryFilter(
-  params: Record<string, string | string[] | undefined>,
-): InventoryFilter {
+export function parseInventoryFilter(params: Record<string, string | string[] | undefined>): InventoryFilter {
   const status = inventoryStatusSchema.safeParse(firstParam(params.status));
   return {
     ...parseGameListFilter(params),

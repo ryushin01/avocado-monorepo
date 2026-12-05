@@ -52,20 +52,9 @@
       "imageUrl": "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__original/img/7d-lj5Gd1e8PFnD97LYFah2c45M=/0x0/filters:format(jpeg)/pic2437871.jpg",
       "thumbnailUrl": "/images/games/174430.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Isaac Childres"
-      ],
-      "categories": [
-        "strategy",
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "미니어처"
-      ],
+      "designers": ["Isaac Childres"],
+      "categories": ["strategy", "thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -85,17 +74,9 @@
       "imageUrl": "https://cf.geekdo-images.com/SoU8p28Sk1s8MSvoM4N8pQ__original/img/g4S18szTdrXCdIwVKzMKrZrYAcM=/0x0/filters:format(jpeg)/pic6293412.jpg",
       "thumbnailUrl": "/images/games/342942.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Mathias Wigge"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "동물",
-        "경제",
-        "환경"
-      ],
+      "designers": ["Mathias Wigge"],
+      "categories": ["strategy"],
+      "tags": ["동물", "경제", "환경"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -115,25 +96,9 @@
       "imageUrl": "https://cf.geekdo-images.com/_Ppn5lssO5OaildSE-FgFA__original/img/kVpZ0Maa_LeQGWxOqsYKP3N4KUY=/0x0/filters:format(jpeg)/pic3727516.jpg",
       "thumbnailUrl": "/images/games/233078.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Dane Beltrami",
-        "Corey Konieczka",
-        "Christian T. Petersen"
-      ],
-      "categories": [
-        "strategy",
-        "thematic"
-      ],
-      "tags": [
-        "문명",
-        "경제",
-        "탐사",
-        "협상",
-        "정치",
-        "SF",
-        "우주 탐사",
-        "워게임"
-      ],
+      "designers": ["Dane Beltrami", "Corey Konieczka", "Christian T. Petersen"],
+      "categories": ["strategy", "thematic"],
+      "tags": ["문명", "경제", "탐사", "협상", "정치", "SF", "우주 탐사", "워게임"],
       "minPlayers": 3,
       "maxPlayers": 6,
       "bestPlayers": "6",
@@ -153,19 +118,9 @@
       "imageUrl": "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__original/img/thIqWDnH9utKuoKVEUqveDixprI=/0x0/filters:format(jpeg)/pic3536616.jpg",
       "thumbnailUrl": "/images/games/167791.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Jacob Fryxelius"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "환경",
-        "산업",
-        "SF",
-        "영토 건설"
-      ],
+      "designers": ["Jacob Fryxelius"],
+      "categories": ["strategy"],
+      "tags": ["경제", "환경", "산업", "SF", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "3",
@@ -185,18 +140,9 @@
       "imageUrl": "https://cf.geekdo-images.com/PhjygpWSo-0labGrPBMyyg__original/img/mZzaBAEEJpMlHWWmC0R6Su0OibQ=/0x0/filters:format(jpeg)/pic5666597.jpg",
       "thumbnailUrl": "/images/games/316554.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Paul Dennen"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "영화 테마",
-        "소설 기반",
-        "정치",
-        "SF"
-      ],
+      "designers": ["Paul Dennen"],
+      "categories": ["strategy"],
+      "tags": ["영화 테마", "소설 기반", "정치", "SF"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -216,18 +162,9 @@
       "imageUrl": "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__original/img/9uLd9C3XAvInLCLhAoXqKVk56zs=/0x0/filters:format(jpeg)/pic7013651.jpg",
       "thumbnailUrl": "/images/games/162886.webp",
       "yearReleased": 2017,
-      "designers": [
-        "R. Eric Reuss"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "판타지",
-        "전투",
-        "신화",
-        "영토 건설"
-      ],
+      "designers": ["R. Eric Reuss"],
+      "categories": ["strategy"],
+      "tags": ["판타지", "전투", "신화", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -247,21 +184,9 @@
       "imageUrl": "https://cf.geekdo-images.com/hGWFm3hbMlCDsfCsauOQ4g__original/img/tjlflQtUPFiTpLpwk1NCVCS29Ic=/0x0/filters:format(png)/pic5375625.png",
       "thumbnailUrl": "/images/games/220308.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Jens Drögemüller",
-        "Helge Ostertag"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "문명",
-        "경제",
-        "미니어처",
-        "SF",
-        "우주 탐사",
-        "영토 건설"
-      ],
+      "designers": ["Jens Drögemüller", "Helge Ostertag"],
+      "categories": ["strategy"],
+      "tags": ["문명", "경제", "미니어처", "SF", "우주 탐사", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -281,18 +206,9 @@
       "imageUrl": "https://cf.geekdo-images.com/7k_nOxpO9OGIjhLq2BUZdA__original/img/HlDb9F365w0tSP8uD1vf1pfniQE=/0x0/filters:format(jpeg)/pic3163924.jpg",
       "thumbnailUrl": "/images/games/169786.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Jamey Stegmaier"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "전투",
-        "SF",
-        "영토 건설"
-      ],
+      "designers": ["Jamey Stegmaier"],
+      "categories": ["strategy"],
+      "tags": ["경제", "전투", "SF", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -312,20 +228,9 @@
       "imageUrl": "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__original/img/Ju836WNSaW7Mab9Vjq2TJ_FqhWQ=/0x0/filters:format(jpeg)/pic2576399.jpg",
       "thumbnailUrl": "/images/games/173346.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Antoine Bauza",
-        "Bruno Cathala"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "카드 게임",
-        "도시 건설",
-        "문명",
-        "경제"
-      ],
+      "designers": ["Antoine Bauza", "Bruno Cathala"],
+      "categories": ["strategy"],
+      "tags": ["고대", "카드 게임", "도시 건설", "문명", "경제"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -345,19 +250,9 @@
       "imageUrl": "https://cf.geekdo-images.com/Oh3kHw6lweg6ru71Q16h2Q__original/img/yW7d4RNfU1ndISCaPlfGYUyxnRU=/0x0/filters:format(jpeg)/pic5235277.jpg",
       "thumbnailUrl": "/images/games/246900.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Touko Tahkokallio"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "문명",
-        "탐사",
-        "SF",
-        "우주 탐사",
-        "워게임"
-      ],
+      "designers": ["Touko Tahkokallio"],
+      "categories": ["strategy"],
+      "tags": ["문명", "탐사", "SF", "우주 탐사", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "4, 6",
@@ -377,19 +272,9 @@
       "imageUrl": "https://cf.geekdo-images.com/bre12I1YiXkZr7elvriz4A__original/img/_dZS7fVfdc4DhJPbqnDpwTT4uF0=/0x0/filters:format(jpeg)/pic5375624.jpg",
       "thumbnailUrl": "/images/games/120677.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Jens Drögemüller",
-        "Helge Ostertag"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "문명",
-        "경제",
-        "판타지",
-        "영토 건설"
-      ],
+      "designers": ["Jens Drögemüller", "Helge Ostertag"],
+      "categories": ["strategy"],
+      "tags": ["문명", "경제", "판타지", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -409,23 +294,9 @@
       "imageUrl": "https://cf.geekdo-images.com/B5F5ulz0UivNgrI9Ky0euA__original/img/guEKCewM_2e5ugltSN3dTSwdZJI=/0x0/filters:format(jpeg)/pic3122349.jpg",
       "thumbnailUrl": "/images/games/205637.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Nate French",
-        "Maxine Juniper Newman",
-        "Matthew J. Newman"
-      ],
-      "categories": [
-        "customizable",
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "카드 게임",
-        "탐사",
-        "판타지",
-        "호러",
-        "소설 기반"
-      ],
+      "designers": ["Nate French", "Maxine Juniper Newman", "Matthew J. Newman"],
+      "categories": ["customizable", "thematic"],
+      "tags": ["모험", "카드 게임", "탐사", "판타지", "호러", "소설 기반"],
       "minPlayers": 1,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -445,17 +316,9 @@
       "imageUrl": "https://cf.geekdo-images.com/nagl1li6kYt9elV9jbfVQw__original/img/Qn6vlBaTUaHNFsqohIUjd0EA4z0=/0x0/filters:format(jpeg)/pic6228507.jpg",
       "thumbnailUrl": "/images/games/164928.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Reiner Stockhausen"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "중세",
-        "종교",
-        "여행"
-      ],
+      "designers": ["Reiner Stockhausen"],
+      "categories": ["strategy"],
+      "tags": ["중세", "종교", "여행"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -475,19 +338,9 @@
       "imageUrl": "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__original/img/HQ1ti16wT9lqja5_h3gUfHUIcVI=/0x0/filters:format(png)/pic3918905.png",
       "thumbnailUrl": "/images/games/199792.webp",
       "yearReleased": 2018,
-      "designers": [
-        "James A. Wilson"
-      ],
-      "categories": [
-        "family",
-        "strategy"
-      ],
-      "tags": [
-        "동물",
-        "카드 게임",
-        "도시 건설",
-        "판타지"
-      ],
+      "designers": ["James A. Wilson"],
+      "categories": ["family", "strategy"],
+      "tags": ["동물", "카드 게임", "도시 건설", "판타지"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -507,18 +360,9 @@
       "imageUrl": "https://cf.geekdo-images.com/HkZSJfQnZ3EpS214xtuplg__original/img/Myy6IPDJDzLoPdXrPXVZcddBQoQ=/0x0/filters:format(jpeg)/pic2439223.jpg",
       "thumbnailUrl": "/images/games/170216.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Eric M. Lang"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "판타지",
-        "전투",
-        "미니어처",
-        "신화"
-      ],
+      "designers": ["Eric M. Lang"],
+      "categories": ["strategy"],
+      "tags": ["판타지", "전투", "미니어처", "신화"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -538,16 +382,9 @@
       "imageUrl": "https://cf.geekdo-images.com/L2Wn-zUqkcHgqvwvY212Ig__original/img/Htra4hvxjBlejtNEIUns_B3CNNc=/0x0/filters:format(jpeg)/pic4924232.jpg",
       "thumbnailUrl": "/images/games/284378.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Vital Lacerda"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "산업"
-      ],
+      "designers": ["Vital Lacerda"],
+      "categories": ["strategy"],
+      "tags": ["경제", "산업"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -567,17 +404,9 @@
       "imageUrl": "https://cf.geekdo-images.com/y0x1zbkpUXjddzWWnhekYw__original/img/2VlfzwT4b8f1s2HqbilcjR-bM3I=/0x0/filters:format(jpeg)/pic5581457.jpg",
       "thumbnailUrl": "/images/games/314040.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Rob Daviau",
-        "Matt Leacock"
-      ],
-      "categories": [
-        "strategy",
-        "thematic"
-      ],
-      "tags": [
-        "스파이 / 비밀 요원"
-      ],
+      "designers": ["Rob Daviau", "Matt Leacock"],
+      "categories": ["strategy", "thematic"],
+      "tags": ["스파이 / 비밀 요원"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -597,16 +426,9 @@
       "imageUrl": "https://cf.geekdo-images.com/SPuwc6RJ6y4PnTH36Pegsg__original/img/GcuvCavv-ZZP5_O1kCTrZELuZdY=/0x0/filters:format(png)/pic3511783.png",
       "thumbnailUrl": "/images/games/216132.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Juma Al-JouJou"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "농업"
-      ],
+      "designers": ["Juma Al-JouJou"],
+      "categories": ["strategy"],
+      "tags": ["경제", "농업"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -626,16 +448,9 @@
       "imageUrl": "https://cf.geekdo-images.com/4nhokcLdYoo6ulbZ1rmGgA__original/img/9ktZDu003VVVTw0RxD-ufLYV1HQ=/0x0/filters:format(png)/pic4462987.png",
       "thumbnailUrl": "/images/games/266810.webp",
       "yearReleased": 2019,
-      "designers": [
-        "S J Macdonald",
-        "Shem Phillips"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "중세"
-      ],
+      "designers": ["S J Macdonald", "Shem Phillips"],
+      "categories": ["strategy"],
+      "tags": ["중세"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -655,18 +470,9 @@
       "imageUrl": "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__original/img/AkbtYVc6xXJF3c9EUrakklcclKw=/0x0/filters:format(png)/pic6973671.png",
       "thumbnailUrl": "/images/games/230802.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Michael Kiesling"
-      ],
-      "categories": [
-        "abstract",
-        "family"
-      ],
-      "tags": [
-        "추상 전략",
-        "퍼즐",
-        "르네상스"
-      ],
+      "designers": ["Michael Kiesling"],
+      "categories": ["abstract", "family"],
+      "tags": ["추상 전략", "퍼즐", "르네상스"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -686,20 +492,9 @@
       "imageUrl": "https://cf.geekdo-images.com/d50LceHj6LIafa4S_qIsCg__original/img/4MsKNGm47PU9BGW4i2yamMlRSQ0=/0x0/filters:format(jpeg)/pic3189350.jpg",
       "thumbnailUrl": "/images/games/191189.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Jenny Iglesias",
-        "Nick Little",
-        "Kevin Riley"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지",
-        "전투",
-        "SF"
-      ],
+      "designers": ["Jenny Iglesias", "Nick Little", "Kevin Riley"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지", "전투", "SF"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -719,17 +514,9 @@
       "imageUrl": "https://cf.geekdo-images.com/0w8go6cfvlpgJKydHUkDtA__original/img/322N77t8F7uTev-U_WCqX5uqmEE=/0x0/filters:format(png)/pic2225968.png",
       "thumbnailUrl": "/images/games/159675.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Uwe Rosenberg"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "농업",
-        "산업"
-      ],
+      "designers": ["Uwe Rosenberg"],
+      "categories": ["strategy"],
+      "tags": ["경제", "농업", "산업"],
       "minPlayers": 1,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -749,15 +536,9 @@
       "imageUrl": "https://cf.geekdo-images.com/wW5xjgBJcFyLaEWZwrYuKA__original/img/72kzn6t41ZxLEr3GFd8ir6hDdH4=/0x0/filters:format(jpeg)/pic4583626.jpg",
       "thumbnailUrl": "/images/games/229853.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Daniele Tascini"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대"
-      ],
+      "designers": ["Daniele Tascini"],
+      "categories": ["strategy"],
+      "tags": ["고대"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -777,17 +558,9 @@
       "imageUrl": "https://cf.geekdo-images.com/BfEHqHQAvZLbRX7y7e9TWg__original/img/h2NEwLqn5mNkcEfMdP_8oMWa9KE=/0x0/filters:format(jpeg)/pic5617866.jpg",
       "thumbnailUrl": "/images/games/317985.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Dennis K. Chan"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "문명",
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Dennis K. Chan"],
+      "categories": ["strategy"],
+      "tags": ["문명", "SF", "우주 탐사"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -807,20 +580,9 @@
       "imageUrl": "https://cf.geekdo-images.com/FbFnaTx3aT5dM18K_bR_Pg__original/img/TB2dGHOnuUr54jQYIJZDIMilOJE=/0x0/filters:format(jpeg)/pic3165731.jpg",
       "thumbnailUrl": "/images/games/121921.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Joanna Kijanka",
-        "Ignacy Trzewiczek"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "전투",
-        "소설 기반",
-        "영토 건설"
-      ],
+      "designers": ["Joanna Kijanka", "Ignacy Trzewiczek"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "전투", "소설 기반", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "1-2",
@@ -840,17 +602,9 @@
       "imageUrl": "https://cf.geekdo-images.com/RRKDHaYtFPHhczkUDcHOmg__original/img/E_QazS4f8ffj6oBcUl3C_VROCEw=/0x0/filters:format(jpeg)/pic7906240.jpg",
       "thumbnailUrl": "/images/games/93.webp",
       "yearReleased": 1995,
-      "designers": [
-        "Wolfgang Kramer",
-        "Richard Ulrich"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "중세",
-        "르네상스"
-      ],
+      "designers": ["Wolfgang Kramer", "Richard Ulrich"],
+      "categories": ["strategy"],
+      "tags": ["중세", "르네상스"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "5",
@@ -870,22 +624,9 @@
       "imageUrl": "https://cf.geekdo-images.com/aAwBzPzta4joKfFZt05hCw__original/img/e1HfD3XIvObNuGH6rq7kUSK-5aQ=/0x0/filters:format(jpeg)/pic4385726.jpg",
       "thumbnailUrl": "/images/games/264220.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Krzysztof Piskorski",
-        "Marcin Świerkot"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "중세",
-        "미니어처",
-        "신화",
-        "여행"
-      ],
+      "designers": ["Krzysztof Piskorski", "Marcin Świerkot"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "중세", "미니어처", "신화", "여행"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "1-2",
@@ -905,19 +646,9 @@
       "imageUrl": "https://cf.geekdo-images.com/6QE8mnPFmauoj2THsyUYPA__original/img/6bZdn1SNbpIqU7n5pwtncvdNE_U=/0x0/filters:format(jpeg)/pic4739757.jpg",
       "thumbnailUrl": "/images/games/155821.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Christian Martinez"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "탐사",
-        "중세",
-        "신화",
-        "워게임"
-      ],
+      "designers": ["Christian Martinez"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "탐사", "중세", "신화", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -937,18 +668,9 @@
       "imageUrl": "https://cf.geekdo-images.com/soAzNVWglCdVBacNjoCTJw__original/img/HClVZy9phFP-NPte4UBQpclsaHU=/0x0/filters:format(jpeg)/pic2338267.jpg",
       "thumbnailUrl": "/images/games/42.webp",
       "yearReleased": 1997,
-      "designers": [
-        "Reiner Knizia"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "추상 전략",
-        "고대",
-        "문명",
-        "영토 건설"
-      ],
+      "designers": ["Reiner Knizia"],
+      "categories": ["strategy"],
+      "tags": ["추상 전략", "고대", "문명", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -968,16 +690,9 @@
       "imageUrl": "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__original/img/96COuakNiLRrjDLc1sM4Zxsw4WE=/0x0/filters:format(jpeg)/pic394356.jpg",
       "thumbnailUrl": "/images/games/36218.webp",
       "yearReleased": 2008,
-      "designers": [
-        "Donald X. Vaccarino"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "중세"
-      ],
+      "designers": ["Donald X. Vaccarino"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "중세"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -997,20 +712,9 @@
       "imageUrl": "https://cf.geekdo-images.com/VJwOnMF5vwJg2Yaq6ozn3Q__original/img/iEgr80D4UtP0x_WQUYSB60JwGJ0=/0x0/filters:format(jpeg)/pic2869714.jpg",
       "thumbnailUrl": "/images/games/172287.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Ole Steiness"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "모험",
-        "주사위",
-        "판타지",
-        "전투",
-        "중세",
-        "신화"
-      ],
+      "designers": ["Ole Steiness"],
+      "categories": ["strategy"],
+      "tags": ["모험", "주사위", "판타지", "전투", "중세", "신화"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -1030,16 +734,9 @@
       "imageUrl": "https://cf.geekdo-images.com/gcALy45JfcjyKUn6T3mBIQ__original/img/YLSAurBSWEGi3PHsuQWi8St_0Yg=/0x0/filters:format(jpeg)/pic4422847.jpg",
       "thumbnailUrl": "/images/games/262712.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Thomas Lehmann"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Thomas Lehmann"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1059,16 +756,9 @@
       "imageUrl": "https://cf.geekdo-images.com/k7lG683LBZdvFyS-FH-MpA__original/img/hEqkeRnhyNLxeryIIdOnAHdItfo=/0x0/filters:format(png)/pic6746812.png",
       "thumbnailUrl": "/images/games/12.webp",
       "yearReleased": 1999,
-      "designers": [
-        "Reiner Knizia"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "신화"
-      ],
+      "designers": ["Reiner Knizia"],
+      "categories": ["strategy"],
+      "tags": ["고대", "신화"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "3-4",
@@ -1088,18 +778,9 @@
       "imageUrl": "https://cf.geekdo-images.com/EsJqPL5CB_TMt0MYL-lnVg__original/img/QXgamCDRuBoRJyU1PQjeh58Pvr8=/0x0/filters:format(jpeg)/pic1903816.jpg",
       "thumbnailUrl": "/images/games/147020.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Robert Dougherty",
-        "Darwin Kastle"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "전투",
-        "SF"
-      ],
+      "designers": ["Robert Dougherty", "Darwin Kastle"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "전투", "SF"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -1119,18 +800,9 @@
       "imageUrl": "https://cf.geekdo-images.com/od4vDTdXGPSVc-kjLqM11w__original/img/sN8TnSkFGCzNM01b_drFxwYnqlM=/0x0/filters:format(jpeg)/pic4651175.jpg",
       "thumbnailUrl": "/images/games/271324.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Frédéric Guérard"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "문명",
-        "경제",
-        "SF"
-      ],
+      "designers": ["Frédéric Guérard"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "문명", "경제", "SF"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -1150,19 +822,9 @@
       "imageUrl": "https://cf.geekdo-images.com/RmZjhy7_6REp8IaXh9Zqwg__original/img/kRFfkVnQRsBDcbO46TKS6PcT6aE=/0x0/filters:format(jpeg)/pic3979527.jpg",
       "thumbnailUrl": "/images/games/127023.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Jacques Bariot",
-        "Guillaume Montiage"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "미니어처",
-        "신화",
-        "워게임"
-      ],
+      "designers": ["Jacques Bariot", "Guillaume Montiage"],
+      "categories": ["strategy"],
+      "tags": ["고대", "미니어처", "신화", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4-5",
@@ -1182,18 +844,9 @@
       "imageUrl": "https://cf.geekdo-images.com/sMRuph3HFUcaSpJZihGZKw__original/img/ehoqoTirtFb5p9Wk2SwWV8nr6ZU=/0x0/filters:format(jpeg)/pic5841874.jpg",
       "thumbnailUrl": "/images/games/265188.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Matthias Cramer"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "도시 건설",
-        "경제",
-        "농업",
-        "영토 건설"
-      ],
+      "designers": ["Matthias Cramer"],
+      "categories": ["strategy"],
+      "tags": ["도시 건설", "경제", "농업", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -1213,18 +866,9 @@
       "imageUrl": "https://cf.geekdo-images.com/BryJNSSDbCohXeaJPx3tpw__original/img/pgmg83e1lUqNo7FTLdscWNDwlPE=/0x0/filters:format(png)/pic4232048.png",
       "thumbnailUrl": "/images/games/249259.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Trevor Benjamin",
-        "David Thompson"
-      ],
-      "categories": [
-        "abstract"
-      ],
-      "tags": [
-        "추상 전략",
-        "중세",
-        "워게임"
-      ],
+      "designers": ["Trevor Benjamin", "David Thompson"],
+      "categories": ["abstract"],
+      "tags": ["추상 전략", "중세", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1244,18 +888,9 @@
       "imageUrl": "https://cf.geekdo-images.com/PZt3EAAGV3dFIVuwMR0AEw__original/img/5ug9EeKlH_ucJEUXaFpTZbBJ1GY=/0x0/filters:format(jpeg)/pic3525224.jpg",
       "thumbnailUrl": "/images/games/199561.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Adrian Adamescu",
-        "Daryl Andrews"
-      ],
-      "categories": [
-        "abstract",
-        "family"
-      ],
-      "tags": [
-        "주사위",
-        "퍼즐"
-      ],
+      "designers": ["Adrian Adamescu", "Daryl Andrews"],
+      "categories": ["abstract", "family"],
+      "tags": ["주사위", "퍼즐"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1275,22 +910,9 @@
       "imageUrl": "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__original/img/AF8HHaIad1re-eg3kd9mlm2j_ss=/0x0/filters:format(jpeg)/pic1398895.jpg",
       "thumbnailUrl": "/images/games/128882.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Don Eskridge"
-      ],
-      "categories": [
-        "party"
-      ],
-      "tags": [
-        "블러핑",
-        "카드 게임",
-        "추론",
-        "판타지",
-        "중세",
-        "협상",
-        "파티 게임",
-        "스파이 / 비밀 요원"
-      ],
+      "designers": ["Don Eskridge"],
+      "categories": ["party"],
+      "tags": ["블러핑", "카드 게임", "추론", "판타지", "중세", "협상", "파티 게임", "스파이 / 비밀 요원"],
       "minPlayers": 5,
       "maxPlayers": 10,
       "bestPlayers": "7-8",
@@ -1310,19 +932,9 @@
       "imageUrl": "https://cf.geekdo-images.com/g4mV4BH-ZrhMUVgil-yV1A__original/img/NjrnSg1aeia8I4eETDU3I1Br7a8=/0x0/filters:format(jpeg)/pic3016500.jpg",
       "thumbnailUrl": "/images/games/150376.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Jonathan Gilmour",
-        "Isaac Vega"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "블러핑",
-        "추론",
-        "호러",
-        "좀비"
-      ],
+      "designers": ["Jonathan Gilmour", "Isaac Vega"],
+      "categories": ["thematic"],
+      "tags": ["블러핑", "추론", "호러", "좀비"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -1342,17 +954,9 @@
       "imageUrl": "https://cf.geekdo-images.com/rwOMxx4q5yuElIvo-1-OFw__original/img/Y2tUGY2nPTGd_epJYKQXPkQD8AM=/0x0/filters:format(jpeg)/pic1904079.jpg",
       "thumbnailUrl": "/images/games/148228.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Marc André"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "카드 게임",
-        "경제",
-        "르네상스"
-      ],
+      "designers": ["Marc André"],
+      "categories": ["family"],
+      "tags": ["카드 게임", "경제", "르네상스"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -1372,17 +976,9 @@
       "imageUrl": "https://cf.geekdo-images.com/okM0dq_bEXnbyQTOvHfwRA__original/img/aVZEXAI-cUtuunNfPhjeHlS4fwQ=/0x0/filters:format(png)/pic6544250.png",
       "thumbnailUrl": "/images/games/822.webp",
       "yearReleased": 2000,
-      "designers": [
-        "Klaus-Jürgen Wrede"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "도시 건설",
-        "중세",
-        "영토 건설"
-      ],
+      "designers": ["Klaus-Jürgen Wrede"],
+      "categories": ["family"],
+      "tags": ["도시 건설", "중세", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "2",
@@ -1402,15 +998,9 @@
       "imageUrl": "https://cf.geekdo-images.com/gz8_8iYP2SSGVAxpp7CwLg__original/img/9ULfNvkyu0k1m0d63-Mk0k5e0MA=/0x0/filters:format(png)/pic5854968.png",
       "thumbnailUrl": "/images/games/215.webp",
       "yearReleased": 1991,
-      "designers": [
-        "Urs Hostettler"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임"
-      ],
+      "designers": ["Urs Hostettler"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임"],
       "minPlayers": 4,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -1430,18 +1020,9 @@
       "imageUrl": "https://cf.geekdo-images.com/_al0scMG_pQfGVM31Scf1Q__original/img/h4jBTaOjznJgWELa6tTrfPqqSeA=/0x0/filters:format(jpeg)/pic6107853.jpg",
       "thumbnailUrl": "/images/games/285967.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Eric M. Lang"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "전투",
-        "미니어처",
-        "신화"
-      ],
+      "designers": ["Eric M. Lang"],
+      "categories": ["strategy"],
+      "tags": ["고대", "전투", "미니어처", "신화"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "2, 4",
@@ -1461,17 +1042,9 @@
       "imageUrl": "https://cf.geekdo-images.com/ufUK_7N_13rYhsIurbbtzg__original/img/eKzUqIgkc34WsSVq9zSW6sjZgbc=/0x0/filters:format(jpeg)/pic2031777.jpg",
       "thumbnailUrl": "/images/games/146886.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Michael Keller",
-        "Andreas Odendahl"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "농업"
-      ],
+      "designers": ["Michael Keller", "Andreas Odendahl"],
+      "categories": ["strategy"],
+      "tags": ["경제", "농업"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -1491,16 +1064,9 @@
       "imageUrl": "https://cf.geekdo-images.com/A7IOpPt-lHrMYsbRmxXWdQ__original/img/kaYIVoFZkbWe0z80bvcqJdFCNlo=/0x0/filters:format(jpeg)/pic6177962.jpg",
       "thumbnailUrl": "/images/games/223040.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Bruce Glassco"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Bruce Glassco"],
+      "categories": ["family"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "2-3",
@@ -1520,17 +1086,9 @@
       "imageUrl": "https://cf.geekdo-images.com/oPNuEm_dR987BKoYEF9zGQ__original/img/ZNqEkLMKkrIPxRduZWmWC6VBgoY=/0x0/filters:format(png)/pic7414566.png",
       "thumbnailUrl": "/images/games/165722.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Mikkel Bertelsen"
-      ],
-      "categories": [
-        "family",
-        "party"
-      ],
-      "tags": [
-        "액션 / 손재주",
-        "실시간"
-      ],
+      "designers": ["Mikkel Bertelsen"],
+      "categories": ["family", "party"],
+      "tags": ["액션 / 손재주", "실시간"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -1550,20 +1108,9 @@
       "imageUrl": "https://cf.geekdo-images.com/4AlLbprNustr9G7pbkGRuw__original/img/d7Z89SEv9T_HqPaYEomeKcFmgeA=/0x0/filters:format(jpeg)/pic4621579.jpg",
       "thumbnailUrl": "/images/games/274637.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Rob Daviau",
-        "Justin D. Jacobson"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지",
-        "전투",
-        "신화",
-        "소설 기반"
-      ],
+      "designers": ["Rob Daviau", "Justin D. Jacobson"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지", "전투", "신화", "소설 기반"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1583,17 +1130,9 @@
       "imageUrl": "https://cf.geekdo-images.com/6TOzhqw0BXNxbUZCl0k1sg__original/img/tj-4BHcZxjUmiJpMnPCxXF1g0YY=/0x0/filters:format(jpeg)/pic6285702.jpg",
       "thumbnailUrl": "/images/games/228341.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Vladimír Suchý"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "주사위",
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Vladimír Suchý"],
+      "categories": ["strategy"],
+      "tags": ["주사위", "SF", "우주 탐사"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -1613,18 +1152,9 @@
       "imageUrl": "https://cf.geekdo-images.com/BZiR636JJdSBwThtH42DVw__original/img/ntif6KjmWg9hGgDmT_4qEIIXv5s=/0x0/filters:format(jpeg)/pic3744052.jpg",
       "thumbnailUrl": "/images/games/198994.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Robert Dougherty",
-        "Darwin Kastle"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지",
-        "전투"
-      ],
+      "designers": ["Robert Dougherty", "Darwin Kastle"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지", "전투"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1644,16 +1174,9 @@
       "imageUrl": "https://cf.geekdo-images.com/8kEIlWY3rg27NgmVBZkFyg__original/img/LgCwqEKxO2mpOzXf5_6z_pt6vz0=/0x0/filters:format(jpeg)/pic4101638.jpg",
       "thumbnailUrl": "/images/games/224783.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Marc Neidlinger"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "탐사",
-        "판타지"
-      ],
+      "designers": ["Marc Neidlinger"],
+      "categories": ["strategy"],
+      "tags": ["탐사", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -1673,18 +1196,9 @@
       "imageUrl": "https://cf.geekdo-images.com/XmwCsjQ3C1Ul53ZN2o8Q-Q__original/img/sUuboe9L4_nrIokyjAE74uklCjE=/0x0/filters:format(png)/pic2617634.png",
       "thumbnailUrl": "/images/games/146508.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Peggy Chassenet",
-        "Manuel Rozoy"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "퍼즐",
-        "SF"
-      ],
+      "designers": ["Peggy Chassenet", "Manuel Rozoy"],
+      "categories": ["thematic"],
+      "tags": ["모험", "퍼즐", "SF"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -1704,17 +1218,9 @@
       "imageUrl": "https://cf.geekdo-images.com/3h9W8BfB_rltQ48EBmHliw__original/img/DDk3fDr0FkDpkYAcny5LeekB2qg=/0x0/filters:format(png)/pic3132685.png",
       "thumbnailUrl": "/images/games/204583.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Bruno Cathala"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "도시 건설",
-        "중세",
-        "영토 건설"
-      ],
+      "designers": ["Bruno Cathala"],
+      "categories": ["family"],
+      "tags": ["도시 건설", "중세", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2, 4",
@@ -1734,22 +1240,9 @@
       "imageUrl": "https://cf.geekdo-images.com/8qyLCqvdZkSpT2lEbwVpeg__original/img/8oGnjG0FUHy9Mo6VkbZVXZmDnwU=/0x0/filters:format(jpeg)/pic2305263.jpg",
       "thumbnailUrl": "/images/games/155068.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Thiago Aranha",
-        "Guilherme Goulart",
-        "Eric M. Lang",
-        "Fred Perret"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "미니어처"
-      ],
+      "designers": ["Thiago Aranha", "Guilherme Goulart", "Eric M. Lang", "Fred Perret"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "미니어처"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -1769,15 +1262,9 @@
       "imageUrl": "https://cf.geekdo-images.com/UIKUXkcnH3Bd4fjcPGINcA__original/img/IrqDqjjm1LY66Zkw7l4RwppaBBI=/0x0/filters:format(png)/pic3304124.png",
       "thumbnailUrl": "/images/games/206718.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Paolo Mori"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "판타지"
-      ],
+      "designers": ["Paolo Mori"],
+      "categories": ["strategy"],
+      "tags": ["판타지"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "4",
@@ -1797,16 +1284,9 @@
       "imageUrl": "https://cf.geekdo-images.com/awmZ9rYy-hTgea6Vdp_OoQ__original/img/bQ_yFa_JI_B8y3N4nfXcXYU_tE0=/0x0/filters:format(jpeg)/pic1299390.jpg",
       "thumbnailUrl": "/images/games/108745.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Régis Bonnessée"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Régis Bonnessée"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -1826,21 +1306,9 @@
       "imageUrl": "https://cf.geekdo-images.com/oaD1ZQ3yGj6lacLdtqgdnQ__original/img/LJXy5--WfYNypO-Xd7nhkzU5Xzs=/0x0/filters:format(png)/pic5558118.png",
       "thumbnailUrl": "/images/games/285192.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Michał Gołąb Gołębiowski",
-        "Filip Miłuński"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "중세",
-        "미니어처"
-      ],
+      "designers": ["Michał Gołąb Gołębiowski", "Filip Miłuński"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "중세", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 3,
       "bestPlayers": "2",
@@ -1860,18 +1328,9 @@
       "imageUrl": "https://cf.geekdo-images.com/CWlHT1QMeB9hXaPcjE7cyw__original/img/TgJq7DMgaMETYtlc4Img3AmyM00=/0x0/filters:format(jpeg)/pic1854807.jpg",
       "thumbnailUrl": "/images/games/146439.webp",
       "yearReleased": 2013,
-      "designers": [
-        "Richard Borg",
-        "Robert A. Kouba"
-      ],
-      "categories": [
-        "wargame"
-      ],
-      "tags": [
-        "판타지",
-        "미니어처",
-        "워게임"
-      ],
+      "designers": ["Richard Borg", "Robert A. Kouba"],
+      "categories": ["wargame"],
+      "tags": ["판타지", "미니어처", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -1891,18 +1350,9 @@
       "imageUrl": "https://cf.geekdo-images.com/CBLtzgG8zsqDkUZ_hN5-ew__original/img/jEL4WHl98vZHaZFcw9hDXxsxjSo=/0x0/filters:format(jpeg)/pic5313583.jpg",
       "thumbnailUrl": "/images/games/297030.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Daniele Tascini",
-        "Dávid Turczi"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "주사위",
-        "신화"
-      ],
+      "designers": ["Daniele Tascini", "Dávid Turczi"],
+      "categories": ["strategy"],
+      "tags": ["고대", "주사위", "신화"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -1922,19 +1372,9 @@
       "imageUrl": "https://cf.geekdo-images.com/hItZjdDTNuaCZ7fEztwcUQ__original/img/gIhusTrYRr_2JQGEv0zuSgLtuUo=/0x0/filters:format(jpeg)/pic6153324.jpg",
       "thumbnailUrl": "/images/games/337627.webp",
       "yearReleased": 2023,
-      "designers": [
-        "Nigel Buckle",
-        "Dávid Turczi"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "문명",
-        "경제",
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Nigel Buckle", "Dávid Turczi"],
+      "categories": ["strategy"],
+      "tags": ["문명", "경제", "SF", "우주 탐사"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -1954,16 +1394,9 @@
       "imageUrl": "https://cf.geekdo-images.com/vtUlmpCE_ij4Us9hOPPcZw__original/img/cXScDjjKNWdrgjvDitctDEpVOYI=/0x0/filters:format(png)/pic6896566.png",
       "thumbnailUrl": "/images/games/364186.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Andreas Faul"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "판타지",
-        "영토 건설"
-      ],
+      "designers": ["Andreas Faul"],
+      "categories": ["strategy"],
+      "tags": ["판타지", "영토 건설"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -1983,20 +1416,9 @@
       "imageUrl": "https://cf.geekdo-images.com/Zwx2ZXS6r6PaxhkaVEe75Q__original/img/nBfsV9V5a-xc3uJkYhE0DN-QVjI=/0x0/filters:format(jpeg)/pic4309147.jpg",
       "thumbnailUrl": "/images/games/260180.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Michal Mikeš",
-        "Jan Soukal",
-        "Adam Španěl"
-      ],
-      "categories": [
-        "abstract",
-        "family"
-      ],
-      "tags": [
-        "추상 전략",
-        "퍼즐",
-        "비디오 게임 테마"
-      ],
+      "designers": ["Michal Mikeš", "Jan Soukal", "Adam Španěl"],
+      "categories": ["abstract", "family"],
+      "tags": ["추상 전략", "퍼즐", "비디오 게임 테마"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2-3",
@@ -2016,18 +1438,9 @@
       "imageUrl": "https://cf.geekdo-images.com/4BTVGQWO0M9ayxyku3FW6Q__original/img/8G3m0Cc_y3Qa0jcFn4ynWTwOV3A=/0x0/filters:format(jpeg)/pic3477004.jpg",
       "thumbnailUrl": "/images/games/194594.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Régis Bonnessée"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "고대",
-        "주사위",
-        "판타지",
-        "신화"
-      ],
+      "designers": ["Régis Bonnessée"],
+      "categories": ["family"],
+      "tags": ["고대", "주사위", "판타지", "신화"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -2047,20 +1460,9 @@
       "imageUrl": "https://cf.geekdo-images.com/FNVnu-vB8WjyQTf63Ssvig__original/img/3zH2RQ0XlYefsMEa1Om1bnjNFS4=/0x0/filters:format(jpeg)/pic2673763.jpg",
       "thumbnailUrl": "/images/games/170771.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Simone Romano",
-        "Nunzio Surace"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "판타지",
-        "전투",
-        "미니어처",
-        "워게임"
-      ],
+      "designers": ["Simone Romano", "Nunzio Surace"],
+      "categories": ["thematic"],
+      "tags": ["모험", "판타지", "전투", "미니어처", "워게임"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "1-2",
@@ -2080,19 +1482,9 @@
       "imageUrl": "https://cf.geekdo-images.com/au7lklR-A_0nnTskm4Vohw__original/img/zaRDFiH0FaeA_V73P-mpnKMfk9k=/0x0/filters:format(jpeg)/pic3235453.jpg",
       "thumbnailUrl": "/images/games/186751.webp",
       "yearReleased": 2017,
-      "designers": [
-        "Benoit Vogt"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "카드 게임",
-        "미니어처",
-        "신화",
-        "워게임"
-      ],
+      "designers": ["Benoit Vogt"],
+      "categories": ["strategy"],
+      "tags": ["고대", "카드 게임", "미니어처", "신화", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2112,21 +1504,9 @@
       "imageUrl": "https://cf.geekdo-images.com/JT8JmvYJxL8QmcRkEn5APw__original/img/AthwUGBqXLO1PSSln5QlU3JAYm0=/0x0/filters:format(png)/pic6005752.png",
       "thumbnailUrl": "/images/games/331398.webp",
       "yearReleased": 2023,
-      "designers": [
-        "Benoit Vogt"
-      ],
-      "categories": [
-        "strategy",
-        "wargame"
-      ],
-      "tags": [
-        "고대",
-        "카드 게임",
-        "판타지",
-        "미니어처",
-        "신화",
-        "워게임"
-      ],
+      "designers": ["Benoit Vogt"],
+      "categories": ["strategy", "wargame"],
+      "tags": ["고대", "카드 게임", "판타지", "미니어처", "신화", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2146,22 +1526,9 @@
       "imageUrl": "https://cf.geekdo-images.com/1ySeZNVkVwTvqykMGtHFFQ__original/img/WMa7R2ViiGzzWpKWEdJAOv518PU=/0x0/filters:format(jpeg)/pic7245199.jpg",
       "thumbnailUrl": "/images/games/325494.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Andrzej Betkiewicz",
-        "Krzysztof Piskorski",
-        "Paweł Samborski",
-        "Marcin Świerkot"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "미니어처",
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Andrzej Betkiewicz", "Krzysztof Piskorski", "Paweł Samborski", "Marcin Świerkot"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "미니어처", "SF", "우주 탐사"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "1-2",
@@ -2181,18 +1548,9 @@
       "imageUrl": "https://cf.geekdo-images.com/w9pHmbMbHEFYtuOUcWcruA__original/img/jOmzNb1JROlzeqEmCDScX_IkHVU=/0x0/filters:format(jpeg)/pic759154.jpg",
       "thumbnailUrl": "/images/games/34219.webp",
       "yearReleased": 2007,
-      "designers": [
-        "Steve Finn"
-      ],
-      "categories": [
-        "family",
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "중세",
-        "종교"
-      ],
+      "designers": ["Steve Finn"],
+      "categories": ["family", "strategy"],
+      "tags": ["카드 게임", "중세", "종교"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -2212,18 +1570,9 @@
       "imageUrl": "https://cf.geekdo-images.com/iNbiiQKqSfa4Eoq7U-O4Uw__original/img/xOr7JPv4PnikAfJkvfDS3FRUlhM=/0x0/filters:format(jpeg)/pic3941484.jpg",
       "thumbnailUrl": "/images/games/215341.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Mike Elliott",
-        "Bryan Reese",
-        "Mark Wootton"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Mike Elliott", "Bryan Reese", "Mark Wootton"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2243,19 +1592,9 @@
       "imageUrl": "https://cf.geekdo-images.com/Q96PxRVbrDxS9_4ZPTJtHQ__original/img/kGU8ligha3fyP0LuVTwmLMK9yEQ=/0x0/filters:format(png)/pic5941333.png",
       "thumbnailUrl": "/images/games/322708.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Kara Centell-Dunk",
-        "Nathan I. Hajek"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "판타지",
-        "전투",
-        "미니어처"
-      ],
+      "designers": ["Kara Centell-Dunk", "Nathan I. Hajek"],
+      "categories": ["thematic"],
+      "tags": ["모험", "판타지", "전투", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -2275,19 +1614,9 @@
       "imageUrl": "https://cf.geekdo-images.com/3P1cMmZ47nf_L1zLO-pKlg__original/img/8mgbSvzu7-1WX4R8ZRseupThtLY=/0x0/filters:format(jpeg)/pic5016682.jpg",
       "thumbnailUrl": "/images/games/292375.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Kamil Sanex Cieśla",
-        "Robert Plesowicz",
-        "Łukasz Włodarczyk"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "경제",
-        "판타지",
-        "영토 건설"
-      ],
+      "designers": ["Kamil Sanex Cieśla", "Robert Plesowicz", "Łukasz Włodarczyk"],
+      "categories": ["strategy"],
+      "tags": ["경제", "판타지", "영토 건설"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -2307,21 +1636,9 @@
       "imageUrl": "https://cf.geekdo-images.com/JYqwG_v1B3RhpB7NcmeDOA__original/img/_eAaG7PMaTcj1DpHbmUaOBTisoY=/0x0/filters:format(jpeg)/pic70547.jpg",
       "thumbnailUrl": "/images/games/15062.webp",
       "yearReleased": 2005,
-      "designers": [
-        "Bruno Cathala",
-        "Serge Laget"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "블러핑",
-        "추론",
-        "판타지",
-        "중세",
-        "신화"
-      ],
+      "designers": ["Bruno Cathala", "Serge Laget"],
+      "categories": ["thematic"],
+      "tags": ["모험", "블러핑", "추론", "판타지", "중세", "신화"],
       "minPlayers": 3,
       "maxPlayers": 7,
       "bestPlayers": "5-7",
@@ -2341,22 +1658,9 @@
       "imageUrl": "https://cf.geekdo-images.com/WRHngbJkWiKAJ4U8xSySIQ__original/img/TXo07OaiWGK59Zu0IBXbnBpbmag=/0x0/filters:format(jpeg)/pic4895878.jpg",
       "thumbnailUrl": "/images/games/248490.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Galen Ciscell",
-        "Brent Dickman"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "고대",
-        "문명",
-        "주사위",
-        "판타지",
-        "신화",
-        "선사시대",
-        "SF"
-      ],
+      "designers": ["Galen Ciscell", "Brent Dickman"],
+      "categories": ["strategy"],
+      "tags": ["고대", "문명", "주사위", "판타지", "신화", "선사시대", "SF"],
       "minPlayers": 1,
       "maxPlayers": 7,
       "bestPlayers": "4",
@@ -2376,22 +1680,9 @@
       "imageUrl": "https://cf.geekdo-images.com/oilW_2LuTedEdM0R2y3_MA__original/img/mI00RqJFHhbrh_YmlimWaXCgjJM=/0x0/filters:format(jpeg)/pic1775517.jpg",
       "thumbnailUrl": "/images/games/133038.webp",
       "yearReleased": 2013,
-      "designers": [
-        "Mike Selinker",
-        "Chad Brown",
-        "Tanis O'Connor",
-        "Paul Peterson",
-        "Gaby Weidling"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "카드 게임",
-        "판타지",
-        "전투"
-      ],
+      "designers": ["Mike Selinker", "Chad Brown", "Tanis O'Connor", "Paul Peterson", "Gaby Weidling"],
+      "categories": ["thematic"],
+      "tags": ["모험", "카드 게임", "판타지", "전투"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -2411,24 +1702,9 @@
       "imageUrl": "https://cf.geekdo-images.com/hy7u3vgmUAE1fhWRcW0qtA__original/img/TpKtjwRjwxigsLaI76k6kNHdzn4=/0x0/filters:format(jpeg)/pic2564484.jpg",
       "thumbnailUrl": "/images/games/169416.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Chad Brown",
-        "Tanis O'Connor",
-        "Paul Peterson",
-        "Mike Selinker",
-        "Liz Spain",
-        "Gaby Weidling"
-      ],
-      "categories": [
-        "customizable",
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "카드 게임",
-        "판타지",
-        "전투"
-      ],
+      "designers": ["Chad Brown", "Tanis O'Connor", "Paul Peterson", "Mike Selinker", "Liz Spain", "Gaby Weidling"],
+      "categories": ["customizable", "thematic"],
+      "tags": ["모험", "카드 게임", "판타지", "전투"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -2448,19 +1724,9 @@
       "imageUrl": "https://cf.geekdo-images.com/C9U2E51tkzLljewFEGQ74g__original/img/Q-a5lAydzhwNLLhy8n326tlxuYE=/0x0/filters:format(jpeg)/pic5837347.jpg",
       "thumbnailUrl": "/images/games/307002.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Paul Abrahams",
-        "Luke Badger",
-        "Andy Richdale"
-      ],
-      "categories": [
-        "family",
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Paul Abrahams", "Luke Badger", "Andy Richdale"],
+      "categories": ["family", "strategy"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2480,17 +1746,9 @@
       "imageUrl": "https://cf.geekdo-images.com/ViUGzQGN1YdhRoN21PB3nw__original/img/2YSrlI2NvKWIGZJznorSjskrLm4=/0x0/filters:format(jpeg)/pic2317622.jpg",
       "thumbnailUrl": "/images/games/169513.webp",
       "yearReleased": 2014,
-      "designers": [
-        "KTR"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "판타지",
-        "미니어처"
-      ],
+      "designers": ["KTR"],
+      "categories": ["thematic"],
+      "tags": ["모험", "판타지", "미니어처"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -2510,16 +1768,9 @@
       "imageUrl": "https://cf.geekdo-images.com/LVCXyZpkL6rPsouhWV3noA__original/img/t1NuvuH7uYwAnPYtrxRBqqQao8o=/0x0/filters:format(jpeg)/pic711236.jpg",
       "thumbnailUrl": "/images/games/929.webp",
       "yearReleased": 1995,
-      "designers": [
-        "Richard Garfield"
-      ],
-      "categories": [
-        "party"
-      ],
-      "tags": [
-        "카드 게임",
-        "중세"
-      ],
+      "designers": ["Richard Garfield"],
+      "categories": ["party"],
+      "tags": ["카드 게임", "중세"],
       "minPlayers": 4,
       "maxPlayers": 8,
       "bestPlayers": "6-7",
@@ -2539,16 +1790,9 @@
       "imageUrl": "https://cf.geekdo-images.com/MlNlAilS9tXzdeqjBXA4Vw__original/img/s20ucUov69q80ESwdytMXFyT66k=/0x0/filters:format(png)/pic3989524.png",
       "thumbnailUrl": "/images/games/181960.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Johannes Schmidauer-König"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["Johannes Schmidauer-König"],
+      "categories": ["family"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 2,
       "maxPlayers": 5,
       "bestPlayers": "3",
@@ -2568,15 +1812,9 @@
       "imageUrl": "https://cf.geekdo-images.com/l1xKAcYniMJQNq60H5DdEA__original/img/S37tZ3Ph0N2rryfkjcpgmU4qmCY=/0x0/filters:format(jpeg)/pic3898507.jpg",
       "thumbnailUrl": "/images/games/242574.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Emerson Matsuuchi"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "해상"
-      ],
+      "designers": ["Emerson Matsuuchi"],
+      "categories": ["family"],
+      "tags": ["해상"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -2596,16 +1834,9 @@
       "imageUrl": "https://cf.geekdo-images.com/XVjc87_UzjIhagFeO4r8ew__original/img/EjqC0K9hK6XJOEkF6Hmaz3MKndI=/0x0/filters:format(jpeg)/pic2420315.jpg",
       "thumbnailUrl": "/images/games/926.webp",
       "yearReleased": 1998,
-      "designers": [
-        "Klaus Teuber"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "중세",
-        "협상"
-      ],
+      "designers": ["Klaus Teuber"],
+      "categories": ["strategy"],
+      "tags": ["중세", "협상"],
       "minPlayers": 3,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -2625,18 +1856,9 @@
       "imageUrl": "https://cf.geekdo-images.com/DP20jf4R3RcsjJUwwV1vCw__original/img/O_DcqcBQGcWqO0HhJVojg5-VMoc=/0x0/filters:format(jpeg)/pic2382123.jpg",
       "thumbnailUrl": "/images/games/69789.webp",
       "yearReleased": 2010,
-      "designers": [
-        "John Fiorillo",
-        "Justin Gary",
-        "Brian M. Kibler"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지"
-      ],
+      "designers": ["John Fiorillo", "Justin Gary", "Brian M. Kibler"],
+      "categories": ["strategy"],
+      "tags": ["카드 게임", "판타지"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2656,15 +1878,9 @@
       "imageUrl": "https://cf.geekdo-images.com/XkWDxerdbSpZ1UtxWv-a7Q__original/img/a9TPfwOQIsH-4D1JNB86qec2-TI=/0x0/filters:format(jpeg)/pic6740264.jpg",
       "thumbnailUrl": "/images/games/170624.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Seth Jaffee"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "중세"
-      ],
+      "designers": ["Seth Jaffee"],
+      "categories": ["strategy"],
+      "tags": ["중세"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3-4",
@@ -2684,16 +1900,9 @@
       "imageUrl": "https://cf.geekdo-images.com/wVcuG7IymuvTXcb41ylQmA__original/img/E3a4i6LgXryHpRDrAdajLiIfwS0=/0x0/filters:format(jpeg)/pic318779.jpg",
       "thumbnailUrl": "/images/games/35052.webp",
       "yearReleased": 2008,
-      "designers": [
-        "Larry Harris, Jr."
-      ],
-      "categories": [
-        "wargame"
-      ],
-      "tags": [
-        "워게임",
-        "2차 세계대전"
-      ],
+      "designers": ["Larry Harris, Jr."],
+      "categories": ["wargame"],
+      "tags": ["워게임", "2차 세계대전"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "2, 4",
@@ -2713,20 +1922,9 @@
       "imageUrl": "https://cf.geekdo-images.com/e-QmT0KuEc0E4bWNih6EVQ__original/img/alQDRawS3Soxpe-sCU3_WBNUCNk=/0x0/filters:format(png)/pic6107854.png",
       "thumbnailUrl": "/images/games/315610.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Alex Olteanu",
-        "Marco Portugal"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "미니어처"
-      ],
+      "designers": ["Alex Olteanu", "Marco Portugal"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 6,
       "bestPlayers": "3",
@@ -2746,23 +1944,9 @@
       "imageUrl": "https://cf.geekdo-images.com/4opHd-PZm42sUE0DD7m8_w__original/img/tatfzsU05LERJtPwCIXjLjadbnQ=/0x0/filters:format(jpeg)/pic660244.jpg",
       "thumbnailUrl": "/images/games/59946.webp",
       "yearReleased": 2010,
-      "designers": [
-        "Rob Heinsoo",
-        "Peter Lee",
-        "Mike Mearls",
-        "Bill Slavicsek"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "호러",
-        "미니어처"
-      ],
+      "designers": ["Rob Heinsoo", "Peter Lee", "Mike Mearls", "Bill Slavicsek"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "호러", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "4",
@@ -2782,20 +1966,9 @@
       "imageUrl": "https://cf.geekdo-images.com/jIisRmDxzy6UfiRRpi1Xdw__original/img/o1G0yEkBcvwGa3iC88kkzjKuPEI=/0x0/filters:format(jpeg)/pic968280.jpg",
       "thumbnailUrl": "/images/games/66356.webp",
       "yearReleased": 2011,
-      "designers": [
-        "Peter Lee",
-        "Bill Slavicsek"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "전투",
-        "미니어처"
-      ],
+      "designers": ["Peter Lee", "Bill Slavicsek"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "전투", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "3-4",
@@ -2815,17 +1988,9 @@
       "imageUrl": "https://cf.geekdo-images.com/BxBWqnm98y1qgk9cEmStgQ__original/img/QK9ku5RxaXxttpT_zA4-l-rSIX4=/0x0/filters:format(jpeg)/pic5868255.jpg",
       "thumbnailUrl": "/images/games/167400.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Isaac Vega"
-      ],
-      "categories": [
-        "customizable"
-      ],
-      "tags": [
-        "카드 게임",
-        "판타지",
-        "전투"
-      ],
+      "designers": ["Isaac Vega"],
+      "categories": ["customizable"],
+      "tags": ["카드 게임", "판타지", "전투"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -2845,16 +2010,9 @@
       "imageUrl": "https://cf.geekdo-images.com/XFN0Xykb4R1l_8FleeOS1w__original/img/sg35o3lGndfxCgyQ17wub-SdLsE=/0x0/filters:format(jpeg)/pic4019762.jpg",
       "thumbnailUrl": "/images/games/249411.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Michael Kiesling",
-        "Wolfgang Kramer"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "도시 건설"
-      ],
+      "designers": ["Michael Kiesling", "Wolfgang Kramer"],
+      "categories": ["strategy"],
+      "tags": ["도시 건설"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -2874,15 +2032,9 @@
       "imageUrl": "https://cf.geekdo-images.com/vtDK1rJBJxHDdnylE8NPDQ__original/img/oa-_qHlhwvCTuhYM-7-byneA2ac=/0x0/filters:format(jpeg)/pic5692511.jpg",
       "thumbnailUrl": "/images/games/276107.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Eric Labouze"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "전투"
-      ],
+      "designers": ["Eric Labouze"],
+      "categories": ["strategy"],
+      "tags": ["전투"],
       "minPlayers": 1,
       "maxPlayers": 5,
       "bestPlayers": "3-5",
@@ -2902,18 +2054,9 @@
       "imageUrl": "https://cf.geekdo-images.com/UsG5d8U0wGFJLKctASkWTQ__original/img/S3zJjTPUEcFv3gSXnWU8JfUcaCw=/0x0/filters:format(jpeg)/pic4830520.jpg",
       "thumbnailUrl": "/images/games/230244.webp",
       "yearReleased": 2019,
-      "designers": [
-        "Sébastien Dujardin",
-        "Xavier Georges",
-        "Alain Orban"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Sébastien Dujardin", "Xavier Georges", "Alain Orban"],
+      "categories": ["strategy"],
+      "tags": ["SF", "우주 탐사"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -2933,17 +2076,9 @@
       "imageUrl": "https://cf.geekdo-images.com/lFUcRqTNwRpeGE5DFJocTg__original/img/AHfIcBhKrKd1lgBgtxwx7XGgDX4=/0x0/filters:format(jpeg)/pic4244955.jpg",
       "thumbnailUrl": "/images/games/254018.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Sébastien Dujardin"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "카드 게임",
-        "탐사",
-        "판타지"
-      ],
+      "designers": ["Sébastien Dujardin"],
+      "categories": ["family"],
+      "tags": ["카드 게임", "탐사", "판타지"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -2963,19 +2098,9 @@
       "imageUrl": "https://cf.geekdo-images.com/pncC3ETZ4_Li5TFu8Iveww__original/img/tUAaVtbN38h5S1XS0znXofQPsZM=/0x0/filters:format(png)/pic5506076.png",
       "thumbnailUrl": "/images/games/273910.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Brendan McCaskell",
-        "Jonathan Thwaites"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "미니어처",
-        "SF",
-        "우주 탐사"
-      ],
+      "designers": ["Brendan McCaskell", "Jonathan Thwaites"],
+      "categories": ["thematic"],
+      "tags": ["모험", "미니어처", "SF", "우주 탐사"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "1",
@@ -2995,18 +2120,9 @@
       "imageUrl": "https://cf.geekdo-images.com/891ZOmibeW3iRhEcdN0B5w__original/img/KQojWcEDJSItT4irky_t5Ut8kNI=/0x0/filters:format(png)/pic7364675.png",
       "thumbnailUrl": "/images/games/304531.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Justin Gary",
-        "Ryan Sutherland"
-      ],
-      "categories": [
-        "thematic",
-        "strategy"
-      ],
-      "tags": [
-        "판타지",
-        "미니어처"
-      ],
+      "designers": ["Justin Gary", "Ryan Sutherland"],
+      "categories": ["thematic", "strategy"],
+      "tags": ["판타지", "미니어처"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -3026,17 +2142,9 @@
       "imageUrl": "https://cf.geekdo-images.com/U838tX7bb7tJfrBKGOkSzQ__original/img/It9rMH1wdbhsMCUrfGtWWFWst1I=/0x0/filters:format(jpeg)/pic5735711.jpg",
       "thumbnailUrl": "/images/games/322588.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Adam Kwapiński"
-      ],
-      "categories": [
-        "strategy"
-      ],
-      "tags": [
-        "도시 건설",
-        "주사위",
-        "신화"
-      ],
+      "designers": ["Adam Kwapiński"],
+      "categories": ["strategy"],
+      "tags": ["도시 건설", "주사위", "신화"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -3056,21 +2164,9 @@
       "imageUrl": "https://cf.geekdo-images.com/vDu0Zb4ooGEOF29ZaRQ3EQ__original/img/SP1CFuPlOKKOVtz66o1nKQwBS3o=/0x0/filters:format(jpeg)/pic5845169.jpg",
       "thumbnailUrl": "/images/games/320718.webp",
       "yearReleased": 2022,
-      "designers": [
-        "Andreas Müller",
-        "Markus Müller",
-        "Raphael Stocker"
-      ],
-      "categories": [
-        "family"
-      ],
-      "tags": [
-        "블러핑",
-        "카드 게임",
-        "추론",
-        "판타지",
-        "파티 게임"
-      ],
+      "designers": ["Andreas Müller", "Markus Müller", "Raphael Stocker"],
+      "categories": ["family"],
+      "tags": ["블러핑", "카드 게임", "추론", "판타지", "파티 게임"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "4",
@@ -3090,19 +2186,9 @@
       "imageUrl": "https://cf.geekdo-images.com/P07I6V-nHDqYAYqDLKvpYw__original/img/hDQZFm4Ill9IFJGpmYR_Q06tA3Q=/0x0/filters:format(jpeg)/pic2015174.jpg",
       "thumbnailUrl": "/images/games/159109.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Keren Philosophales",
-        "Michael Shinall"
-      ],
-      "categories": [
-        "strategy",
-        "thematic"
-      ],
-      "tags": [
-        "카드 게임",
-        "호러",
-        "SF"
-      ],
+      "designers": ["Keren Philosophales", "Michael Shinall"],
+      "categories": ["strategy", "thematic"],
+      "tags": ["카드 게임", "호러", "SF"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -3122,20 +2208,9 @@
       "imageUrl": "https://cf.geekdo-images.com/6GqH14TJJhza86BX5HCLEQ__original/img/CXqwimJPonWy1oyXEMgPN_ZVmUI=/0x0/filters:format(jpeg)/pic5674958.jpg",
       "thumbnailUrl": "/images/games/312484.webp",
       "yearReleased": 2020,
-      "designers": [
-        "Elwen",
-        "Mín"
-      ],
-      "categories": [
-        "family",
-        "strategy"
-      ],
-      "tags": [
-        "모험",
-        "고대",
-        "탐사",
-        "여행"
-      ],
+      "designers": ["Elwen", "Mín"],
+      "categories": ["family", "strategy"],
+      "tags": ["모험", "고대", "탐사", "여행"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "3",
@@ -3155,18 +2230,9 @@
       "imageUrl": "https://cf.geekdo-images.com/Zdt8l4oTBpFICsMyNof7Jg__original/img/-okZ810RkA8fKKhIeZyX4cnqmbE=/0x0/filters:format(png)/pic5975244.png",
       "thumbnailUrl": "/images/games/255984.webp",
       "yearReleased": 2021,
-      "designers": [
-        "Ryan Laukat"
-      ],
-      "categories": [
-        "thematic"
-      ],
-      "tags": [
-        "모험",
-        "탐사",
-        "판타지",
-        "해상"
-      ],
+      "designers": ["Ryan Laukat"],
+      "categories": ["thematic"],
+      "tags": ["모험", "탐사", "판타지", "해상"],
       "minPlayers": 1,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -3186,23 +2252,9 @@
       "imageUrl": "https://cf.geekdo-images.com/ImPgGag98W6gpV1KV812aA__original/img/38jB7fN07DwlrGKYAf-J0vsNdgs=/0x0/filters:format(jpeg)/pic1215633.jpg",
       "thumbnailUrl": "/images/games/115746.webp",
       "yearReleased": 2011,
-      "designers": [
-        "Roberto Di Meglio",
-        "Marco Maggi",
-        "Francesco Nepitello"
-      ],
-      "categories": [
-        "thematic",
-        "wargame"
-      ],
-      "tags": [
-        "판타지",
-        "전투",
-        "미니어처",
-        "소설 기반",
-        "영토 건설",
-        "워게임"
-      ],
+      "designers": ["Roberto Di Meglio", "Marco Maggi", "Francesco Nepitello"],
+      "categories": ["thematic", "wargame"],
+      "tags": ["판타지", "전투", "미니어처", "소설 기반", "영토 건설", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "2",
@@ -3222,19 +2274,9 @@
       "imageUrl": "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__original/img/E0s2LvtFA1L5YKk-_44D4u2VD2s=/0x0/filters:format(jpeg)/pic4254509.jpg",
       "thumbnailUrl": "/images/games/237182.webp",
       "yearReleased": 2018,
-      "designers": [
-        "Cole Wehrle"
-      ],
-      "categories": [
-        "strategy",
-        "wargame"
-      ],
-      "tags": [
-        "동물",
-        "판타지",
-        "영토 건설",
-        "워게임"
-      ],
+      "designers": ["Cole Wehrle"],
+      "categories": ["strategy", "wargame"],
+      "tags": ["동물", "판타지", "영토 건설", "워게임"],
       "minPlayers": 2,
       "maxPlayers": 4,
       "bestPlayers": "4",
@@ -3254,19 +2296,9 @@
       "imageUrl": "https://cf.geekdo-images.com/2ewHIIG_TRq8bYlqk0jIMw__original/img/cassW39WF2QrPImJF59efADAmM0=/0x0/filters:format(jpeg)/pic3738560.jpg",
       "thumbnailUrl": "/images/games/124742.webp",
       "yearReleased": 2012,
-      "designers": [
-        "Richard Garfield",
-        "Lukas Litzsinger"
-      ],
-      "categories": [
-        "customizable"
-      ],
-      "tags": [
-        "블러핑",
-        "카드 게임",
-        "수집 컴포넌트",
-        "SF"
-      ],
+      "designers": ["Richard Garfield", "Lukas Litzsinger"],
+      "categories": ["customizable"],
+      "tags": ["블러핑", "카드 게임", "수집 컴포넌트", "SF"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -3286,16 +2318,9 @@
       "imageUrl": "https://cf.geekdo-images.com/yATIBXRz67ltSBxHwZLosg__original/img/c6DGzaqwqLN3Bb5mRXAXSckVngo=/0x0/filters:format(png)/pic7036897.png",
       "thumbnailUrl": "/images/games/369646.webp",
       "yearReleased": 2023,
-      "designers": [
-        "Ryan Miller, Steve Warner"
-      ],
-      "categories": [
-        "customizable"
-      ],
-      "tags": [
-        "카드 게임",
-        "수집 컴포넌트"
-      ],
+      "designers": ["Ryan Miller, Steve Warner"],
+      "categories": ["customizable"],
+      "tags": ["카드 게임", "수집 컴포넌트"],
       "minPlayers": 2,
       "maxPlayers": 6,
       "bestPlayers": "2",
@@ -3315,16 +2340,9 @@
       "imageUrl": "https://cf.geekdo-images.com/tYtdWYChJUVBpMkKeUVitQ__original/img/X0u6nhlLLJnWWN4m92-RbLEPZw0=/0x0/filters:format(png)/pic5335557.png",
       "thumbnailUrl": "/images/games/304042.webp",
       "yearReleased": 2018,
-      "designers": [
-        "BakaFire"
-      ],
-      "categories": [
-        "customizable"
-      ],
-      "tags": [
-        "카드 게임",
-        "전투"
-      ],
+      "designers": ["BakaFire"],
+      "categories": ["customizable"],
+      "tags": ["카드 게임", "전투"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -3344,18 +2362,9 @@
       "imageUrl": "https://cf.geekdo-images.com/wLW7pFn0--20lEizEz5p3A__original/img/B1j7R-slq8wxgC71Sg1F7S1s7Kg=/0x0/filters:format(jpeg)/pic2270442.jpg",
       "thumbnailUrl": "/images/games/163412.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Uwe Rosenberg"
-      ],
-      "categories": [
-        "abstract",
-        "family"
-      ],
-      "tags": [
-        "추상 전략",
-        "경제",
-        "퍼즐"
-      ],
+      "designers": ["Uwe Rosenberg"],
+      "categories": ["abstract", "family"],
+      "tags": ["추상 전략", "경제", "퍼즐"],
       "minPlayers": 2,
       "maxPlayers": 2,
       "bestPlayers": "2",
@@ -3375,19 +2384,9 @@
       "imageUrl": "https://cf.geekdo-images.com/F_KDEu0GjdClml8N7c8Imw__original/img/gcX_EfjsRpB5fI4Ug4XV73G4jGI=/0x0/filters:format(jpeg)/pic2582929.jpg",
       "thumbnailUrl": "/images/games/178900.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Vlaada Chvátil"
-      ],
-      "categories": [
-        "party"
-      ],
-      "tags": [
-        "카드 게임",
-        "추론",
-        "파티 게임",
-        "스파이 / 비밀요원",
-        "단어 게임"
-      ],
+      "designers": ["Vlaada Chvátil"],
+      "categories": ["party"],
+      "tags": ["카드 게임", "추론", "파티 게임", "스파이 / 비밀요원", "단어 게임"],
       "minPlayers": 2,
       "maxPlayers": 8,
       "bestPlayers": "6, 8",
@@ -3407,18 +2406,9 @@
       "imageUrl": "https://cf.geekdo-images.com/d8osiON-t6LvPBbibc4v7w__original/img/JmCYczKGg8AOkt7eXkmxpHNQjxg=/0x0/filters:format(jpeg)/pic2468176.jpg",
       "thumbnailUrl": "/images/games/174090.webp",
       "yearReleased": 2015,
-      "designers": [
-        "Jean-Louis Roubira"
-      ],
-      "categories": [
-        "party"
-      ],
-      "tags": [
-        "블러핑",
-        "카드 게임",
-        "유머",
-        "파티 게임"
-      ],
+      "designers": ["Jean-Louis Roubira"],
+      "categories": ["party"],
+      "tags": ["블러핑", "카드 게임", "유머", "파티 게임"],
       "minPlayers": 3,
       "maxPlayers": 6,
       "bestPlayers": "6",
@@ -3438,20 +2428,9 @@
       "imageUrl": "https://cf.geekdo-images.com/KLDb0vR3w8mfaHgIGF0gHw__original/img/9YTYFSMwiRA01ZRNG0R5e9Rq01E=/0x0/filters:format(jpeg)/pic1809823.jpg",
       "thumbnailUrl": "/images/games/147949.webp",
       "yearReleased": 2014,
-      "designers": [
-        "Ted Alspach",
-        "Akihisa Okui"
-      ],
-      "categories": [
-        "party"
-      ],
-      "tags": [
-        "블러핑",
-        "카드 게임",
-        "추론",
-        "공포",
-        "파티 게임"
-      ],
+      "designers": ["Ted Alspach", "Akihisa Okui"],
+      "categories": ["party"],
+      "tags": ["블러핑", "카드 게임", "추론", "공포", "파티 게임"],
       "minPlayers": 3,
       "maxPlayers": 10,
       "bestPlayers": "6-8",
@@ -3471,21 +2450,9 @@
       "imageUrl": "https://cf.geekdo-images.com/Dpu5nFJu4UUJ4Y50WyKueg__original/img/feQTYcCwgIg4LneCYIoaWz12Z24=/0x0/filters:format(jpeg)/pic7069368.jpg",
       "thumbnailUrl": "/images/games/171131.webp",
       "yearReleased": 2016,
-      "designers": [
-        "Roberto Fraga",
-        "Yohan Lemonnier"
-      ],
-      "categories": [
-        "party",
-        "thematic"
-      ],
-      "tags": [
-        "추론",
-        "전투",
-        "현대전",
-        "해양",
-        "실시간"
-      ],
+      "designers": ["Roberto Fraga", "Yohan Lemonnier"],
+      "categories": ["party", "thematic"],
+      "tags": ["추론", "전투", "현대전", "해양", "실시간"],
       "minPlayers": 2,
       "maxPlayers": 8,
       "bestPlayers": "8",

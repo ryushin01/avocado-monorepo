@@ -1,9 +1,5 @@
-export {
-  formatPlayMeta,
-} from "./model/format";
-export type {
-  PlayStartInput,
-} from "./model/schema";
+export { formatPlayMeta } from "./model/format";
+export type { PlayStartInput } from "./model/schema";
 export {
   POPULARITY_PERIODS,
   POPULARITY_PERIOD_DAYS,
@@ -17,6 +13,4 @@ export {
   type PopularityRanking,
   type PlayUsageSummary,
 } from "./model/types";
-export {
-  ElapsedTime,
-} from "./ui/elapsed-time";
+export { ElapsedTime } from "./ui/elapsed-time";

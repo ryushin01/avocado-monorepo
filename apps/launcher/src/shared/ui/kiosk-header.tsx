@@ -114,8 +114,7 @@ export function KioskTitle({ label, serif, sans }: { label: string; serif: strin
       </MonoLabel>
       <h1 className="kiosk-rise text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.05] tracking-[-0.02em]">
         <span>
-          <span className="font-serif font-light uppercase">{serif}</span>{" "}
-          <span className="font-medium">{sans}</span>
+          <span className="font-serif font-light uppercase">{serif}</span> <span className="font-medium">{sans}</span>
         </span>
       </h1>
     </div>

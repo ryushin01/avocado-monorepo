@@ -8,13 +8,7 @@ import { cafes, games, inventoryItems } from "@/db/schema";
 import { nextVersion } from "@/db/version";
 import { slice, type ListRange, type ListResult } from "@/shared/lib/list";
 
-import type {
-  GameInput,
-  BoardGame,
-  CatalogEntry,
-  GameHolding,
-  GameListFilter,
-} from "@/entities/game";
+import type { GameInput, BoardGame, CatalogEntry, GameHolding, GameListFilter } from "@/entities/game";
 
 /** 백엔드를 바꾸면 이 인터페이스의 구현만 교체한다. */
 export interface GameRepository {
@@ -35,14 +29,13 @@ export type GameSaveError = "not-found" | "changed";
 export function matchesGame(game: BoardGame, filter: GameListFilter = {}) {
   const q = filter.q?.toLowerCase();
   return (
-    (!q ||
-      game.name.toLowerCase().includes(q) ||
-      Boolean(game.englishName?.toLowerCase().includes(q))) &&
+    (!q || game.name.toLowerCase().includes(q) || Boolean(game.englishName?.toLowerCase().includes(q))) &&
     (!filter.category || game.categories.includes(filter.category))
   );
 }
 
-export const byGameName = (a: Pick<BoardGame, "name">, b: Pick<BoardGame, "name">) => a.name.localeCompare(b.name, "ko");
+export const byGameName = (a: Pick<BoardGame, "name">, b: Pick<BoardGame, "name">) =>
+  a.name.localeCompare(b.name, "ko");
 
 /**
  * matchesGame의 이름 검색을 SQL 조건으로: 한글·영문 이름 부분 일치(대소문자 무시).
@@ -67,9 +60,7 @@ export function createGameRepository(db: Database): GameRepository {
       .innerJoin(cafes, eq(cafes.id, inventoryItems.cafeId))
       .where(eq(cafes.status, "open"))
       .groupBy(inventoryItems.gameId);
-    return new Map<string, GameHolding>(
-      rows.map((r) => [r.gameId, { cafeCount: r.cafeCount, quantity: r.quantity }]),
-    );
+    return new Map<string, GameHolding>(rows.map((r) => [r.gameId, { cafeCount: r.cafeCount, quantity: r.quantity }]));
   }
 
   return {

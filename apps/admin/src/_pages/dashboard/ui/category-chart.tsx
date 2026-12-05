@@ -2,12 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts";
 
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@avocado/ui/components/chart";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@avocado/ui/components/chart";
 import { GAME_CATEGORY_LABELS, type GameCategory } from "@/entities/game";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
@@ -27,11 +22,7 @@ export function CategoryChart({ data }: { data: Row[] }) {
 
   return (
     <div className="relative">
-      <ChartContainer
-        config={chartConfig}
-        className="aspect-auto h-72 w-full"
-        aria-hidden
-      >
+      <ChartContainer config={chartConfig} className="aspect-auto h-72 w-full" aria-hidden>
         <BarChart
           accessibilityLayer={false}
           data={rows}
@@ -40,13 +31,7 @@ export function CategoryChart({ data }: { data: Row[] }) {
           barCategoryGap={8}
         >
           <CartesianGrid horizontal={false} strokeDasharray="0" />
-          <YAxis
-            dataKey="label"
-            type="category"
-            tickLine={false}
-            axisLine={false}
-            width={96}
-          />
+          <YAxis dataKey="label" type="category" tickLine={false} axisLine={false} width={96} />
           <XAxis type="number" dataKey="gameCount" hide allowDecimals={false} />
           <ChartTooltip
             cursor={{ fillOpacity: 0.5 }}
@@ -58,16 +43,10 @@ export function CategoryChart({ data }: { data: Row[] }) {
                   return (
                     <div className="flex flex-col gap-0.5">
                       <span>
-                        보유 게임{" "}
-                        <span className="font-medium tabular-nums text-foreground">
-                          {row.gameCount}종
-                        </span>
+                        보유 게임 <span className="font-medium tabular-nums text-foreground">{row.gameCount}종</span>
                       </span>
                       <span>
-                        보유 박스{" "}
-                        <span className="font-medium tabular-nums text-foreground">
-                          {row.boxCount}개
-                        </span>
+                        보유 박스 <span className="font-medium tabular-nums text-foreground">{row.boxCount}개</span>
                       </span>
                     </div>
                   );

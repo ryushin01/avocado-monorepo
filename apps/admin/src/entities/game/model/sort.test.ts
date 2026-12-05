@@ -19,11 +19,7 @@ const names = (list: CatalogEntry[]) => list.map((g) => g.name);
 
 describe("compareCatalog", () => {
   it("기본은 이름 오름차순이다", () => {
-    expect(names([game("다"), game("가"), game("나")].sort(compareCatalog()))).toEqual([
-      "가",
-      "나",
-      "다",
-    ]);
+    expect(names([game("다"), game("가"), game("나")].sort(compareCatalog()))).toEqual(["가", "나", "다"]);
   });
 
   it("난이도는 글자순이 아니라 쉬움, 보통, 어려움 순이다", () => {

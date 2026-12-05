@@ -1,3 +1,1 @@
-export {
-  default as StatsPage,
-} from "./ui/stats-page";
+export { default as StatsPage } from "./ui/stats-page";

@@ -26,11 +26,7 @@ import {
   type ReservationInput,
   type TakenSeat,
 } from "@/entities/reservation";
-import {
-  OPEN_RESERVATION_STATUSES,
-  type Reservation,
-  type ReservationStatus,
-} from "@/entities/reservation";
+import { OPEN_RESERVATION_STATUSES, type Reservation, type ReservationStatus } from "@/entities/reservation";
 import type { Cafe } from "@/entities/cafe";
 
 /**
@@ -81,7 +77,13 @@ export interface ReservationRepository {
    * 끝나지 않은 예약만 고칠 수 있다. 시각을 바꿀 때만 지난 시각인지 본다.
    * version: 수정 폼을 연 시점의 버전. 그사이 누가 고치거나 상태를 바꿨으면 덮어쓰지 않고 "changed".
    */
-  update(cafeId: string, id: string, input: ReservationInput, version: number, now: Date): Promise<Reservation | ReservationError>;
+  update(
+    cafeId: string,
+    id: string,
+    input: ReservationInput,
+    version: number,
+    now: Date,
+  ): Promise<Reservation | ReservationError>;
   setStatus(cafeId: string, id: string, status: ReservationStatus, now: Date): Promise<Reservation | ReservationError>;
   /** 키오스크: 오늘 아직 끝나지 않은 예약 중 전화번호 뒷자리가 같은 것 */
   findForKiosk(cafeId: string, last4: string, now: Date): Promise<Reservation[]>;
@@ -107,11 +109,7 @@ export function createReservationRepository(db: Database): ReservationRepository
    * 노쇼(예약 시각이 지나야 함)처럼 읽은 시각으로 판단한 변경이 그사이 바뀐 시각에 적용되지 않게 한다.
    */
   const unchanged = (r: Reservation) =>
-    and(
-      byId(r.cafeId, r.id),
-      eq(reservations.status, r.status),
-      eq(reservations.startsAt, new Date(r.startsAt)),
-    );
+    and(byId(r.cafeId, r.id), eq(reservations.status, r.status), eq(reservations.startsAt, new Date(r.startsAt)));
   const find = async (cafeId: string, id: string) => {
     const [row] = await db.select().from(reservations).where(byId(cafeId, id));
     return row ? toReservation(row) : null;
@@ -150,7 +148,13 @@ export function createReservationRepository(db: Database): ReservationRepository
     q.select({ id: cafes.id }).from(cafes).where(eq(cafes.id, cafeId)).for("update");
 
   /** from~to에 시작하는 예약 중 테이블을 차지한 것 (exceptId: 고치는 예약 자신은 뺀다) */
-  const takenBetween = async (q: Database, cafeId: string, from: number, to: number, exceptId?: string): Promise<TakenSeat[]> =>
+  const takenBetween = async (
+    q: Database,
+    cafeId: string,
+    from: number,
+    to: number,
+    exceptId?: string,
+  ): Promise<TakenSeat[]> =>
     (
       await q
         .select({ tableId: reservations.tableId, startsAt: reservations.startsAt })
@@ -291,7 +295,9 @@ export function createReservationRepository(db: Database): ReservationRepository
       const rows = await db
         .select()
         .from(reservations)
-        .where(and(onDay(cafeId, toKstDate(now.getTime())), inArray(reservations.status, [...OPEN_RESERVATION_STATUSES])))
+        .where(
+          and(onDay(cafeId, toKstDate(now.getTime())), inArray(reservations.status, [...OPEN_RESERVATION_STATUSES])),
+        )
         .orderBy(asc(reservations.startsAt));
       return rows.map((r) => toReservation(r)).filter((r) => phoneLast4(r.phone) === last4);
     },
@@ -334,7 +340,10 @@ export function createReservationRepository(db: Database): ReservationRepository
             ),
           );
         if (same) {
-          const resent = same.source === "online" && same.startsAt.toISOString() === input.startsAt && same.partySize === input.partySize;
+          const resent =
+            same.source === "online" &&
+            same.startsAt.toISOString() === input.startsAt &&
+            same.partySize === input.partySize;
           return resent ? toReservation(same, await labelOf(tx, same.tableId)) : ("duplicate" as const);
         }
         const seat = await chooseTable(tx, cafeId, "auto", input.startsAt, input.partySize);
@@ -359,11 +368,17 @@ export function createReservationRepository(db: Database): ReservationRepository
     },
 
     async availability(cafeId, date, partySize, now) {
-      const [cafe] = await db.select().from(cafes).where(and(eq(cafes.id, cafeId), eq(cafes.status, "open")));
+      const [cafe] = await db
+        .select()
+        .from(cafes)
+        .where(and(eq(cafes.id, cafeId), eq(cafes.status, "open")));
       if (!cafe) return null;
       const times = onlineBookingTimes().map((time) => ({ time, startsAt: kstStartsAt(date, time) }));
       const around = seatingWindow(Date.parse(times[0].startsAt), Date.parse(times[times.length - 1].startsAt));
-      const [tables, taken] = await Promise.all([tablesOf(db, cafeId), takenBetween(db, cafeId, around.from, around.to)]);
+      const [tables, taken] = await Promise.all([
+        tablesOf(db, cafeId),
+        takenBetween(db, cafeId, around.from, around.to),
+      ]);
       return {
         cafe: toCafe(cafe),
         slots: times.map(({ time, startsAt }) => ({

@@ -23,8 +23,7 @@ import { offlineCafeGames } from "./offline-games";
 const production = process.env.NODE_ENV === "production";
 
 export type ApiResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; reason: "not-found" | "unreachable" | "rejected"; error?: KioskApiError };
+  { ok: true; data: T } | { ok: false; reason: "not-found" | "unreachable" | "rejected"; error?: KioskApiError };
 
 /** 버퍼로 받은 본문을 JSON으로 읽는다. 비었거나 JSON이 아니면 undefined(뒤의 zod 검증이 걸러 낸다). */
 function readJson(body: unknown): unknown {

@@ -4,13 +4,7 @@ import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@avocado/ui/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@avocado/ui/components/select";
 
 import { buildListHref } from "@/shared/lib/list";
 import { DEFAULT_STAT_PERIOD, STAT_PERIODS, type StatPeriod } from "@/entities/stat";
@@ -68,11 +62,7 @@ export function StatsFilters({
         </SelectContent>
       </Select>
       {cafeItems && (
-        <Select
-          items={cafeItems}
-          value={cafe}
-          onValueChange={(v) => typeof v === "string" && go({ cafe: v })}
-        >
+        <Select items={cafeItems} value={cafe} onValueChange={(v) => typeof v === "string" && go({ cafe: v })}>
           <SelectTrigger aria-label="매장" className="w-full sm:w-44">
             <SelectValue />
           </SelectTrigger>

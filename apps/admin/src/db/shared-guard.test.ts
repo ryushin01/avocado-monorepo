@@ -43,7 +43,11 @@ describe("createSharedDbGuard (공유 데모 DB 대체)", () => {
   it("응답하지 않는 DB(시간 초과)도 닿지 않는 것으로 본다", async () => {
     vi.useFakeTimers();
     try {
-      const guard = createSharedDbGuard({ ...options, open: () => new Promise<string>(() => {}), probe: async () => {} });
+      const guard = createSharedDbGuard({
+        ...options,
+        open: () => new Promise<string>(() => {}),
+        probe: async () => {},
+      });
       const result = guard.get(0);
       await vi.advanceTimersByTimeAsync(1000);
       expect(await result).toBeNull();

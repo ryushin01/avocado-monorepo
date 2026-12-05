@@ -44,7 +44,8 @@ const closedUrl = urlOf(closedServer);
 await new Promise<void>((resolve) => closedServer.close(() => resolve()));
 
 process.env.BACKOFFICE_URL = backofficeUrl;
-const { fetchCafeGames, fetchCafeGamesOrSnapshot, lookupReservations, checkInReservation } = await import("./backoffice");
+const { fetchCafeGames, fetchCafeGamesOrSnapshot, lookupReservations, checkInReservation } =
+  await import("./backoffice");
 const { LAUNCHER_CONFIG } = await import("./config");
 
 const json = (status: number, body: unknown) => () => ({ status, json: body });
@@ -155,7 +156,10 @@ describe("백오피스 API 호출", () => {
     LAUNCHER_CONFIG.backofficeUrl = closedUrl;
 
     expect(await fetchCafeGames()).toEqual({ ok: false, reason: "unreachable" });
-    expect(logs()[0]).toMatchObject({ event: "backoffice_unreachable", message: expect.stringContaining("ECONNREFUSED") });
+    expect(logs()[0]).toMatchObject({
+      event: "backoffice_unreachable",
+      message: expect.stringContaining("ECONNREFUSED"),
+    });
   });
 
   it("백오피스가 시간 안에 응답하지 않으면(5초) 연결 문제로 알린다", async () => {

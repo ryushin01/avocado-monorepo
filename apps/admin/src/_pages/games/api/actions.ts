@@ -53,18 +53,11 @@ async function submitGameForm(
   return { status: "success", message: done(game.name) };
 }
 
-export async function createGameAction(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function createGameAction(_prev: FormState, formData: FormData): Promise<FormState> {
   return submitGameForm(formData, "game.create", createGame, (name) => `'${name}'을(를) 등록했습니다.`);
 }
 
-export async function updateGameAction(
-  id: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function updateGameAction(id: string, _prev: FormState, formData: FormData): Promise<FormState> {
   return submitGameForm(
     formData,
     "game.update",
@@ -90,8 +83,5 @@ export async function fetchCatalogAction(
   limit: number,
 ): Promise<ListResult<CatalogEntry>> {
   await getCurrentUser();
-  return listCatalog(
-    gameListFilterSchema.parse(filter),
-    rangeSchema.parse({ offset, limit }),
-  );
+  return listCatalog(gameListFilterSchema.parse(filter), rangeSchema.parse({ offset, limit }));
 }

@@ -11,11 +11,7 @@ import { Input } from "@avocado/ui/components/input";
 import { errorIdOf, fieldA11y } from "@avocado/ui/lib/field-a11y";
 import { cn } from "@avocado/ui/lib/utils";
 
-import {
-  joinWaitlistAction,
-  type JoinState,
-  lookupWaitlistAction,
-} from "@/shared/api";
+import { joinWaitlistAction, type JoinState, lookupWaitlistAction } from "@/shared/api";
 
 import { AlertMessage } from "@/shared/ui/alert-message";
 import { IdleReturn } from "@/shared/ui/idle-return";
@@ -167,7 +163,9 @@ function WaitlistSession({ onRestart }: { onRestart: () => void }) {
         >
           <FieldGroup>
             <Field>
-              <FieldLabel id={PARTY_LABEL_ID} className="font-mono text-xs font-normal text-muted-foreground">인원</FieldLabel>
+              <FieldLabel id={PARTY_LABEL_ID} className="font-mono text-xs font-normal text-muted-foreground">
+                인원
+              </FieldLabel>
               <PartySizeStepper
                 name="partySize"
                 labelledBy={PARTY_LABEL_ID}
@@ -175,7 +173,9 @@ function WaitlistSession({ onRestart }: { onRestart: () => void }) {
               />
             </Field>
             <Field data-invalid={invalid("name")}>
-              <FieldLabel htmlFor={fieldId("name")} className="font-mono text-xs font-normal text-muted-foreground">이름</FieldLabel>
+              <FieldLabel htmlFor={fieldId("name")} className="font-mono text-xs font-normal text-muted-foreground">
+                이름
+              </FieldLabel>
               <Input
                 id={fieldId("name")}
                 name="name"
@@ -187,7 +187,9 @@ function WaitlistSession({ onRestart }: { onRestart: () => void }) {
               <FieldError id={errorIdOf(fieldId("name"))} errors={err("name")} />
             </Field>
             <Field data-invalid={invalid("phone")}>
-              <FieldLabel htmlFor={fieldId("phone")} className="font-mono text-xs font-normal text-muted-foreground">휴대전화</FieldLabel>
+              <FieldLabel htmlFor={fieldId("phone")} className="font-mono text-xs font-normal text-muted-foreground">
+                휴대전화
+              </FieldLabel>
               <Input
                 id={fieldId("phone")}
                 name="phone"

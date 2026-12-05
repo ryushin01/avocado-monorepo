@@ -75,7 +75,9 @@ describe("CafeRepository", () => {
     expect(typeof closed !== "string" && closed.closedAt).toBeTruthy();
 
     // 재고와 기록은 그대로 남는다.
-    expect((await db.select().from(inventoryItems).where(eq(inventoryItems.cafeId, "c_pangyo"))).length).toBeGreaterThan(0);
+    expect(
+      (await db.select().from(inventoryItems).where(eq(inventoryItems.cafeId, "c_pangyo"))).length,
+    ).toBeGreaterThan(0);
     const reopened = await repo.setStatus("c_pangyo", "open");
     expect(reopened).toMatchObject({ status: "open", closedAt: undefined });
   });
@@ -107,12 +109,7 @@ describe("cafeInputSchema", () => {
       address: "",
     });
     expect(result.success).toBe(false);
-    expect(Object.keys(result.error!.flatten().fieldErrors).sort()).toEqual([
-      "name",
-      "openedAt",
-      "phone",
-      "region",
-    ]);
+    expect(Object.keys(result.error!.flatten().fieldErrors).sort()).toEqual(["name", "openedAt", "phone", "region"]);
     expect(cafeInputSchema.parse({ ...input(), phone: "", address: "" })).toEqual(input());
   });
 });

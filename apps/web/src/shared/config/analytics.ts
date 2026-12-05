@@ -34,7 +34,8 @@ function queryKeysOf(groups: EventProperties[]) {
     for (const [name, value] of Object.entries(properties ?? {})) {
       if (typeof value !== "string" || !isUrlProperty(name) || !value.includes("?")) continue;
       try {
-        for (const key of new URL(value, "https://placeholder.invalid").searchParams.keys()) keys.add(key.toLowerCase());
+        for (const key of new URL(value, "https://placeholder.invalid").searchParams.keys())
+          keys.add(key.toLowerCase());
       } catch {
         // 주소가 아니면 넘어간다.
       }
@@ -60,9 +61,9 @@ function withoutQuery(properties: EventProperties, queryKeys: Set<string>) {
  * 보내기 직전에 모든 이벤트를 정리한다. 검색어 같은 입력이 쿼리나 쿼리에서 뽑힌 속성으로 나가지 않게 한다.
  * 이름 목록만으로 막으면 SDK가 새 이름을 뽑을 때 새므로, 이벤트에 담긴 주소의 쿼리 키를 모아 같은 이름을 모두 뺀다.
  */
-export function stripUrlQueries<T extends { properties?: EventProperties; $set?: EventProperties; $set_once?: EventProperties }>(
-  event: T | null,
-): T | null {
+export function stripUrlQueries<
+  T extends { properties?: EventProperties; $set?: EventProperties; $set_once?: EventProperties },
+>(event: T | null): T | null {
   if (!event) return event;
   const keys = queryKeysOf([event.properties, event.$set, event.$set_once]);
   return {

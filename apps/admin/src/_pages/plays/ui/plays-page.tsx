@@ -53,19 +53,13 @@ async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchP
   const listParams = { cafe: cafe.id, ...filter };
   const listKey = JSON.stringify(listParams);
 
-  const [active, first] = await Promise.all([
-    listActivePlays(cafe.id),
-    listPlayHistory(cafe.id, filter, pageRange(1)),
-  ]);
+  const [active, first] = await Promise.all([listActivePlays(cafe.id), listPlayHistory(cafe.id, filter, pageRange(1))]);
   const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
   const page = Math.min(parsePage(params), pageCount);
-  const current =
-    page === 1 ? first : await listPlayHistory(cafe.id, filter, pageRange(page));
+  const current = page === 1 ? first : await listPlayHistory(cafe.id, filter, pageRange(page));
 
   const cafeOptions =
-    user.role === "admin"
-      ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name }))
-      : undefined;
+    user.role === "admin" ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name })) : undefined;
 
   return (
     <>
@@ -121,12 +115,7 @@ async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchP
           <>
             <div className="hidden flex-col gap-4 md:flex">
               <PlayHistoryTable plays={current.items} />
-              <ListPagination
-                page={page}
-                pageCount={pageCount}
-                path="/plays"
-                params={listParams}
-              />
+              <ListPagination page={page} pageCount={pageCount} path="/plays" params={listParams} />
             </div>
             <div className="md:hidden">
               <PlayHistoryInfiniteList

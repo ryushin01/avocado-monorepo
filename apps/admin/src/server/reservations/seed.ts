@@ -10,7 +10,20 @@ const HOUR = 3_600_000;
 const MINUTE = 60_000;
 
 // 지어낸 손님. 전화번호는 실제로 쓰이지 않는 010-0000-xxxx 형식이다.
-const NAMES = ["김민준", "이서연", "박지호", "최수아", "정예준", "강하은", "윤도윤", "임지유", "한시우", "오서윤", "서주원", "신하린"];
+const NAMES = [
+  "김민준",
+  "이서연",
+  "박지호",
+  "최수아",
+  "정예준",
+  "강하은",
+  "윤도윤",
+  "임지유",
+  "한시우",
+  "오서윤",
+  "서주원",
+  "신하린",
+];
 const fakePhone = (key: string) => `0100000${String(Math.floor(hash01(key) * 10000)).padStart(4, "0")}`;
 const pick = (key: string) => NAMES[Math.floor(hash01(key) * NAMES.length)];
 

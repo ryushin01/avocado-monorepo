@@ -29,7 +29,7 @@ export function Delta({
   const tone =
     rate === 0 || upIsGood === undefined
       ? "text-muted-foreground"
-      : (rate > 0) === upIsGood
+      : rate > 0 === upIsGood
         ? "text-[var(--delta-up)]"
         : "text-[var(--delta-down)]";
   return (

@@ -18,37 +18,37 @@ pnpm 12는 공개된 지 하루가 안 된 패키지 버전을 설치하지 않�
 
 런처는 매장마다 환경 변수로 어느 백오피스·매장을 볼지 정합니다(`apps/launcher/.env.example`). 기본값은 개발 중에만 쓰고, 운영(`next start`)에서는 기본값 없이 빠진 변수를 `launcher_config_missing` 로그로 남기며 손님에게는 연결 안내를 보여 줍니다.
 
-| 변수 | 기본값(개발 중) | 설명 |
-|---|---|---|
-| `BACKOFFICE_URL` | `http://localhost:3000` | 백오피스 주소 |
-| `LAUNCHER_CAFE_ID` | `c_gangnam` | 이 키오스크가 놓인 매장 |
-| `KIOSK_API_TOKEN` | `kio_dev_c_gangnam` (예시) | 이 기기의 키오스크 토큰. 백오피스 매장 관리 > 키오스크 토큰에서 매장·기기마다 발급합니다. 운영에서는 필수, 개발 DB에는 매장마다 `kio_dev_<매장 id>`가 있습니다 |
+| 변수               | 기본값(개발 중)            | 설명                                                                                                                                                           |
+| ------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BACKOFFICE_URL`   | `http://localhost:3000`    | 백오피스 주소                                                                                                                                                  |
+| `LAUNCHER_CAFE_ID` | `c_gangnam`                | 이 키오스크가 놓인 매장                                                                                                                                        |
+| `KIOSK_API_TOKEN`  | `kio_dev_c_gangnam` (예시) | 이 기기의 키오스크 토큰. 백오피스 매장 관리 > 키오스크 토큰에서 매장·기기마다 발급합니다. 운영에서는 필수, 개발 DB에는 매장마다 `kio_dev_<매장 id>`가 있습니다 |
 
 런처가 백오피스에서 받는 응답은 `packages/domain/src/kiosk.ts`의 zod 스키마(`KioskCafeGamesSchema` 등)로 확인합니다. 타입도 이 스키마에서 `z.infer`로 만들어 백오피스와 런처가 같은 계약을 씁니다. 성공(2xx) 응답의 본문이 스키마와 다르면 런처가 `backoffice_invalid_response`를 기록하고 연결 문제(`unreachable`)로 안내합니다. 오류 응답은 이 로그 없이 상태 코드대로 처리합니다. 404는 `not-found`, 그 밖의 4xx는 `rejected`(401·403 제외)이고, 401·403·5xx는 `backoffice_error`를 남깁니다. 오류 본문은 형식이 맞을 때만 함께 넘깁니다.
 
 ## 스크립트
 
-| 명령 | 설명 |
-|---|---|
-| `pnpm dev` | 세 앱을 모두 띄움 (DB 설치 불필요, 처음 실행 때 시드 데이터를 넣음) |
-| `pnpm dev:admin` | 백오피스만 |
-| `pnpm dev:launcher` | 런처와 런처가 읽는 백오피스 |
-| `pnpm dev:web` | 홍보 사이트만 |
-| `pnpm build` | 모든 앱 프로덕션 빌드 |
-| `pnpm preview` | 세 앱을 빌드한 뒤 프로덕션 모드로 띄움. `.env` 없이 앱별 `preview` 스크립트가 로컬 전용 값(메모리 PGlite, `SEED_DEMO=1`, 개발용 키오스크 토큰)을 넣음. 운영·데모 배포에는 쓰지 않음 |
-| `pnpm check` | CI와 같은 검사를 차례로(`static` 감사·타입·린트·커버리지 → `build` 빌드·번들 예산 → `lhci` → `e2e` → `stories` → `visual`). `pnpm check <단계> [인자]`로 한 단계만(예: `pnpm check e2e --shard=1/2`). 단계 설명은 `scripts/check.mjs` |
-| `pnpm check visual` | 시각 회귀(세 앱 주요 화면 + 모든 스토리). 기준 이미지가 리눅스 결과물이라 macOS에서는 Playwright 공식 Docker 이미지 안(tmpfs, 저장소는 붙이기만)에서 설치·빌드해 돕니다. 기준 이미지 새로 만들기: `pnpm check visual --update-snapshots=all` |
-| `node scripts/coverage-report.mjs [--update]` | 커버리지 표와 기준 비교(`pnpm test:coverage` 뒤). `--update`는 커버리지가 오른 뒤 기준선을 올릴 때만 |
-| `pnpm load:api http://localhost:<포트> [초] [동시]` | 로컬 백오피스 API 부하 측정(키오스크·예약 읽기 API의 초당 요청·p50/p95/p99). 운영·데모 주소에는 쓰지 않음 |
-| `pnpm typecheck` | 모든 앱·패키지 타입 검사 |
-| `pnpm lint` | ESLint, Steiger(FSD 폴더 구조·공개 API) |
-| `pnpm test` | 단위·컴포넌트 테스트 (Vitest) |
-| `pnpm test:coverage` | 단위 테스트 + 커버리지 (앱마다 `coverage/`) |
-| `pnpm e2e` | E2E 테스트 (백오피스, 키오스크용 런처, 홈페이지를 함께 띄움). `offline.spec.ts`는 외부 요청을 모두 막고 세 앱의 모든 라우트·주요 상태를 axe와 함께, `deployed-offline.spec.ts`는 서버 쪽 외부가 끊긴 데모 배포본을 검사 |
-| `pnpm --filter @avocado/admin db:backup` / `db:restore` / `db:prune` | DB 백업(pg_dump 형식) / 개발용 DB로 복원 / 보관 기간이 지난 기록 지우기 (`docs/deployment.md`) |
-| `pnpm import:avocado-images` | avocado 데이터의 게임 이미지를 내려받아 128px webp 썸네일 생성 (`packages/domain/assets`). 있는 파일은 건너뜀 |
-| `pnpm import:avocado` | avocado 데이터로 카탈로그 다시 생성 (`packages/domain/data/catalog.json`) |
-| `pnpm import:avocado-media` | avocado 사진·10위권 배지를 홍보 사이트용으로 다시 생성 (`apps/web/public/images`). 파비콘·앱 아이콘(아보카도 로고)은 건드리지 않음 |
+| 명령                                                                 | 설명                                                                                                                                                                                                                                         |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                                           | 세 앱을 모두 띄움 (DB 설치 불필요, 처음 실행 때 시드 데이터를 넣음)                                                                                                                                                                          |
+| `pnpm dev:admin`                                                     | 백오피스만                                                                                                                                                                                                                                   |
+| `pnpm dev:launcher`                                                  | 런처와 런처가 읽는 백오피스                                                                                                                                                                                                                  |
+| `pnpm dev:web`                                                       | 홍보 사이트만                                                                                                                                                                                                                                |
+| `pnpm build`                                                         | 모든 앱 프로덕션 빌드                                                                                                                                                                                                                        |
+| `pnpm preview`                                                       | 세 앱을 빌드한 뒤 프로덕션 모드로 띄움. `.env` 없이 앱별 `preview` 스크립트가 로컬 전용 값(메모리 PGlite, `SEED_DEMO=1`, 개발용 키오스크 토큰)을 넣음. 운영·데모 배포에는 쓰지 않음                                                          |
+| `pnpm check`                                                         | CI와 같은 검사를 차례로(`static` 감사·타입·린트·커버리지 → `build` 빌드·번들 예산 → `lhci` → `e2e` → `stories` → `visual`). `pnpm check <단계> [인자]`로 한 단계만(예: `pnpm check e2e --shard=1/2`). 단계 설명은 `scripts/check.mjs`        |
+| `pnpm check visual`                                                  | 시각 회귀(세 앱 주요 화면 + 모든 스토리). 기준 이미지가 리눅스 결과물이라 macOS에서는 Playwright 공식 Docker 이미지 안(tmpfs, 저장소는 붙이기만)에서 설치·빌드해 돕니다. 기준 이미지 새로 만들기: `pnpm check visual --update-snapshots=all` |
+| `node scripts/coverage-report.mjs [--update]`                        | 커버리지 표와 기준 비교(`pnpm test:coverage` 뒤). `--update`는 커버리지가 오른 뒤 기준선을 올릴 때만                                                                                                                                         |
+| `pnpm load:api http://localhost:<포트> [초] [동시]`                  | 로컬 백오피스 API 부하 측정(키오스크·예약 읽기 API의 초당 요청·p50/p95/p99). 운영·데모 주소에는 쓰지 않음                                                                                                                                    |
+| `pnpm typecheck`                                                     | 모든 앱·패키지 타입 검사                                                                                                                                                                                                                     |
+| `pnpm lint`                                                          | ESLint, Steiger(FSD 폴더 구조·공개 API)                                                                                                                                                                                                      |
+| `pnpm test`                                                          | 단위·컴포넌트 테스트 (Vitest)                                                                                                                                                                                                                |
+| `pnpm test:coverage`                                                 | 단위 테스트 + 커버리지 (앱마다 `coverage/`)                                                                                                                                                                                                  |
+| `pnpm e2e`                                                           | E2E 테스트 (백오피스, 키오스크용 런처, 홈페이지를 함께 띄움). `offline.spec.ts`는 외부 요청을 모두 막고 세 앱의 모든 라우트·주요 상태를 axe와 함께, `deployed-offline.spec.ts`는 서버 쪽 외부가 끊긴 데모 배포본을 검사                      |
+| `pnpm --filter @avocado/admin db:backup` / `db:restore` / `db:prune` | DB 백업(pg_dump 형식) / 개발용 DB로 복원 / 보관 기간이 지난 기록 지우기 (`docs/deployment.md`)                                                                                                                                               |
+| `pnpm import:avocado-images`                                         | avocado 데이터의 게임 이미지를 내려받아 128px webp 썸네일 생성 (`packages/domain/assets`). 있는 파일은 건너뜀                                                                                                                                |
+| `pnpm import:avocado`                                                | avocado 데이터로 카탈로그 다시 생성 (`packages/domain/data/catalog.json`)                                                                                                                                                                    |
+| `pnpm import:avocado-media`                                          | avocado 사진·10위권 배지를 홍보 사이트용으로 다시 생성 (`apps/web/public/images`). 파비콘·앱 아이콘(아보카도 로고)은 건드리지 않음                                                                                                           |
 
 `main` 푸시와 PR마다 GitHub Actions가 `pnpm check`의 단계를 작업으로 나눠 병렬로 실행하고, 마지막 `check` 작업이 결과를 모읍니다(`.github/workflows/ci.yml`). 실패한 작업만 리포트·차이 이미지를 7일간 올리고, 커버리지 표는 작업 요약에 씁니다. PR 리뷰는 CodeRabbit이 합니다(`.coderabbit.yaml`, GitHub에 앱 설치 필요).
 

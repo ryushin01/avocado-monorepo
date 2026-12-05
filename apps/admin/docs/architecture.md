@@ -8,16 +8,16 @@ Cafe (매장) ──< InventoryItem (매장 재고) >── BoardGame (카탈로
   └──< User (직원, 스태프의 소속 매장)
 ```
 
-| 모델 | 위치 | 설명 |
-|---|---|---|
-| `BoardGame` | `src/entities/game/model/types.ts` | 본사 공통 카탈로그. 이름·영문명·이미지·유형(여러 개)·인원·플레이 시간·난이도. 매장 정보는 없다. |
-| `Cafe` | `src/entities/cafe/model/types.ts` | 프랜차이즈 매장 (시드는 가상의 5개 매장). 상태는 `open`(운영 중)·`closed`(폐점) |
-| `InventoryItem` | `src/entities/inventory/model/types.ts` | 매장 하나가 보유한 게임 하나. `(cafeId, gameId)`가 키. 보유 수량과 상태 하나(`available`·`maintenance`·`retired`) |
-| `PlaySession` | `src/entities/play/model/types.ts` | 게임 한 번 대여. `startedAt`(이용 시작), `returnedAt`(반납, 없으면 이용 중), `playerCount`, `table`. 인기 순위를 계산한다. |
-| `Reservation` | `src/entities/reservation/model/types.ts` | 예약. 이름·휴대전화·인원·방문 시각·메모, 상태 `pending`(가예약)·`confirmed`(확정)·`seated`(입장)·`cancelled`(취소)·`no_show`(노쇼), 키오스크 도착 시각 `arrivedAt` |
-| `WaitlistEntry` | `src/entities/waitlist/model/types.ts` | 현장 대기. 그날 매장별 번호(자정을 넘겨 줄에 남은 손님이 있으면 이어서 매김), 이름·휴대전화·인원, 상태 `waiting`·`called`·`seated`·`left`(이탈) |
-| `User` | `src/entities/user/model/roles.ts` | `admin` 또는 `staff`. 스태프는 `cafeId`로 소속 매장을 가진다. `active: false`는 퇴사. 로그인 계정이며 비밀번호는 bcrypt 해시로 `users.password_hash`에 둔다. |
-| `AuditEntry` | `src/entities/audit/model/types.ts` | 관리 작업 한 건. 시각·직원(그때 이름)·작업·대상 이름·매장·내용. 추가만 하고 고치거나 지우지 않는다. |
+| 모델            | 위치                                      | 설명                                                                                                                                                               |
+| --------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BoardGame`     | `src/entities/game/model/types.ts`        | 본사 공통 카탈로그. 이름·영문명·이미지·유형(여러 개)·인원·플레이 시간·난이도. 매장 정보는 없다.                                                                    |
+| `Cafe`          | `src/entities/cafe/model/types.ts`        | 프랜차이즈 매장 (시드는 가상의 5개 매장). 상태는 `open`(운영 중)·`closed`(폐점)                                                                                    |
+| `InventoryItem` | `src/entities/inventory/model/types.ts`   | 매장 하나가 보유한 게임 하나. `(cafeId, gameId)`가 키. 보유 수량과 상태 하나(`available`·`maintenance`·`retired`)                                                  |
+| `PlaySession`   | `src/entities/play/model/types.ts`        | 게임 한 번 대여. `startedAt`(이용 시작), `returnedAt`(반납, 없으면 이용 중), `playerCount`, `table`. 인기 순위를 계산한다.                                         |
+| `Reservation`   | `src/entities/reservation/model/types.ts` | 예약. 이름·휴대전화·인원·방문 시각·메모, 상태 `pending`(가예약)·`confirmed`(확정)·`seated`(입장)·`cancelled`(취소)·`no_show`(노쇼), 키오스크 도착 시각 `arrivedAt` |
+| `WaitlistEntry` | `src/entities/waitlist/model/types.ts`    | 현장 대기. 그날 매장별 번호(자정을 넘겨 줄에 남은 손님이 있으면 이어서 매김), 이름·휴대전화·인원, 상태 `waiting`·`called`·`seated`·`left`(이탈)                    |
+| `User`          | `src/entities/user/model/roles.ts`        | `admin` 또는 `staff`. 스태프는 `cafeId`로 소속 매장을 가진다. `active: false`는 퇴사. 로그인 계정이며 비밀번호는 bcrypt 해시로 `users.password_hash`에 둔다.       |
+| `AuditEntry`    | `src/entities/audit/model/types.ts`       | 관리 작업 한 건. 시각·직원(그때 이름)·작업·대상 이름·매장·내용. 추가만 하고 고치거나 지우지 않는다.                                                                |
 
 정해 둔 것:
 
@@ -78,13 +78,13 @@ Cafe (매장) ──< InventoryItem (매장 재고) >── BoardGame (카탈로
 
 `src/entities/user/model/permissions.ts`에 모여 있습니다.
 
-| 규칙 | 함수 |
-|---|---|
-| 카탈로그 등록·수정은 관리자만 | `canManageCatalog` |
-| 재고·이용 기록은 관리자는 모든 매장, 스태프는 소속 매장만 | `canManageInventory`, `canRecordPlays` |
-| 매장·직원 관리는 관리자만 | `canManageOrganization` |
-| 화면에 보여줄 매장: 운영 중인 매장 중에서, 스태프는 요청과 관계없이 소속 매장, 관리자는 요청한 매장(잘못되면 첫 매장) | `resolveCafe`, `visibleCafes` |
-| 페이지 단위 역할 제한 (`/cafes`, `/staff`, `/audit`) | `requireRole` (`server/auth/guard.ts`, 권한 없으면 `forbidden()` → 403) |
+| 규칙                                                                                                                  | 함수                                                                    |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 카탈로그 등록·수정은 관리자만                                                                                         | `canManageCatalog`                                                      |
+| 재고·이용 기록은 관리자는 모든 매장, 스태프는 소속 매장만                                                             | `canManageInventory`, `canRecordPlays`                                  |
+| 매장·직원 관리는 관리자만                                                                                             | `canManageOrganization`                                                 |
+| 화면에 보여줄 매장: 운영 중인 매장 중에서, 스태프는 요청과 관계없이 소속 매장, 관리자는 요청한 매장(잘못되면 첫 매장) | `resolveCafe`, `visibleCafes`                                           |
+| 페이지 단위 역할 제한 (`/cafes`, `/staff`, `/audit`)                                                                  | `requireRole` (`server/auth/guard.ts`, 권한 없으면 `forbidden()` → 403) |
 
 화면에서 버튼을 숨기는 것은 편의일 뿐입니다. **모든 서버 액션은 시작할 때 `getCurrentUser()`로 권한을 다시 확인합니다.** 새 액션을 만들 때도 같은 규칙을 지키세요.
 

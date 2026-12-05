@@ -4,7 +4,12 @@ import { formatDateTime, formatMinutes, formatMonthDay, formatShortDate, formatT
 
 // 바꾸기 전 표시(Intl, 한국 시간)와 같은지 비교한다.
 const before = {
-  time: new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Seoul" }),
+  time: new Intl.DateTimeFormat("ko-KR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "Asia/Seoul",
+  }),
   dateTime: new Intl.DateTimeFormat("ko-KR", {
     month: "short",
     day: "numeric",

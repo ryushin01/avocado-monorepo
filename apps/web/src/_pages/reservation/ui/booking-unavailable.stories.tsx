@@ -8,7 +8,13 @@ const meta = {
   args: { reason: "off" },
   argTypes: { reason: { control: "select", options: ["off", "unreachable", "rejected"] } },
   parameters: { layout: "padded" },
-  decorators: [(Story) => <div className="rounded-lg bg-card p-6 text-card-foreground"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="rounded-lg bg-card p-6 text-card-foreground">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof BookingUnavailable>;
 
 export default meta;

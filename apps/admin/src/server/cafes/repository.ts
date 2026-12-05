@@ -54,10 +54,7 @@ export function createCafeRepository(db: Database): CafeRepository {
       const [list, gameCounts, staffCounts, inUseCounts] = await Promise.all([
         this.list(),
         countBy(
-          db
-            .select({ cafeId: inventoryItems.cafeId, n: count() })
-            .from(inventoryItems)
-            .groupBy(inventoryItems.cafeId),
+          db.select({ cafeId: inventoryItems.cafeId, n: count() }).from(inventoryItems).groupBy(inventoryItems.cafeId),
         ),
         countBy(
           db

@@ -21,7 +21,9 @@ const tables = Object.values(schema as Record<string, unknown>).filter(
 /** 표의 모든 줄을 기본 키 순서로 읽는다. 두 DB를 같은 순서로 비교하기 위해서다. */
 async function rowsOf(db: Database, table: PgTable) {
   const name = getTableName(table);
-  const { rows } = (await db.execute(sql.raw(`select * from "${name}" order by 1, 2`))) as unknown as { rows: unknown[] };
+  const { rows } = (await db.execute(sql.raw(`select * from "${name}" order by 1, 2`))) as unknown as {
+    rows: unknown[];
+  };
   return rows;
 }
 
@@ -48,7 +50,7 @@ describe("백업과 복원(pg_dump)", () => {
     // 운영 PostgreSQL에서 pg_dump CLI로 만드는 것과 같은 형식(일반 SQL)이다.
     const client = (source as unknown as { $client: PGlite }).$client;
     const dump = await (await pgDump({ pg: client, args: ["--no-owner", "--no-privileges"] })).text();
-    expect(dump).toContain('CREATE TABLE public.reservations');
+    expect(dump).toContain("CREATE TABLE public.reservations");
 
     const dir = mkdtempSync(path.join(tmpdir(), "avocado-restore-"));
     dirs.push(dir);
@@ -59,7 +61,9 @@ describe("백업과 복원(pg_dump)", () => {
     const restored = await openPglite(dir);
 
     const journal = JSON.parse(readFileSync("src/db/migrations/meta/_journal.json", "utf8")) as { entries: unknown[] };
-    const { rows: applied } = (await restored.execute(sql`select count(*)::int as n from drizzle.__drizzle_migrations`)) as unknown as {
+    const { rows: applied } = (await restored.execute(
+      sql`select count(*)::int as n from drizzle.__drizzle_migrations`,
+    )) as unknown as {
       rows: { n: number }[];
     };
     expect(applied[0].n).toBe(journal.entries.length);
@@ -71,11 +75,16 @@ describe("백업과 복원(pg_dump)", () => {
         rows: await rowsOf(source, table),
       });
     }
-    expect(await restored.select().from(schema.reservations).where(sql`id = ${reservation.id}`)).toMatchObject([
-      { status: "cancelled", version: cancelled.version },
-    ]);
+    expect(
+      await restored
+        .select()
+        .from(schema.reservations)
+        .where(sql`id = ${reservation.id}`),
+    ).toMatchObject([{ status: "cancelled", version: cancelled.version }]);
     // 시퀀스 위치도 옮겨져, 복원한 DB에서 새로 받는 버전이 백업 전에 쓴 값과 겹치지 않는다.
-    const { rows: maxBefore } = (await source.execute(sql`select max(version)::int as v from reservations`)) as unknown as {
+    const { rows: maxBefore } = (await source.execute(
+      sql`select max(version)::int as v from reservations`,
+    )) as unknown as {
       rows: { v: number }[];
     };
     const [open] = await restored

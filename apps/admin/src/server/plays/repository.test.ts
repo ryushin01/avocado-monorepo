@@ -24,12 +24,7 @@ const game = (id: string, name: string): New<BoardGame> => ({
   createdAt: "2026-10-01T00:00:00.000Z",
 });
 let seq = 0;
-const play = (
-  cafeId: string,
-  gameId: string,
-  startedAt: string,
-  patch: Partial<PlaySession> = {},
-): PlaySession => ({
+const play = (cafeId: string, gameId: string, startedAt: string, patch: Partial<PlaySession> = {}): PlaySession => ({
   id: `p${++seq}`,
   cafeId,
   gameId,
@@ -107,11 +102,7 @@ describe("createSeedPlays", () => {
     const db = createSeedData({ users: [], reservations: [], waitlist: [] }, now);
     expect(createSeedPlays(db.cafes, db.games, db.inventory, now)).toEqual(db.plays);
 
-    const usable = new Set(
-      db.inventory
-        .filter((i) => i.status !== "retired")
-        .map((i) => `${i.cafeId}:${i.gameId}`),
-    );
+    const usable = new Set(db.inventory.filter((i) => i.status !== "retired").map((i) => `${i.cafeId}:${i.gameId}`));
     const oldest = new Date(now.getTime() - 61 * 86_400_000).toISOString();
     const games = new Map(db.games.map((g) => [g.id, g]));
     for (const p of db.plays) {
@@ -260,11 +251,19 @@ describe("PlayRepository: 대여·반납", () => {
   it("지난 기록은 DB에서 거르고 나눠 읽고, 영문 이름은 대소문자를 무시하며 %·_는 글자로 찾는다", async () => {
     const { db, repo } = await rentalSetup();
     await db.update(games).set({ englishName: "Azul" }).where(eq(games.id, "g2"));
-    await db.insert(playSessions).values(
-      Array.from({ length: 25 }, (_, i) =>
-        fromPlay(play("a", i % 5 === 0 ? "g2" : "g1", new Date(Date.parse("2026-11-01T00:00:00.000Z") + i * 3_600_000).toISOString())),
-      ),
-    );
+    await db
+      .insert(playSessions)
+      .values(
+        Array.from({ length: 25 }, (_, i) =>
+          fromPlay(
+            play(
+              "a",
+              i % 5 === 0 ? "g2" : "g1",
+              new Date(Date.parse("2026-11-01T00:00:00.000Z") + i * 3_600_000).toISOString(),
+            ),
+          ),
+        ),
+      );
     const page2 = await repo.listHistory("a", {}, { offset: 20, limit: 20 });
     expect(page2.total).toBe(25);
     expect(page2.items).toHaveLength(5);
@@ -273,14 +272,19 @@ describe("PlayRepository: 대여·반납", () => {
     expect(Date.parse(page1.items[19].startedAt)).toBeGreaterThan(Date.parse(page2.items[0].startedAt));
 
     expect((await repo.listHistory("a", { q: "AZUL" })).total).toBe(5);
-    expect((await repo.listHistory("a", { q: "zu" }, { offset: 0, limit: 2 })).items.map((p) => p.game.name)).toEqual(["아줄", "아줄"]);
+    expect((await repo.listHistory("a", { q: "zu" }, { offset: 0, limit: 2 })).items.map((p) => p.game.name)).toEqual([
+      "아줄",
+      "아줄",
+    ]);
     expect((await repo.listHistory("a", { q: "%" })).total).toBe(0);
     expect((await repo.listHistory("a", { q: "_" })).total).toBe(0);
   });
 
   it("인기 순위는 이용 중인 기록도 시작 시각으로 센다", async () => {
     const { db, repo } = await rentalSetup();
-    await db.insert(playSessions).values(fromPlay(play("a", "g2", "2026-11-02T06:00:00.000Z", { returnedAt: undefined })));
+    await db
+      .insert(playSessions)
+      .values(fromPlay(play("a", "g2", "2026-11-02T06:00:00.000Z", { returnedAt: undefined })));
     expect((await repo.ranking(["a"], range)).map((r) => r.game.id)).toEqual(["g2"]);
   });
 });

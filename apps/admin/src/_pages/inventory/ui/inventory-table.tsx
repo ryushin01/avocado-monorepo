@@ -1,19 +1,7 @@
-import {
-  formatPlayTime,
-  formatPlayers,
-  GameCategoryBadges,
-  GameNameCell,
-} from "@/entities/game";
+import { formatPlayTime, formatPlayers, GameCategoryBadges, GameNameCell } from "@/entities/game";
 import { InventoryRowActions } from "./inventory-row-actions";
 import { InUseBadge, InventoryStatusBadge } from "@/entities/inventory";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import { formatUpdatedAt } from "@/shared/lib/format";
 import type { InventoryEntry } from "@/entities/inventory";
 
@@ -44,15 +32,9 @@ export function InventoryTable({ entries }: { entries: InventoryEntry[] }) {
               <TableCell>
                 <GameCategoryBadges game={entry.game} />
               </TableCell>
-              <TableCell className="whitespace-nowrap">
-                {formatPlayers(entry.game)}
-              </TableCell>
-              <TableCell className="whitespace-nowrap">
-                {formatPlayTime(entry.game)}
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {entry.quantity}
-              </TableCell>
+              <TableCell className="whitespace-nowrap">{formatPlayers(entry.game)}</TableCell>
+              <TableCell className="whitespace-nowrap">{formatPlayTime(entry.game)}</TableCell>
+              <TableCell className="text-right tabular-nums">{entry.quantity}</TableCell>
               <TableCell>
                 <div className="flex flex-wrap gap-1">
                   <InventoryStatusBadge status={entry.status} />

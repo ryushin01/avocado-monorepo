@@ -10,9 +10,7 @@ export function describeInventoryChange(before: Snapshot | null | undefined, aft
     changes.push(`수량 ${before.quantity}개 → ${after.quantity}개`);
   }
   if (before.status !== after.status) {
-    changes.push(
-      `상태 ${INVENTORY_STATUS_LABELS[before.status]} → ${INVENTORY_STATUS_LABELS[after.status]}`,
-    );
+    changes.push(`상태 ${INVENTORY_STATUS_LABELS[before.status]} → ${INVENTORY_STATUS_LABELS[after.status]}`);
   }
   return changes.length > 0 ? changes.join(", ") : undefined;
 }

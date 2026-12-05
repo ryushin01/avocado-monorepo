@@ -1,4 +1,1 @@
-export {
-  default as LoginPage,
-  metadata,
-} from "./ui/login-page";
+export { default as LoginPage, metadata } from "./ui/login-page";

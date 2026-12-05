@@ -1,25 +1,12 @@
 import Link from "next/link";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 import type { CafeInventoryStats } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
 import type { PlayUsageSummary } from "@/entities/play";
 
 /** 관리자용: 매장별 재고·이용 현황 */
-export function CafeSummaryTable({
-  cafes,
-  usage,
-}: {
-  cafes: CafeInventoryStats[];
-  usage: PlayUsageSummary["cafes"];
-}) {
+export function CafeSummaryTable({ cafes, usage }: { cafes: CafeInventoryStats[]; usage: PlayUsageSummary["cafes"] }) {
   const usageOf = new Map(usage.map((u) => [u.cafeId, u]));
   return (
     <Table label="매장별 현황">
@@ -47,16 +34,10 @@ export function CafeSummaryTable({
                 >
                   {cafe.name}
                 </Link>
-                <span className="ml-1.5 text-xs text-muted-foreground">
-                  {cafe.region}
-                </span>
+                <span className="ml-1.5 text-xs text-muted-foreground">{cafe.region}</span>
               </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {stats.gameCount}종
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {stats.boxCount}개
-              </TableCell>
+              <TableCell className="text-right tabular-nums">{stats.gameCount}종</TableCell>
+              <TableCell className="text-right tabular-nums">{stats.boxCount}개</TableCell>
               <TableCell className="text-right tabular-nums">
                 {stats.maintenanceCount > 0 ? (
                   <Link
@@ -72,14 +53,9 @@ export function CafeSummaryTable({
                   <span className="text-muted-foreground">0종</span>
                 )}
               </TableCell>
-              <TableCell className="text-right tabular-nums text-muted-foreground">
-                {stats.retiredCount}종
-              </TableCell>
+              <TableCell className="text-right tabular-nums text-muted-foreground">{stats.retiredCount}종</TableCell>
               <TableCell className="text-right tabular-nums">
-                <Link
-                  href={buildListHref("/plays", { cafe: cafe.id })}
-                  className="underline-offset-4 hover:underline"
-                >
+                <Link href={buildListHref("/plays", { cafe: cafe.id })} className="underline-offset-4 hover:underline">
                   {plays.inUse}건
                 </Link>
               </TableCell>

@@ -7,7 +7,6 @@ import { cafes, users } from "@/db/schema";
 import { nextVersion } from "@/db/version";
 import type { User, UserInput } from "@/entities/user";
 
-
 /**
  * - duplicate-email: 다른 직원이 이미 쓰는 이메일
  * - cafe-unavailable: 없거나 폐점한 매장에 스태프를 배정함
@@ -15,13 +14,7 @@ import type { User, UserInput } from "@/entities/user";
  * - last-admin: 재직 중인 마지막 관리자를 없앰
  * - changed: 수정 폼을 연 뒤 다른 관리자가 먼저 고치거나 퇴사·복직 처리함
  */
-export type UserSaveError =
-  | "not-found"
-  | "duplicate-email"
-  | "cafe-unavailable"
-  | "self"
-  | "last-admin"
-  | "changed";
+export type UserSaveError = "not-found" | "duplicate-email" | "cafe-unavailable" | "self" | "last-admin" | "changed";
 
 /** 백엔드를 바꾸면 이 인터페이스의 구현만 교체한다. */
 export interface UserRepository {
@@ -66,8 +59,12 @@ export function createUserRepository(db: Database): UserRepository {
     ).length > 0;
   const openCafe = async (q: Database, cafeId?: string) =>
     Boolean(cafeId) &&
-    (await q.select({ id: cafes.id }).from(cafes).where(and(eq(cafes.id, cafeId!), eq(cafes.status, "open"))))
-      .length > 0;
+    (
+      await q
+        .select({ id: cafes.id })
+        .from(cafes)
+        .where(and(eq(cafes.id, cafeId!), eq(cafes.status, "open")))
+    ).length > 0;
   /**
    * 고칠 직원과 재직 중인 관리자 줄을 한 번에 id 순서로 잠근다. 직원을 고치는 트랜잭션은 모두 이것부터 해서,
    * 두 관리자가 동시에 서로를 퇴사·강등해도 둘 다 "다른 관리자가 있다"고 보고 관리자가 0명이 되지 않게 한다.
@@ -109,7 +106,6 @@ export function createUserRepository(db: Database): UserRepository {
     return null;
   }
 
-
   /**
    * 관리자가 정해 준 비밀번호(등록·재설정)는 임시로 보고, 다음 로그인 때 본인이 바꾸게 한다.
    * 자기 비밀번호를 직원 관리에서 바꾼 경우는 임시가 아니다.
@@ -147,7 +143,10 @@ export function createUserRepository(db: Database): UserRepository {
       const error = await check(db, undefined, user, []);
       if (error) return error;
       // 버전은 DB가 시퀀스에서 정한다.
-      const [row] = await db.insert(users).values({ id: user.id, ...save(user, passwordHash) }).returning();
+      const [row] = await db
+        .insert(users)
+        .values({ id: user.id, ...save(user, passwordHash) })
+        .returning();
       return toUser(row);
     },
 

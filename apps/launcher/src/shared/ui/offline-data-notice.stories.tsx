@@ -5,7 +5,13 @@ import { OfflineDataNotice } from "./offline-data-notice";
 const meta = {
   title: "키오스크/OfflineDataNotice",
   component: OfflineDataNotice,
-  decorators: [(Story) => <div className="w-[40rem]"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-[40rem]">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof OfflineDataNotice>;
 
 export default meta;

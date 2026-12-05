@@ -5,20 +5,9 @@ import { z } from "zod";
 
 import { getCurrentUser } from "@/server/auth/current-user";
 import { canRecordPlays } from "@/entities/user";
-import {
-  formDataToObject,
-  formError,
-  type ActionResult,
-  type FormState,
-} from "@/shared/lib/form";
+import { formDataToObject, formError, type ActionResult, type FormState } from "@/shared/lib/form";
 import type { ListResult } from "@/shared/lib/list";
-import {
-  cancelPlay,
-  listPlayHistory,
-  listRentableGames,
-  returnPlay,
-  startPlay,
-} from "@/server/plays/data";
+import { cancelPlay, listPlayHistory, listRentableGames, returnPlay, startPlay } from "@/server/plays/data";
 import { playHistoryFilterSchema, playStartSchema } from "@/entities/play/index.server";
 import { minutesBetween } from "@/shared/lib/kst-time";
 import type { PlayEntry, PlayHistoryFilter, RentableGame } from "@/entities/play";
@@ -38,11 +27,7 @@ function revalidate() {
   revalidatePath("/"); // 인기 순위
 }
 
-export async function startPlayAction(
-  cafeId: string,
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
+export async function startPlayAction(cafeId: string, _prev: FormState, formData: FormData): Promise<FormState> {
   const values = formDataToObject(formData);
   if (!(await hasAccess(cafeId))) return formError(values, FORBIDDEN);
 
@@ -72,11 +57,7 @@ export async function returnPlayAction(cafeId: string, id: string): Promise<Acti
   };
 }
 
-export async function cancelPlayAction(
-  cafeId: string,
-  id: string,
-  gameName: string,
-): Promise<ActionResult> {
+export async function cancelPlayAction(cafeId: string, id: string, gameName: string): Promise<ActionResult> {
   if (!(await hasAccess(cafeId))) return { ok: false, message: FORBIDDEN };
   if (!(await cancelPlay(cafeId, id))) return { ok: false, message: NOT_FOUND };
   revalidate();
@@ -102,9 +83,5 @@ export async function fetchPlayHistoryAction(
   limit: number,
 ): Promise<ListResult<PlayEntry>> {
   if (!(await hasAccess(cafeId))) return { items: [], total: 0 };
-  return listPlayHistory(
-    cafeId,
-    playHistoryFilterSchema.parse(filter),
-    rangeSchema.parse({ offset, limit }),
-  );
+  return listPlayHistory(cafeId, playHistoryFilterSchema.parse(filter), rangeSchema.parse({ offset, limit }));
 }

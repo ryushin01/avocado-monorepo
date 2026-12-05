@@ -5,12 +5,7 @@ vi.mock("server-only", () => ({}));
 import { createTestDb } from "@/db/testing";
 
 import { checkKioskAccess } from "./auth";
-import {
-  createKioskDeviceRepository,
-  devKioskToken,
-  hashKioskToken,
-  type KioskVerifyResult,
-} from "./devices";
+import { createKioskDeviceRepository, devKioskToken, hashKioskToken, type KioskVerifyResult } from "./devices";
 
 const now = new Date("2026-11-05T06:00:00.000Z");
 const light = { plays: [], reservations: [], waitlist: [], users: [] };
@@ -44,7 +39,10 @@ describe("KioskDeviceRepository", () => {
 
     expect(
       await createKioskDeviceRepository(
-        await createTestDb({ ...light, cafes: [{ id: "z", name: "z", region: "", openedAt: "2024-01-01", status: "closed" }] }, now),
+        await createTestDb(
+          { ...light, cafes: [{ id: "z", name: "z", region: "", openedAt: "2024-01-01", status: "closed" }] },
+          now,
+        ),
       ).issue("z", "x", now),
     ).toBe("closed-cafe");
   });

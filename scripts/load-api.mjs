@@ -17,7 +17,10 @@ if (!["localhost", "127.0.0.1"].includes(url.hostname)) {
 const kiosk = { authorization: "Bearer kio_dev_c_gangnam" };
 // preview 스크립트의 로컬 전용 예약 API 토큰
 // 방문자 키마다 분당 60번 제한이 있으므로 요청마다 다른 키를 써서 제한(429) 대신 실제 처리 시간을 잰다.
-const booking = { authorization: "Bearer local-preview-booking", "x-booking-client": () => `load-${Math.random().toString(36).slice(2)}` };
+const booking = {
+  authorization: "Bearer local-preview-booking",
+  "x-booking-client": () => `load-${Math.random().toString(36).slice(2)}`,
+};
 const date = new Date(Date.now() + 9 * 3_600_000 + 3 * 86_400_000).toISOString().slice(0, 10);
 const targets = [
   ["키오스크 보유 게임", "/api/kiosk/cafes/c_gangnam/games", kiosk],
@@ -36,7 +39,9 @@ async function measure(path, headers) {
     while (Date.now() < end) {
       const start = performance.now();
       try {
-        const resolved = Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, typeof v === "function" ? v() : v]));
+        const resolved = Object.fromEntries(
+          Object.entries(headers).map(([k, v]) => [k, typeof v === "function" ? v() : v]),
+        );
         const res = await fetch(new URL(path, base), { headers: resolved });
         await res.arrayBuffer();
         statuses.set(res.status, (statuses.get(res.status) ?? 0) + 1);

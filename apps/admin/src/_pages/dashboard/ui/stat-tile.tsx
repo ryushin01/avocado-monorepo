@@ -1,14 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@avocado/ui/components/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@avocado/ui/components/card";
 
 import { formatNumber } from "@/shared/lib/format";
-
 
 /** 숫자 하나를 크게 보여주는 요약 칸. 레퍼런스의 결과 칸처럼 잉크 띠(고정폭 라벨) 아래에 큰 숫자를 둔다. */
 export function StatTile({
@@ -33,9 +27,7 @@ export function StatTile({
         </CardDescription>
         <CardTitle className="px-(--card-spacing) text-[2.25rem] leading-none font-bold tracking-[-0.03em] tabular-nums">
           {formatNumber(value)}
-          <span className="ml-1 font-mono text-sm font-normal tracking-normal text-muted-foreground">
-            {unit}
-          </span>
+          <span className="ml-1 font-mono text-sm font-normal tracking-normal text-muted-foreground">{unit}</span>
         </CardTitle>
         {hint && <p className="px-(--card-spacing) text-xs text-muted-foreground">{hint}</p>}
       </CardHeader>

@@ -3,11 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createTestDb } from "@/db/testing";
 import { loginAttempts } from "@/db/schema";
 
-import {
-  createLoginAttemptRepository,
-  LOCK_MINUTES,
-  MAX_FAILURES,
-} from "./login-attempts";
+import { createLoginAttemptRepository, LOCK_MINUTES, MAX_FAILURES } from "./login-attempts";
 
 const t0 = new Date("2026-11-05T06:00:00.000Z");
 const later = (minutes: number) => new Date(t0.getTime() + minutes * 60_000);

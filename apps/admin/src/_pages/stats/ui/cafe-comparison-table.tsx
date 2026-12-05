@@ -1,13 +1,6 @@
 import Link from "next/link";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@avocado/ui/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@avocado/ui/components/table";
 
 import { buildListHref } from "@/shared/lib/list";
 import type { CafeStats } from "@/entities/stat";

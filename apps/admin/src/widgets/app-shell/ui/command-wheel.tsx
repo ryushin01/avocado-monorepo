@@ -14,13 +14,7 @@ import {
 } from "react";
 
 import { Button } from "@avocado/ui/components/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@avocado/ui/components/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@avocado/ui/components/dialog";
 import { useSidebar } from "@avocado/ui/components/sidebar";
 import { cn } from "@avocado/ui/lib/utils";
 
@@ -91,11 +85,25 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
     main?.querySelectorAll<HTMLElement>("[data-wheel-action]").forEach((element, index) => {
       const label = element.getAttribute("aria-label") ?? element.textContent?.trim();
       if (!label) return;
-      page.push({ id: `page:${index}`, label, group: "page", icon: Plus, movesFocus: true, run: () => element.click() });
+      page.push({
+        id: `page:${index}`,
+        label,
+        group: "page",
+        icon: Plus,
+        movesFocus: true,
+        run: () => element.click(),
+      });
     });
     const search = main?.querySelector<HTMLInputElement>('input[type="search"]');
     if (search) {
-      page.push({ id: "page:search", label: "검색", group: "page", icon: Search, movesFocus: true, run: () => search.focus() });
+      page.push({
+        id: "page:search",
+        label: "검색",
+        group: "page",
+        icon: Search,
+        movesFocus: true,
+        run: () => search.focus(),
+      });
     }
     page.push({ id: "page:refresh", label: "새로 고침", group: "page", icon: RotateCw, run: () => router.refresh() });
 
@@ -122,7 +130,12 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
     if (next) {
       const list = buildItems();
       setItems(list);
-      setActive(Math.max(0, list.findIndex((item) => item.current)));
+      setActive(
+        Math.max(
+          0,
+          list.findIndex((item) => item.current),
+        ),
+      );
       wheelRest.current = 0;
       pending.current = null;
     }
@@ -169,7 +182,8 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
 
   // 휠이 열린 동안 어디서 떼든 받는다: 항목 위면 실행, 휠 버튼에서 끌어온 게 아니고 원 밖이면 닫는다.
   function itemIndexAt(target: EventTarget | null) {
-    const index = target instanceof Element ? target.closest<HTMLElement>("[data-wheel-index]")?.dataset.wheelIndex : undefined;
+    const index =
+      target instanceof Element ? target.closest<HTMLElement>("[data-wheel-index]")?.dataset.wheelIndex : undefined;
     return index === undefined ? -1 : Number(index);
   }
 
@@ -263,7 +277,11 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
         style={{ width: SIZE, height: SIZE }}
         className="flex items-center justify-center rounded-full p-0"
       >
-        <div aria-hidden className="absolute rounded-full border border-dashed border-border" style={{ inset: SIZE / 2 - RADIUS }} />
+        <div
+          aria-hidden
+          className="absolute rounded-full border border-dashed border-border"
+          style={{ inset: SIZE / 2 - RADIUS }}
+        />
         {/* 항목 목록은 원 전체에 겹쳐 두어, 가운데 글 상자가 정확히 원 중심에 오게 한다. */}
         <ul aria-label="휠 메뉴 항목" className="absolute inset-0">
           {items.map((item, index) => {
@@ -313,9 +331,7 @@ export function CommandWheel({ navItems }: { navItems: NavItem[] }) {
           <p aria-hidden className="text-base leading-tight font-semibold break-keep">
             {activeItem?.label}
           </p>
-          <DialogDescription className="mt-1 text-xs leading-snug break-keep">
-            항목 위에서 떼면 실행
-          </DialogDescription>
+          <DialogDescription className="mt-1 text-xs leading-snug break-keep">항목 위에서 떼면 실행</DialogDescription>
           <DialogClose render={<Button variant="ghost" size="sm" className="mt-1" />}>닫기</DialogClose>
         </div>
       </DialogContent>

@@ -35,13 +35,20 @@ const TYPES: Record<string, string> = {
 let server: Server;
 let base = "";
 
-test.use({ storageState: { cookies: [], origins: [] }, viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" });
+test.use({
+  storageState: { cookies: [], origins: [] },
+  viewport: { width: 1024, height: 768 },
+  reducedMotion: "reduce",
+});
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {
   test.skip(stories.length === 0, "storybook-static이 없습니다. pnpm build-storybook을 먼저 실행하세요.");
   server = createServer((req, res) => {
-    const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)).replace(/^(\.\.[/\\])+/, "");
+    const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)).replace(
+      /^(\.\.[/\\])+/,
+      "",
+    );
     const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
     if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404).end();

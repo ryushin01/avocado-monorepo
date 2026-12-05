@@ -7,7 +7,13 @@ import { NativeSelect, NativeSelectOption } from "./native-select";
 const meta = {
   title: "부품/NativeSelect",
   component: NativeSelect,
-  decorators: [(Story) => <div className="w-64"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-64">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof NativeSelect>;
 
 export default meta;

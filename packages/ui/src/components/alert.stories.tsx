@@ -6,7 +6,13 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
 const meta = {
   title: "부품/Alert",
   component: Alert,
-  decorators: [(Story) => <div className="w-96"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="w-96">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Alert>;
 
 export default meta;

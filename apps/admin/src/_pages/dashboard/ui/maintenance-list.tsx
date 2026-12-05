@@ -3,21 +3,8 @@ import Link from "next/link";
 
 import { GameThumbnail } from "@/entities/game";
 import { formatUpdatedAt } from "@/shared/lib/format";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@avocado/ui/components/empty";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@avocado/ui/components/item";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@avocado/ui/components/empty";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import type { InventorySummary } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
 
@@ -48,28 +35,28 @@ export function MaintenanceList({
       {/* 항목이 링크라 역할을 바꾸지 않고 목록 항목으로 감싼다(ItemGroup은 role=list). */}
       {entries.map((entry) => (
         <div key={`${entry.cafeId}:${entry.gameId}`} role="listitem">
-        <Item
-          size="sm"
-          render={
-            <Link
-              href={buildListHref("/inventory", {
-                cafe: entry.cafeId,
-                q: entry.game.name,
-              })}
-            />
-          }
-        >
-          <ItemMedia>
-            <GameThumbnail game={entry.game} className="size-8" />
-          </ItemMedia>
-          <ItemContent className="min-w-0">
-            <ItemTitle className="truncate">{entry.game.name}</ItemTitle>
-            <ItemDescription>
-              {showCafe && `${entry.cafe.name} · `}
-              {formatUpdatedAt(entry.updatedAt)} 변경
-            </ItemDescription>
-          </ItemContent>
-        </Item>
+          <Item
+            size="sm"
+            render={
+              <Link
+                href={buildListHref("/inventory", {
+                  cafe: entry.cafeId,
+                  q: entry.game.name,
+                })}
+              />
+            }
+          >
+            <ItemMedia>
+              <GameThumbnail game={entry.game} className="size-8" />
+            </ItemMedia>
+            <ItemContent className="min-w-0">
+              <ItemTitle className="truncate">{entry.game.name}</ItemTitle>
+              <ItemDescription>
+                {showCafe && `${entry.cafe.name} · `}
+                {formatUpdatedAt(entry.updatedAt)} 변경
+              </ItemDescription>
+            </ItemContent>
+          </Item>
         </div>
       ))}
     </ItemGroup>

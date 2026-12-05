@@ -8,12 +8,8 @@ describe("sortGames", () => {
     const before = CATALOG_GAMES.map((g) => g.bggId);
     const recent = sortGames(CATALOG_GAMES, "recent");
     expect(recent[0].yearReleased).toBe(Math.max(...CATALOG_GAMES.map((g) => g.yearReleased)));
-    expect(sortGames(CATALOG_GAMES, "rating")[0].rating).toBe(
-      Math.max(...CATALOG_GAMES.map((g) => g.rating)),
-    );
-    expect(sortGames(CATALOG_GAMES, "weight").at(-1)!.weight).toBe(
-      Math.min(...CATALOG_GAMES.map((g) => g.weight)),
-    );
+    expect(sortGames(CATALOG_GAMES, "rating")[0].rating).toBe(Math.max(...CATALOG_GAMES.map((g) => g.rating)));
+    expect(sortGames(CATALOG_GAMES, "weight").at(-1)!.weight).toBe(Math.min(...CATALOG_GAMES.map((g) => g.weight)));
     expect(CATALOG_GAMES.map((g) => g.bggId)).toEqual(before);
   });
 

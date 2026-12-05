@@ -11,7 +11,7 @@ function SkipLink() {
     >
       본문 바로가기
     </a>
-  )
+  );
 }
 
-export { SkipLink }
+export { SkipLink };

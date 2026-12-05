@@ -3,49 +3,25 @@
   "ui": "stream",
   "tasks": {
     "build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "env": [
-        "SITE_URL",
-        "VERCEL_PROJECT_PRODUCTION_URL"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!**/*.test.ts",
-        "!**/*.test.tsx",
-        "!e2e/**"
-      ],
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**",
-        "public/images/games/**",
-        "public/images/game-placeholder.png"
-      ]
+      "dependsOn": ["^build"],
+      "env": ["SITE_URL", "VERCEL_PROJECT_PRODUCTION_URL"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.ts", "!**/*.test.tsx", "!e2e/**"],
+      "outputs": [".next/**", "!.next/cache/**", "public/images/games/**", "public/images/game-placeholder.png"]
     },
     "typecheck": {
-      "dependsOn": [
-        "^typecheck"
-      ]
+      "dependsOn": ["^typecheck"]
     },
     "lint": {},
     "test": {},
     "test:coverage": {
-      "outputs": [
-        "coverage/**"
-      ]
+      "outputs": ["coverage/**"]
     },
     "e2e": {
       "cache": false,
-      "passThroughEnv": [
-        "CI",
-        "E2E_PORT_BASE"
-      ]
+      "passThroughEnv": ["CI", "E2E_PORT_BASE"]
     },
     "preview": {
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "cache": false,
       "persistent": true
     },

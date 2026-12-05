@@ -28,9 +28,7 @@ export default function GamesPage({ searchParams }: PageProps<"/games">) {
   );
 }
 
-async function GamesContent({
-  searchParams,
-}: Pick<PageProps<"/games">, "searchParams">) {
+async function GamesContent({ searchParams }: Pick<PageProps<"/games">, "searchParams">) {
   const params = await searchParams;
   const user = await getCurrentUser();
   const canEdit = canManageCatalog(user);
@@ -62,12 +60,7 @@ async function GamesContent({
           {/* 데스크톱(md 이상): 페이지 번호 */}
           <div className="hidden flex-col gap-4 md:flex">
             <CatalogTable games={current.items} canEdit={canEdit} filter={filter} />
-            <ListPagination
-              page={page}
-              pageCount={pageCount}
-              path="/games"
-              params={filter}
-            />
+            <ListPagination page={page} pageCount={pageCount} path="/games" params={filter} />
           </div>
           {/* 모바일: 무한 스크롤. 항상 첫 묶음부터 시작한다. */}
           <div className="md:hidden">

@@ -12,9 +12,7 @@ export const descriptionIdOf = (fieldId: string) => `${fieldId}-description`;
  */
 export function fieldA11y(fieldId: string, invalid: boolean, { described = false } = {}) {
   const errorId = invalid ? errorIdOf(fieldId) : undefined;
-  const describedBy = [described ? descriptionIdOf(fieldId) : undefined, errorId]
-    .filter(Boolean)
-    .join(" ");
+  const describedBy = [described ? descriptionIdOf(fieldId) : undefined, errorId].filter(Boolean).join(" ");
   return {
     "aria-invalid": invalid || undefined,
     "aria-errormessage": errorId,

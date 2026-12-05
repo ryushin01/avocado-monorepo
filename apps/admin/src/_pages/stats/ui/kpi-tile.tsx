@@ -41,7 +41,12 @@ export function KpiTile({
         <p className="flex flex-wrap items-center gap-1 px-(--card-spacing) text-xs text-muted-foreground">
           <Delta current={value} previous={previous} upIsGood={upIsGood} />
           {comparedTo} 대비
-          {previous !== null && <span className="tabular-nums">({formatNumber(previous)}{unit})</span>}
+          {previous !== null && (
+            <span className="tabular-nums">
+              ({formatNumber(previous)}
+              {unit})
+            </span>
+          )}
         </p>
       </CardHeader>
       {trend && (

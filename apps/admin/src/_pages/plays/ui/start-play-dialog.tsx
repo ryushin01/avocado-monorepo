@@ -23,26 +23,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@avocado/ui/components/dialog";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@avocado/ui/components/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@avocado/ui/components/field";
 import { Input } from "@avocado/ui/components/input";
 import { formatPlayers } from "@/entities/game";
 import type { RentableGame } from "@/entities/play";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
-export function StartPlayDialog({
-  cafeId,
-  cafeName,
-}: {
-  cafeId: string;
-  cafeName: string;
-}) {
+export function StartPlayDialog({ cafeId, cafeName }: { cafeId: string; cafeName: string }) {
   const [open, setOpen] = useState(false);
   const [games, setGames] = useState<RentableGame[] | null>(null);
   const [loading, startLoading] = useTransition();
@@ -74,8 +62,8 @@ export function StartPlayDialog({
           <DialogHeader>
             <DialogTitle>게임 이용 시작</DialogTitle>
             <DialogDescription>
-              손님이 가져가는 게임을 기록합니다. {cafeName}에서 지금 빌려줄 수 있는
-              게임(이용 가능 상태, 남은 박스 있음)만 고를 수 있습니다.
+              손님이 가져가는 게임을 기록합니다. {cafeName}에서 지금 빌려줄 수 있는 게임(이용 가능 상태, 남은 박스
+              있음)만 고를 수 있습니다.
             </DialogDescription>
           </DialogHeader>
 

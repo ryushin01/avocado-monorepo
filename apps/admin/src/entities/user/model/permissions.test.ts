@@ -2,20 +2,42 @@ import { describe, expect, it } from "vitest";
 
 import type { Cafe } from "@/entities/cafe/@x/user";
 
-import {
-  canManageCatalog,
-  canManageInventory,
-  resolveCafe,
-  visibleCafes,
-} from "./permissions";
+import { canManageCatalog, canManageInventory, resolveCafe, visibleCafes } from "./permissions";
 
 const admin = { role: "admin" as const };
 const staff = { role: "staff" as const, cafeId: "c_hongdae" };
 
 const SEED_CAFES: Cafe[] = [
-  { id: "c_gangnam", name: "강남점", region: "서울", address: "서울 강남구", phone: "02-0000-0001", openedAt: "2023-03-02", status: "open", version: 1 },
-  { id: "c_hongdae", name: "홍대점", region: "서울", address: "서울 마포구", phone: "02-0000-0002", openedAt: "2023-07-15", status: "open", version: 1 },
-  { id: "c_pangyo", name: "판교점", region: "경기", address: "경기 성남시 분당구", phone: "031-000-0003", openedAt: "2024-02-01", status: "open", version: 1 },
+  {
+    id: "c_gangnam",
+    name: "강남점",
+    region: "서울",
+    address: "서울 강남구",
+    phone: "02-0000-0001",
+    openedAt: "2023-03-02",
+    status: "open",
+    version: 1,
+  },
+  {
+    id: "c_hongdae",
+    name: "홍대점",
+    region: "서울",
+    address: "서울 마포구",
+    phone: "02-0000-0002",
+    openedAt: "2023-07-15",
+    status: "open",
+    version: 1,
+  },
+  {
+    id: "c_pangyo",
+    name: "판교점",
+    region: "경기",
+    address: "경기 성남시 분당구",
+    phone: "031-000-0003",
+    openedAt: "2024-02-01",
+    status: "open",
+    version: 1,
+  },
 ];
 
 describe("permissions", () => {
@@ -40,9 +62,7 @@ describe("permissions", () => {
   });
 
   it("폐점한 매장은 보이지 않는다 (스태프의 소속 매장이 폐점하면 볼 매장이 없다)", () => {
-    const cafes = SEED_CAFES.map((c) =>
-      c.id === "c_hongdae" ? { ...c, status: "closed" as const } : c,
-    );
+    const cafes = SEED_CAFES.map((c) => (c.id === "c_hongdae" ? { ...c, status: "closed" as const } : c));
     expect(visibleCafes(admin, cafes).map((c) => c.id)).not.toContain("c_hongdae");
     expect(resolveCafe(admin, cafes, "c_hongdae")?.id).toBe("c_gangnam");
     expect(resolveCafe(staff, cafes)).toBeNull();

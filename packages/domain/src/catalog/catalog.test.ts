@@ -5,9 +5,7 @@ import { CATALOG_GAMES, CATEGORY_INFO, catalogGamesIn, findCatalogGame, GAME_CAT
 describe("catalog", () => {
   it("avocado의 게임 110개를 순위순으로, 모두 로컬 썸네일과 함께 담는다", () => {
     expect(CATALOG_GAMES).toHaveLength(110);
-    expect(CATALOG_GAMES.map((g) => g.rank)).toEqual(
-      [...CATALOG_GAMES].map((g) => g.rank).sort((a, b) => a - b),
-    );
+    expect(CATALOG_GAMES.map((g) => g.rank)).toEqual([...CATALOG_GAMES].map((g) => g.rank).sort((a, b) => a - b));
     expect(CATALOG_GAMES.every((g) => g.thumbnailUrl === `/images/games/${g.bggId}.webp`)).toBe(true);
   });
 

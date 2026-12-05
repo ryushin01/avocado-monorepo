@@ -1,8 +1,4 @@
-export type {
-  OnlineBookingInput,
-  ReservationInput,
-  ReservationTableChoice,
-} from "./model/schema";
+export type { OnlineBookingInput, ReservationInput, ReservationTableChoice } from "./model/schema";
 export {
   ONLINE_BOOKING,
   RESERVATION_MINUTES,
@@ -25,6 +21,4 @@ export {
   type ReservationStatus,
   type Reservation,
 } from "./model/types";
-export {
-  ReservationStatusBadge,
-} from "./ui/reservation-status-badge";
+export { ReservationStatusBadge } from "./ui/reservation-status-badge";

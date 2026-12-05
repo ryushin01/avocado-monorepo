@@ -30,8 +30,7 @@ export function generateStaticParams() {
   return CATALOG_GAMES.map((g) => ({ bggId: String(g.bggId) }));
 }
 
-const gameOf = async (params: PageProps<"/game/[bggId]">["params"]) =>
-  findCatalogGame(Number((await params).bggId));
+const gameOf = async (params: PageProps<"/game/[bggId]">["params"]) => findCatalogGame(Number((await params).bggId));
 
 export async function generateMetadata({ params }: PageProps<"/game/[bggId]">): Promise<Metadata> {
   const game = await gameOf(params);
@@ -47,8 +46,7 @@ export async function generateMetadata({ params }: PageProps<"/game/[bggId]">): 
 const PANEL =
   "flex flex-col gap-10 rounded-lg border border-page bg-card px-5 py-10 text-card-foreground lg:min-h-screen lg:px-[60px] lg:py-[100px]";
 
-const range = (min: number, max: number, unit: string) =>
-  min === max ? `${min}${unit}` : `${min}–${max}${unit}`;
+const range = (min: number, max: number, unit: string) => (min === max ? `${min}${unit}` : `${min}–${max}${unit}`);
 
 const TITLE = "DETAIL";
 
@@ -123,90 +121,92 @@ async function GameContent({ params }: Pick<PageProps<"/game/[bggId]">, "params"
   ];
 
   return (
-      <article className={PANEL}>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href="/" />}>홈</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href={`/games/${mainCategory.key}`} />}>
-                {mainCategory.label}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{game.name}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+    <article className={PANEL}>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink render={<Link href="/" />}>홈</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink render={<Link href={`/games/${mainCategory.key}`} />}>{mainCategory.label}</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{game.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-        <div className="flex flex-col gap-10 lg:flex-row">
-          <div className="flex flex-col gap-4 lg:w-2/5">
-            <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-              <GameImage
-                src={game.imageUrl}
-                fallbackSrc={game.thumbnailUrl}
-                alt={`${game.name} 표지`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 30vw, 100vw"
-                skeletonClassName="inset-6 rounded-md"
-                className="object-contain p-6"
-              />
-            </div>
-            <dl className="grid grid-cols-3 rounded-lg bg-page py-5 text-center text-white">
-              <Stat icon={Trophy} label="순위" value={`${game.rank}위`} />
-              <Stat icon={Star} label="평점" value={game.rating.toFixed(1)} />
-              <Stat icon={Gauge} label="난이도" value={`${game.weight.toFixed(2)} · ${GAME_DIFFICULTY_LABELS[game.difficulty]}`} />
-            </dl>
+      <div className="flex flex-col gap-10 lg:flex-row">
+        <div className="flex flex-col gap-4 lg:w-2/5">
+          <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
+            <GameImage
+              src={game.imageUrl}
+              fallbackSrc={game.thumbnailUrl}
+              alt={`${game.name} 표지`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 30vw, 100vw"
+              skeletonClassName="inset-6 rounded-md"
+              className="object-contain p-6"
+            />
           </div>
-
-          <div className="flex flex-1 flex-col gap-10">
-            <header className="flex flex-col gap-2">
-              <h1 className="text-3xl font-bold md:text-4xl">{game.name}</h1>
-              <p className="text-lg text-muted-foreground">{game.englishName}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {game.categories.map((c) => (
-                  <Badge key={c} variant="outline">
-                    {GAME_CATEGORY_LABELS[c]}
-                  </Badge>
-                ))}
-                {game.koreanEdition && <Badge>한국어판</Badge>}
-              </div>
-            </header>
-            <section aria-labelledby="game-info" className="flex flex-col gap-4">
-              <h2 id="game-info" className="text-xl font-bold">
-                게임 정보
-              </h2>
-              <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-                {info.map(([label, value]) => (
-                  <div key={label} className="contents">
-                    <dt className="text-muted-foreground">{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-            <section className="flex items-start gap-3 rounded-lg border p-5">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-brand-orange" />
-              <div>
-                <h2 className="font-bold">매장에서 직접 즐겨보세요</h2>
-                <p className="text-sm text-muted-foreground">
-                  매장마다 보유 게임이 다릅니다. 방문 전 매장에 문의하시면 정확히 안내해드립니다.
-                </p>
-                <Link
-                  href="/about#stores"
-                  className="mt-2 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4"
-                >
-                  매장 안내 보기
-                </Link>
-              </div>
-            </section>
-          </div>
+          <dl className="grid grid-cols-3 rounded-lg bg-page py-5 text-center text-white">
+            <Stat icon={Trophy} label="순위" value={`${game.rank}위`} />
+            <Stat icon={Star} label="평점" value={game.rating.toFixed(1)} />
+            <Stat
+              icon={Gauge}
+              label="난이도"
+              value={`${game.weight.toFixed(2)} · ${GAME_DIFFICULTY_LABELS[game.difficulty]}`}
+            />
+          </dl>
         </div>
-      </article>
+
+        <div className="flex flex-1 flex-col gap-10">
+          <header className="flex flex-col gap-2">
+            <h1 className="text-3xl font-bold md:text-4xl">{game.name}</h1>
+            <p className="text-lg text-muted-foreground">{game.englishName}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {game.categories.map((c) => (
+                <Badge key={c} variant="outline">
+                  {GAME_CATEGORY_LABELS[c]}
+                </Badge>
+              ))}
+              {game.koreanEdition && <Badge>한국어판</Badge>}
+            </div>
+          </header>
+          <section aria-labelledby="game-info" className="flex flex-col gap-4">
+            <h2 id="game-info" className="text-xl font-bold">
+              게임 정보
+            </h2>
+            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
+              {info.map(([label, value]) => (
+                <div key={label} className="contents">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className="flex items-start gap-3 rounded-lg border p-5">
+            <MapPin className="mt-0.5 size-5 shrink-0 text-brand-orange" />
+            <div>
+              <h2 className="font-bold">매장에서 직접 즐겨보세요</h2>
+              <p className="text-sm text-muted-foreground">
+                매장마다 보유 게임이 다릅니다. 방문 전 매장에 문의하시면 정확히 안내해드립니다.
+              </p>
+              <Link
+                href="/about#stores"
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4"
+              >
+                매장 안내 보기
+              </Link>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
   );
 }
 

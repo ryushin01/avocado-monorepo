@@ -8,7 +8,8 @@ import path from "node:path";
 
 const LAYERS = ["shared", "entities", "features", "widgets", "_pages", "_app"];
 const SLICED = ["entities", "features", "widgets", "_pages"];
-const SERVER_MESSAGE = "서버 코드(server, db)는 화면 조각에서 직접 가져오지 않습니다. _pages·_app이나 features의 api에서 읽어 props로 넘기세요.";
+const SERVER_MESSAGE =
+  "서버 코드(server, db)는 화면 조각에서 직접 가져오지 않습니다. _pages·_app이나 features의 api에서 읽어 props로 넘기세요.";
 
 const pattern = (regex, message) => ({ regex, message });
 
@@ -39,10 +40,7 @@ function rulesFor(layer, slice, { allowServer }) {
           `^@/entities/(?!${slice}(/|$))[^/]+(/index\\.server)?$`,
           "다른 엔티티는 @x 공개 API(@/entities/<이름>/@x/<이 엔티티>)로만 가져옵니다.",
         ),
-        pattern(
-          `^@/entities/(?!${slice}(/|$))[^/]+/@x/(?!${slice}$)`,
-          "@x는 그 이름의 엔티티에서만 가져옵니다.",
-        ),
+        pattern(`^@/entities/(?!${slice}(/|$))[^/]+/@x/(?!${slice}$)`, "@x는 그 이름의 엔티티에서만 가져옵니다."),
       );
     } else {
       patterns.push(
@@ -61,7 +59,9 @@ function rulesFor(layer, slice, { allowServer }) {
 
 function subdirs(dir) {
   return existsSync(dir)
-    ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name)
     : [];
 }
 
@@ -88,13 +88,19 @@ export function fsdConfig(appDir) {
   blocks.push({
     files: ["src/server/**", "src/db/**", "scripts/**"],
     rules: {
-      "no-restricted-imports": ["error", {
-        patterns: [
-          pattern("^@/(features|widgets|_pages|_app|app)(/|$)", "서버 코드는 화면 레이어를 가져올 수 없습니다."),
-          pattern("^@/entities/[^/]+/(?!index\\.server$).+", "서버 코드는 엔티티 공개 API(@/entities/<이름>, /index.server)만 가져옵니다."),
-          pattern("^@/shared/ui(/|$)", "서버 코드는 화면 컴포넌트를 가져올 수 없습니다."),
-        ],
-      }],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            pattern("^@/(features|widgets|_pages|_app|app)(/|$)", "서버 코드는 화면 레이어를 가져올 수 없습니다."),
+            pattern(
+              "^@/entities/[^/]+/(?!index\\.server$).+",
+              "서버 코드는 엔티티 공개 API(@/entities/<이름>, /index.server)만 가져옵니다.",
+            ),
+            pattern("^@/shared/ui(/|$)", "서버 코드는 화면 컴포넌트를 가져올 수 없습니다."),
+          ],
+        },
+      ],
     },
   });
   return blocks;

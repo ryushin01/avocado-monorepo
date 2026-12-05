@@ -46,7 +46,8 @@ test.describe("배포본 · 공유 데모 DB가 끊긴 백오피스", () => {
       await enterDemo(page);
       await page.goto(`${DEPLOYED_ADMIN_URL}${path}`);
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
-      if (path === "/reservations") await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
+      if (path === "/reservations")
+        await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
       else if (path === "/stats") await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
       else await expect(page.locator("tbody tr").first()).toBeVisible();
       await expectNoViolations(page, { ignoreContrast: true });
@@ -58,7 +59,10 @@ test.describe("배포본 · 공유 데모 DB가 끊긴 백오피스", () => {
 test.describe("배포본 · 백오피스에 닿지 않는 키오스크", () => {
   test.use({ viewport: { width: 1024, height: 900 } });
 
-  test("처음·보유 게임 화면은 카탈로그 스냅숏으로, 예약 확인·대기 등록은 연결 안내로 대신한다", async ({ context, page }) => {
+  test("처음·보유 게임 화면은 카탈로그 스냅숏으로, 예약 확인·대기 등록은 연결 안내로 대신한다", async ({
+    context,
+    page,
+  }) => {
     const blocked = await blockExternal(context);
     // 스트리밍 중에는 숨은 영역에 같은 글자가 잠깐 하나 더 있으므로, 글자로 찾을 때는 보이는 것만 본다.
     const snapshotNotice = page.getByText("오프라인 데이터로 표시 중").filter({ visible: true });
@@ -75,7 +79,14 @@ test.describe("배포본 · 백오피스에 닿지 않는 키오스크", () => {
     await expect(cards.first()).toBeVisible();
     // 이용 현황은 알 수 없어 숨긴다.
     await expect(cards.first()).not.toContainText("이용 가능");
-    await expect.poll(() => cards.first().locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() =>
+        cards
+          .first()
+          .locator("img")
+          .evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0);
     await expectNoViolations(page, { ignoreContrast: true });
 
     await page.goto(`${DEPLOYED_LAUNCHER_URL}/waitlist`);
@@ -85,7 +96,9 @@ test.describe("배포본 · 백오피스에 닿지 않는 키오스크", () => {
 
     await page.goto(`${DEPLOYED_LAUNCHER_URL}/reservation`);
     for (const d of "1234") await page.getByRole("button", { name: d, exact: true }).click();
-    await expect(page.getByText("예약을 불러오지 못했습니다. 직원에게 문의해주세요.").filter({ visible: true })).toBeVisible();
+    await expect(
+      page.getByText("예약을 불러오지 못했습니다. 직원에게 문의해주세요.").filter({ visible: true }),
+    ).toBeVisible();
     await expectNoViolations(page, { ignoreContrast: true });
 
     expect(blocked).toEqual([]);

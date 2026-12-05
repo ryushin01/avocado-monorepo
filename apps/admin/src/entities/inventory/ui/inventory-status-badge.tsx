@@ -10,11 +10,7 @@ const STATUS_VARIANT = {
 } as const satisfies Record<InventoryStatus, string>;
 
 export function InventoryStatusBadge({ status }: { status: InventoryStatus }) {
-  return (
-    <Badge variant={STATUS_VARIANT[status]}>
-      {INVENTORY_STATUS_LABELS[status]}
-    </Badge>
-  );
+  return <Badge variant={STATUS_VARIANT[status]}>{INVENTORY_STATUS_LABELS[status]}</Badge>;
 }
 
 /** 손님이 이용 중인 박스 수. 없으면 그리지 않는다. */

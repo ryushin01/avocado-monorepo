@@ -14,9 +14,7 @@ import { userInputSchema } from "@/entities/user/index.server";
  * - invalid: 이름·이메일 형식이 맞지 않음 (message에 이유)
  */
 export type FirstAdminError =
-  | { error: "admin-exists" }
-  | { error: "invalid"; message: string }
-  | { error: UserSaveError };
+  { error: "admin-exists" } | { error: "invalid"; message: string } | { error: UserSaveError };
 
 /** 임시 비밀번호에 쓰는 글자. 사람이 옮겨 적기 쉽게 헷갈리는 글자(0·O·1·l·I)는 뺀다. */
 export const TEMPORARY_PASSWORD_CHARS = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";

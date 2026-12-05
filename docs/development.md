@@ -68,6 +68,7 @@ pnpm import:avocado-media /path/to/avocado   # 홍보 사이트 사진
   - `packages/ui`의 shadcn/ui 원본 부품(`label.tsx`, `input-group.tsx`)은 CLI로 다시 받으면 덮어써지므로 파일 대신 `packages/ui/eslint.config.mjs`에서 예외로 둡니다.
   - 백오피스의 사용량 히트맵(APG 그리드, 칸이 초점을 받음)과 로그인 화면의 첫 입력란 `autoFocus`는 그 줄에만 이유를 남기고 예외로 둡니다.
 - **번들 크기:** `pnpm --filter @avocado/web size`가 홍보 사이트의 전체 JS 450 kB, CSS 70 kB(gzip)를 넘으면 실패합니다. 기준은 `apps/web/.size-limit.json`에 있습니다.
+- **번들 분석:** `pnpm analyze:web`(또는 `analyze:admin`·`analyze:launcher`)이 Turbopack 내장 분석기(`next analyze`)를 띄웁니다. Turbopack 앱이라 webpack 전용 `@next/bundle-analyzer`는 쓰지 않으며 빌드 결과는 바꾸지 않습니다. 화면 없이 결과 파일만 만들려면 `pnpm --filter @avocado/web exec next analyze --output`입니다.
 - **Lighthouse:** `pnpm --filter @avocado/web lhci`가 첫 화면·카테고리·게임 상세·소개를 데스크톱 기준 3번씩 재서 성능 90·접근성 100·권장 사항 95·SEO 90점, LCP 2.5초·TBT 200ms·CLS 0.1 이하인지 확인합니다. 기준은 `apps/web/lighthouserc.json`에 있습니다.
 
 두 검사 모두 프로덕션 빌드가 먼저 있어야 하며, CI는 `pnpm build` 뒤에 돌립니다.

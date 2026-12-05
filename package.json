@@ -1,6 +1,6 @@
 {
   "name": "avocado",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
@@ -12,6 +12,9 @@
     "dev:web": "turbo run dev --filter=@avocado/web",
     "preview": "turbo run preview",
     "build": "turbo run build",
+    "analyze:admin": "pnpm --filter @avocado/admin analyze",
+    "analyze:launcher": "pnpm --filter @avocado/launcher analyze",
+    "analyze:web": "pnpm --filter @avocado/web analyze",
     "lint": "turbo run lint",
     "lint:css": "stylelint \"**/*.css\"",
     "format": "prettier --write .",

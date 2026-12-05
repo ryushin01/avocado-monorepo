@@ -13,6 +13,9 @@
     "preview": "turbo run preview",
     "build": "turbo run build",
     "lint": "turbo run lint",
+    "lint:css": "stylelint \"**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
@@ -22,15 +25,32 @@
     "test:stories": "pnpm --filter @avocado/ui test:stories",
     "import:avocado": "pnpm --filter @avocado/domain import:avocado",
     "import:avocado-images": "pnpm --filter @avocado/domain import:avocado-images",
-    "import:avocado-media": "pnpm --filter @avocado/web import:avocado-media"
+    "import:avocado-media": "pnpm --filter @avocado/web import:avocado-media",
+    "prepare": "husky || true"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
     "@size-limit/file": "^14.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
     "size-limit": "^14.3.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "turbo": "^2"
   },
   "engines": {
     "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "eslint --fix --no-warn-ignored --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.css": [
+      "stylelint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write"
   }
 }

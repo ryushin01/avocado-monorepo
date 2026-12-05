@@ -1,0 +1,18 @@
+node_modules
+.next
+.turbo
+coverage
+build
+out
+.lighthouseci
+storybook-static
+playwright-report
+test-results
+pnpm-lock.yaml
+coverage-baseline.json
+# 마이그레이션 SQL·스냅샷은 drizzle-kit이 만드는 파일
+apps/admin/src/db/migrations
+# 카탈로그 원본·생성 자료
+packages/domain/assets
+.impeccable
+.playwright-mcp

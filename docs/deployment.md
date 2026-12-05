@@ -1,6 +1,6 @@
 # 배포한다면 확인할 것
 
-홍보 사이트는 Vercel에 배포했고(`main`에 머지하면 자동 배포), 백오피스와 런처는 로컬에서 실행합니다. 이 두 앱까지 배포한다면 호스팅과 DB 서비스에 상관없이 확인할 것을 모았습니다.
+세 앱의 공개 데모는 Cloudflare Pages에 서버 없는 정적 데모로 올려 두었습니다([공개 데모 배포](#공개-데모-배포-cloudflare-pages)). 아래는 실제 매장 운영처럼 서버와 DB를 갖춰 배포한다면 호스팅과 DB 서비스에 상관없이 확인할 것을 모은 것입니다.
 
 ## 배포 단위
 
@@ -34,15 +34,15 @@ DATABASE_URL=postgres://… pnpm --filter @avocado/admin create-admin --email ow
 
 ### 백오피스 (`apps/admin`)
 
-| 변수                     | 운영 값                                      | 비고                                                                                                                                                   |
-| ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`           | 운영 PostgreSQL 주소                         | 없으면 서버 디스크의 PGlite를 씀. 운영에서는 반드시 설정                                                                                               |
-| `NEXTAUTH_URL`           | 백오피스의 실제 주소 (`https://…`)           | 로그인 후 돌아올 주소                                                                                                                                  |
-| `NEXTAUTH_SECRET`        | 긴 임의 값 (`openssl rand -base64 32`)       | 세션 서명용. 저장소의 개발 값을 쓰면 안 됨. 바꾸면 모든 로그인이 풀림                                                                                  |
-| `SEED_DEMO`              | 설정하지 않음                                | 시연용 서버에서만 `1`                                                                                                                                  |
-| `CRON_SECRET`            | 긴 임의 값                                   | 하루 한 번 보관 기간이 지난 기록을 지우는 `/api/cron/retention`의 비밀 값. Vercel Cron이 `Authorization: Bearer <값>`으로 보낸다. 없으면 이 경로는 401 |
-| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택)                 | 없으면 Sentry로 보내지 않음. 아래 "오류 확인" 참고                                                                                                     |
-| `BOOKING_API_TOKEN`      | 긴 임의 값 (`openssl rand -base64 32`, 선택) | 홈페이지의 온라인 예약이 부르는 `/api/booking/*`의 토큰. 홈페이지에도 같은 값을 넣는다. 없으면 온라인 예약을 받지 않음(503)                            |
+| 변수                     | 운영 값                                      | 비고                                                                                                                                                                 |
+| ------------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`           | 운영 PostgreSQL 주소                         | 없으면 서버 디스크의 PGlite를 씀. 운영에서는 반드시 설정                                                                                                             |
+| `NEXTAUTH_URL`           | 백오피스의 실제 주소 (`https://…`)           | 로그인 후 돌아올 주소                                                                                                                                                |
+| `NEXTAUTH_SECRET`        | 긴 임의 값 (`openssl rand -base64 32`)       | 세션 서명용. 저장소의 개발 값을 쓰면 안 됨. 바꾸면 모든 로그인이 풀림                                                                                                |
+| `SEED_DEMO`              | 설정하지 않음                                | 시연용 서버에서만 `1`                                                                                                                                                |
+| `CRON_SECRET`            | 긴 임의 값                                   | 하루 한 번 보관 기간이 지난 기록을 지우는 `/api/cron/retention`의 비밀 값. 예약 작업(Vercel Cron 등)이 `Authorization: Bearer <값>`으로 보낸다. 없으면 이 경로는 401 |
+| `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택)                 | 없으면 Sentry로 보내지 않음. 아래 "오류 확인" 참고                                                                                                                   |
+| `BOOKING_API_TOKEN`      | 긴 임의 값 (`openssl rand -base64 32`, 선택) | 홈페이지의 온라인 예약이 부르는 `/api/booking/*`의 토큰. 홈페이지에도 같은 값을 넣는다. 없으면 온라인 예약을 받지 않음(503)                                          |
 
 ### 런처 (`apps/launcher`, 키오스크마다 하나)
 
@@ -120,7 +120,7 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 ## 운영 데이터
 
 - **보관 기간** (`apps/admin/src/server/retention/repository.ts`): 손님 예약(방문 예정 시각 기준)·현장 대기(등록 시각 기준)는 90일, 변경 이력은 2년, 로그인 실패·요청 제한 횟수는 하루가 지나면 지웁니다. 이용 기록은 손님 정보가 없어 통계를 위해 남깁니다.
-  - Vercel에서는 Cron(`apps/admin/vercel.json`)이 매일 새벽 3시(한국)에 `/api/cron/retention`을 부릅니다(`CRON_SECRET` 필요). 다른 호스팅은 같은 일을 하는 `DATABASE_URL=… pnpm --filter @avocado/admin db:prune`을 하루 한 번 예약 작업으로 돌립니다.
+  - Vercel에서는 Cron(`apps/admin/vercel.json`의 `crons`: `/api/cron/retention`, `0 18 * * *` = 매일 새벽 3시 한국)으로 부릅니다(`CRON_SECRET` 필요, 1.4.0에서 파일을 지웠으므로 되돌릴 때 다시 넣음). 다른 호스팅은 같은 일을 하는 `DATABASE_URL=… pnpm --filter @avocado/admin db:prune`을 하루 한 번 예약 작업으로 돌립니다.
   - 지운 수는 `retention_pruned` 로그로, 실패는 `retention_failed`로 남습니다.
 - [ ] 시각은 DB에 UTC로 저장하고 화면은 한국 시각으로 보여 줍니다. 서버 시간대 설정과 상관없습니다.
 - [ ] 첫 배포 뒤 매장·게임 카탈로그를 실제 데이터로 등록 (데모 시드 대신)
@@ -135,6 +135,27 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 - **복원 시험:** `src/db/backup.test.ts`가 시드를 넣은 DB를 pg_dump로 백업하고 새 DB에 복원해, 모든 표의 내용이 같고 앱이 마이그레이션을 다시 하지 않는지 CI에서 매번 확인합니다. 손으로 확인할 때는 `pnpm --filter @avocado/admin db:restore <백업 파일>`이 개발용 PGlite DB(`.data/pglite-restored`)로 복원하고, `PGLITE_DATA_DIR=.data/pglite-restored`로 띄워 로그인·목록을 봅니다.
 - [ ] 운영을 시작하면 분기마다 한 번 최신 백업을 시험용 DB에 복원해 로그인·예약 목록을 확인합니다.
 
-## 홍보 사이트 데모 (Vercel)
+## 공개 데모 배포 (Cloudflare Pages)
 
-`apps/web`은 Vercel 프로젝트 `avocado-web`(루트 폴더 `apps/web`)에 연결되어 있습니다. `main`에 푸시하면 자동으로 운영 배포됩니다. 하루 배포 한도를 아끼려고 PR 미리보기 배포는 껐습니다(`apps/web/vercel.json`의 `git.deploymentEnabled`). 환경 변수는 필요 없습니다. 공유 정보와 `sitemap.xml`의 주소는 Vercel의 운영 주소를 쓰고, 다른 도메인을 연결하면 `SITE_URL`로 덮어씁니다. 백오피스와 키오스크는 서버와 DB가 필요해 배포하지 않습니다.
+2026-12-06 Vercel 팀(`ryushin0s-projects`, Hobby)이 무료 사용량 초과로 2027-01-05까지 일시 중지되어, 세 앱의 공개 데모를 Cloudflare Pages로 옮겼습니다. 서버 없이 도는 정적 데모 빌드이며 동작 방식은 [docs/demo.md](demo.md#정적-데모-cloudflare-pages-2026-12-06부터)에 있습니다.
+
+| 앱                        | Pages 프로젝트            | 주소                                       |
+| ------------------------- | ------------------------- | ------------------------------------------ |
+| 홍보 사이트(`apps/web`)   | `avocado-web-ryushin01`   | https://avocado-web-ryushin01.pages.dev/   |
+| 백오피스(`apps/admin`)    | `avocado-admin-ryushin01` | https://avocado-admin-ryushin01.pages.dev/ |
+| 키오스크(`apps/launcher`) | `avocado-kiosk-ryushin01` | https://avocado-kiosk-ryushin01.pages.dev/ |
+
+- **왜 Workers가 아니라 정적 배포인가:** Workers 무료 요금제는 요청당 CPU 10ms입니다. 백오피스는 서버에서 PGlite를 열어야 하고(처음 열 때 CPU 약 2.6초), 공유 DB(Neon)를 쓰려면 DB 주소·`NEXTAUTH_SECRET` 같은 비밀값을 Cloudflare에 넣어야 해서, 서버 없이 브라우저만으로 도는 정적 데모로 바꿨습니다.
+- **배포(이 Mac에서, 자동 배포 없음):** `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(OAuth 로그인 필요)로 올립니다. 저장소 시크릿에 Cloudflare 토큰이 없어 CI 배포 워크플로는 두지 않았습니다.
+- **환경 변수·비밀값:** 필요 없습니다. 홍보 사이트의 공유 정보·`sitemap.xml` 주소는 `build:static`이 `SITE_URL`로 넣습니다.
+- **Pages 프로젝트 만들기(처음 한 번):** Cloudflare API `POST /accounts/<계정>/pages/projects`(`{"name":"<프로젝트>","production_branch":"main"}`). `wrangler pages project create`는 쓰지 않습니다.
+- **확인:** 세 주소의 주요 화면이 200이고 보안 헤더(`content-security-policy` 등)가 붙는지 `curl -I`로 봅니다. 화면은 브라우저에서 데이터를 불러오므로 실제 동작은 브라우저로 봅니다.
+
+## Vercel로 되돌리는 방법
+
+Vercel 일시 중지가 풀리면(2027-01-05 이후) 서버 모드 데모로 돌아갈 수 있습니다. 서버 코드는 지우지 않았고, 정적 데모 빌드를 하지 않으면 1.3.x와 같게 동작합니다.
+
+1. 마지막 Vercel 판은 태그 `v1.3.3`입니다. 그 뒤 판에서 되돌릴 때는 `git show v1.3.3:apps/<앱>/vercel.json`으로 세 앱의 `vercel.json`(`main`만 배포, 백오피스 크론)을 되살려 PR로 병합합니다.
+2. Vercel 프로젝트 `avocado-web`·`avocado-admin`·`avocado-kiosk`(루트 폴더 `apps/web`·`apps/admin`·`apps/launcher`)는 그대로 있습니다. 빌드 명령은 평소 `build`(정적 데모 빌드 아님)이고, 환경 변수는 [docs/demo.md의 Vercel 프로젝트](demo.md#vercel-프로젝트-일시-중지-되돌릴-때-씀) 표와 같습니다(`NEXT_PUBLIC_STATIC_DEMO`는 넣지 않음).
+3. `main`에 병합하면 자동 배포되거나, Vercel 대시보드·API로 병합 커밋을 다시 배포합니다. 공개 주소를 `*.vercel.app`으로 되돌릴 때는 README·AGENTS.md·`docs/demo.md`·`docs/RUNBOOK.md`의 주소와 홍보 사이트 `build:static`의 `SITE_URL`을 함께 고칩니다.
+4. Cloudflare Pages 프로젝트는 지우지 않아도 됩니다(정적 파일만 있어 비용이 없음).

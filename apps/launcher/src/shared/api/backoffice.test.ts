@@ -274,3 +274,37 @@ describe("오프라인 대체(보유 게임)", () => {
     expect(await inDemo()).toMatchObject({ ok: true, offline: true });
   });
 });
+
+describe("정적 데모(서버 없음)", () => {
+  beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_STATIC_DEMO", "1");
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("백오피스를 부르지 않고 브라우저 안 가짜 백오피스의 응답을 같은 규칙으로 읽는다", async () => {
+    const {
+      fetchCafeGamesOrSnapshot: games,
+      fetchWaitlist: waitlist,
+      joinWaitlist: join,
+      checkInReservation: checkIn,
+    } = await import("./backoffice");
+    const before = received.length;
+    expect(await games()).toMatchObject({ ok: true, offline: false });
+    expect(await waitlist()).toEqual({ ok: true, data: { waitingTeams: 2, mine: [] } });
+    expect(await join({ name: "강하은", phone: "01000004243", partySize: 2 })).toEqual({
+      ok: false,
+      reason: "rejected",
+      error: { message: "같은 전화번호로 이미 대기 중입니다." },
+    });
+    expect(await checkIn("r_none", "1234")).toMatchObject({ ok: false, reason: "not-found" });
+    expect(received.length).toBe(before);
+  });
+});

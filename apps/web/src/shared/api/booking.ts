@@ -16,6 +16,10 @@ import { connection } from "next/server";
 import superagent from "superagent";
 import type { ZodType } from "zod";
 
+import { isStaticDemo } from "@/shared/config";
+
+import { staticDemoBookingRequest } from "./static-demo-booking";
+
 const production = process.env.NODE_ENV === "production";
 
 /**
@@ -74,6 +78,8 @@ async function call<T>(
 ): Promise<BookingApiResult<T>> {
   // 요청 시점에만 부른다. 빌드(프리렌더링) 중에 부르면 그 결과가 정적 화면에 굳는다.
   await connection();
+  // 정적 데모(서버 없음)는 브라우저 안 가짜 백오피스가 같은 모양으로 응답한다.
+  if (isStaticDemo()) return readDemoResponse(staticDemoBookingRequest(path, init?.body), schema);
   if (missingBookingConfig().length > 0) return { ok: false, reason: "off" };
   const { backofficeUrl, apiToken } = BOOKING_CONFIG;
   let url: URL | undefined;
@@ -115,6 +121,16 @@ async function call<T>(
     logError("web", "booking_unreachable", { path: url?.pathname ?? path, error: cause });
     return { ok: false, reason: "unreachable" };
   }
+}
+
+/** 정적 데모의 응답을 평소와 같은 규칙(스키마 검증·거절 구분)으로 읽는다. */
+function readDemoResponse<T>(res: { status: number; body: unknown }, schema: ZodType<T>): BookingApiResult<T> {
+  if (res.status < 300) {
+    const parsed = schema.safeParse(res.body);
+    return parsed.success ? { ok: true, data: parsed.data } : { ok: false, reason: "unreachable" };
+  }
+  const errorBody = BookingErrorSchema.safeParse(res.body);
+  return { ok: false, reason: "rejected", error: errorBody.success ? errorBody.data : undefined };
 }
 
 const cafePath = (cafeId: string) => `/api/booking/cafes/${encodeURIComponent(cafeId)}`;

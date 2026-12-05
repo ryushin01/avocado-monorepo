@@ -6,7 +6,7 @@
 
 - 보드게임 카페 프랜차이즈 모노레포입니다(화면은 한국어). 포트폴리오 프로젝트이며 매장·직원·손님 데이터는 모두 가상입니다.
 - 화면 축: 홍보 사이트(손님 온라인 예약 포함) · 백오피스 · 매장 키오스크
-- 공개 데모: 홍보 사이트 https://avocado-web-ryushin01.vercel.app/ · 백오피스 https://avocado-admin-ryushin01.vercel.app/ · 키오스크 https://avocado-kiosk-ryushin01.vercel.app/ (둘러보는 법은 `docs/demo.md`)
+- 공개 데모(Cloudflare Pages, 서버 없는 정적 데모): 홍보 사이트 https://avocado-web-ryushin01.pages.dev/ · 백오피스 https://avocado-admin-ryushin01.pages.dev/ · 키오스크 https://avocado-kiosk-ryushin01.pages.dev/ (둘러보는 법은 `docs/demo.md`)
 
 ## 2. 기술 스택과 구조
 
@@ -25,7 +25,7 @@
 - `pnpm install` → `pnpm dev`(세 앱, DB 설치 불필요) / `pnpm dev:admin` / `pnpm dev:launcher`(런처와 백오피스) / `pnpm dev:web`
 - `pnpm preview`: 세 앱을 빌드한 뒤 `.env` 없이 프로덕션 모드로 띄웁니다(앱별 `preview` 스크립트, 메모리 PGlite + 개발 시드).
 - E2E·스토리 검사 전에 `pnpm exec playwright install chromium`
-- 환경 변수(이름만): 백오피스 `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `SEED_DEMO`, `CRON_SECRET`, `BOOKING_API_TOKEN`, `PGLITE_DATA_DIR` / 런처 `BACKOFFICE_URL`, `LAUNCHER_CAFE_ID`, `KIOSK_API_TOKEN` / 홍보 사이트 `BACKOFFICE_URL`, `BOOKING_API_TOKEN`, `SITE_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` / 공통 `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` / 데모 `NEXT_PUBLIC_DEMO_MODE`, `NEXT_PUBLIC_DEMO_KIOSK_URL`, `NEXT_PUBLIC_DEMO_BACKOFFICE_URL`
+- 환경 변수(이름만): 백오피스 `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `SEED_DEMO`, `CRON_SECRET`, `BOOKING_API_TOKEN`, `PGLITE_DATA_DIR` / 런처 `BACKOFFICE_URL`, `LAUNCHER_CAFE_ID`, `KIOSK_API_TOKEN` / 홍보 사이트 `BACKOFFICE_URL`, `BOOKING_API_TOKEN`, `SITE_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` / 공통 `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` / 데모 `NEXT_PUBLIC_DEMO_MODE`, `NEXT_PUBLIC_STATIC_DEMO`(정적 데모 빌드), `NEXT_PUBLIC_DEMO_KIOSK_URL`, `NEXT_PUBLIC_DEMO_BACKOFFICE_URL`
 - 데이터 가져오기: `pnpm import:avocado-images` → `pnpm import:avocado`, 홍보 사이트 사진은 `pnpm import:avocado-media`(기본으로 옆 폴더 `../avocado-master`를 읽음)
 
 ## 4. 검사·테스트 명령
@@ -68,9 +68,10 @@
 
 ## 7. 배포·릴리스
 
-- 이 저장소에 연결된 Vercel 프로젝트들은 `main`에 병합하면 자동 배포됩니다: `avocado-web`(`apps/web`), `avocado-admin`(`apps/admin`), `avocado-kiosk`(`apps/launcher`). 앱마다 `vercel.json`으로 `main`만 배포하고 PR 미리보기는 끕니다. 바뀐 앱이 없으면 건너뜁니다(Affected Projects).
-- 데모 모드: 데모 배포에만 `NEXT_PUBLIC_DEMO_MODE=1`. 백오피스 로그인 화면의 "본사 관리자로 둘러보기"·"강남점 스태프로 둘러보기"로 들어갑니다. 백오피스 데모는 데모 전용 Neon 무료 DB(`avocado-demo-db`, Vercel Neon 연동이 `DATABASE_URL` 관리)를 쓰고 30분마다 시드로 되돌립니다. `DATABASE_URL`이 없거나 Neon이 시간 초과·오류면 메모리 PGlite(개발 시드)로 대신하고 데모 안내에 `오프라인 데이터로 표시 중`을 보여 줍니다(`apps/admin/src/db/shared-guard.ts`). 키오스크는 백오피스 API가 닿지 않으면 데모·개발 중에 카탈로그 스냅숏을 보여 줍니다. 데모 모드가 꺼지면 원래대로 동작해야 합니다.
-- 백오피스 Cron(`apps/admin/vercel.json`)이 매일 `/api/cron/retention`을 부릅니다(`CRON_SECRET`).
+- 공개 데모는 Cloudflare Pages 프로젝트 `avocado-web-ryushin01`(`apps/web`), `avocado-admin-ryushin01`(`apps/admin`), `avocado-kiosk-ryushin01`(`apps/launcher`)입니다(2026-12-06 Vercel 팀 일시 중지로 옮김). 자동 배포는 없고 병합한 뒤 이 Mac에서 `pnpm --filter <앱> build:static && pnpm --filter <앱> deploy:static`으로 올립니다(wrangler OAuth). 보안 헤더는 빌드가 `out/_headers`로 씁니다.
+- 정적 데모 빌드(`build:static`, `NEXT_PUBLIC_STATIC_DEMO=1`): 라우트는 `src/app`의 `*.demo.tsx`만 쓰고, 화면·서버 액션·저장소 코드는 그대로 브라우저 번들에 넣은 뒤 서버 연결만 브라우저용으로 바꿉니다(`packages/config/static-demo`, `@avocado/ui/static-demo`). 백오피스는 브라우저 PGlite(IndexedDB)+같은 마이그레이션·시드와 브라우저 저장소 로그인(`apps/admin/src/static-demo`), 키오스크·홍보 사이트 예약은 브라우저 안 가짜 백오피스(`shared/api/static-demo-*.ts`)를 씁니다. 세 데모는 서로 이어지지 않습니다. 자세한 내용은 `docs/demo.md`.
+- 서버 모드 데모(Vercel, 되돌릴 때): `NEXT_PUBLIC_DEMO_MODE=1`만 켜고 평소 빌드. 백오피스는 데모 전용 Neon DB(`DATABASE_URL`)를 쓰고 없으면 메모리 PGlite로 대신합니다. 데모 모드가 꺼지면 원래대로 동작해야 합니다. 되돌리는 법은 `docs/deployment.md`.
+- 보관 기간 정리(`/api/cron/retention`, `CRON_SECRET`)는 서버 배포에서 하루 한 번 부릅니다(Vercel Cron 설정은 1.4.0에서 `vercel.json`과 함께 지웠고, 되돌릴 때 다시 넣음).
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 요약 한 단락과 CHANGELOG의 해당 절.
 - 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `avocado-monorepo v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
 

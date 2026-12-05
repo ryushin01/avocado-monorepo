@@ -15,10 +15,11 @@ import { connection } from "next/server";
 import superagent from "superagent";
 import type { ZodType } from "zod";
 
-import { isDemoMode } from "@/shared/config";
+import { isDemoMode, isStaticDemo } from "@/shared/config";
 
 import { LAUNCHER_CONFIG, missingLauncherConfig } from "./config";
 import { offlineCafeGames } from "./offline-games";
+import { staticDemoRequest } from "./static-demo-backoffice";
 
 const production = process.env.NODE_ENV === "production";
 
@@ -49,6 +50,8 @@ async function call<T>(
   // 요청 시점에만 부른다. 빌드 중(프리렌더링)에 여기서 바로 돌아오면 그 결과(연결 안내)가 정적 화면에 굳는다.
   // 설정이 없는 빌드에서도 화면은 요청마다 그려지고, 아래 설정 확인도 요청 때만 한다.
   await connection();
+  // 정적 데모(서버 없음)는 브라우저 안 가짜 백오피스가 같은 모양으로 응답한다.
+  if (isStaticDemo()) return readResponse(staticDemoRequest(path, init?.body), schema, path);
   const missing = missingLauncherConfig();
   if (missing.length > 0) {
     // 운영에서 설정이 빠지면 부르지 않고 연결 문제로 안내한다.
@@ -92,6 +95,19 @@ async function call<T>(
     logError("launcher", "backoffice_unreachable", { path: url.pathname, error: cause });
     return { ok: false, reason: "unreachable" };
   }
+}
+
+/** 정적 데모의 응답을 평소와 같은 규칙(스키마 검증·상태별 구분)으로 읽는다. */
+function readResponse<T>(res: { status: number; body: unknown }, schema: ZodType<T>, path: string): ApiResult<T> {
+  if (res.status < 300) {
+    const parsed = schema.safeParse(res.body);
+    if (parsed.success) return { ok: true, data: parsed.data };
+    logError("launcher", "backoffice_invalid_response", { path, issues: parsed.error.issues.length });
+    return { ok: false, reason: "unreachable" };
+  }
+  const errorBody = KioskApiErrorSchema.safeParse(res.body);
+  const error = errorBody.success ? errorBody.data : undefined;
+  return { ok: false, reason: res.status === 404 ? "not-found" : "rejected", error };
 }
 
 /** 매장 보유 게임과 지금 이용 가능 여부 */

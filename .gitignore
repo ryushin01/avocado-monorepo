@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# wrangler (Cloudflare Pages 로컬 실행·배포 임시 파일)
+.wrangler
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

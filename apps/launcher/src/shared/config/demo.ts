@@ -11,3 +11,11 @@ export function isDemoMode(): boolean {
 export function demoBackofficeUrl(): string | undefined {
   return process.env.NEXT_PUBLIC_DEMO_BACKOFFICE_URL || undefined;
 }
+
+/**
+ * 정적 데모(Cloudflare Pages): 서버 없이 브라우저만으로 돈다. 백오피스 키오스크 API 대신 브라우저 안 가짜 백오피스
+ * (shared/api/static-demo-backoffice.ts)가 응답한다. NEXT_PUBLIC_DEMO_MODE=1과 함께 켠다(build:static).
+ */
+export function isStaticDemo(): boolean {
+  return process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+}

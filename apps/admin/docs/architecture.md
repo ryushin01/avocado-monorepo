@@ -179,6 +179,15 @@ src/db                           Drizzle 스키마·마이그레이션. server.t
 2. `data.ts`에서 새 구현을 쓰게 합니다. 화면과 서버 액션은 고칠 필요가 없습니다. PostgreSQL이면 `DATABASE_URL`만 주면 됩니다.
 3. 모바일 무한 스크롤은 지금 서버 액션(`fetchCatalogAction`, `fetchInventoryAction`)으로 다음 묶음을 읽습니다. 서버 액션은 순서대로 하나씩 처리되므로, 조회 전용 API(Route Handler 등)로 바꾸는 것도 고려하세요.
 
+### 정적 데모 빌드 (`src/static-demo`)
+
+공개 데모(Cloudflare Pages)는 서버 없이 브라우저만으로 돕니다(`pnpm build:static`). 화면·서버 액션·`src/server` 저장소는 그대로 쓰고, 빌드 설정(`next.config.ts`의 `staticDemoConfig`)이 서버 연결만 바꿉니다.
+
+- `@/db/server` → `static-demo/db.ts`: 브라우저 PGlite(IndexedDB)에 같은 마이그레이션(`static-demo/migrations.ts`, `migrations.test.ts`가 `meta/_journal.json`과 맞는지 봄)과 개발용 시드. 시드를 넣은 지 30분이 지나면 다시 넣습니다.
+- `next-auth`·`next-auth/react` → `static-demo/shims`: 로그인은 `authOptions`의 `authorize`를 그대로 부르고, 세션은 브라우저 저장소(`static-demo/session.ts`).
+- 라우트는 `src/app`의 `*.demo.tsx`(모든 주소를 받는 `[[...slug]]`)이고, `static-demo/static-demo-app.tsx`가 주소 → 평소와 같은 레이아웃·화면을 브라우저에서 풀어 그립니다. 새 화면을 만들면 여기와 `static-demo/paths.ts`에도 더합니다.
+- `/api/*` 라우트(키오스크·예약 API, 크론, 데모 DB 중계)는 정적 데모에 없습니다.
+
 ## Next.js 16 렌더링 규칙 (`cacheComponents`)
 
 이 버전은 학습 데이터와 다를 수 있으니, 작업 전에 `node_modules/next/dist/docs/`의 해당 문서를 확인하세요(`AGENTS.md` 참고).

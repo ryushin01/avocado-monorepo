@@ -4,10 +4,31 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-06
+
+Vercel 팀이 무료 사용량 초과로 2027-01-05까지 일시 중지되어(모든 주소 402) 세 앱의 공개 데모를 Cloudflare Pages로 옮겼다. Workers 무료 요금제(요청당 CPU 10ms)로는 서버에서 PGlite를 여는 백오피스를 돌릴 수 없어, 서버 없이 브라우저만으로 도는 정적 데모 빌드를 더했다. 서버 코드와 평소 빌드는 그대로다.
+
+### 추가
+
+- 정적 데모 빌드 `pnpm --filter <앱> build:static`(`NEXT_PUBLIC_STATIC_DEMO=1`)과 배포 `deploy:static`(wrangler, 이 Mac에서). 라우트는 `src/app`의 `*.demo.tsx`만 쓰고, 화면·서버 액션·저장소 코드는 그대로 브라우저 번들에 넣은 뒤 서버 연결(`next/cache`·`next/server`·`next/headers`, `server-only`, `"use server"`)만 브라우저용으로 바꾼다(`packages/config/static-demo`). 서버 컴포넌트 화면은 브라우저에서 미리 풀어 그린다(`@avocado/ui/static-demo/router`).
+- 백오피스 정적 데모: 브라우저 PGlite(IndexedDB)에 서버와 같은 마이그레이션·개발용 시드를 넣고, 로그인은 서버와 같은 `authorize`로 확인해 세션을 브라우저 저장소에 둔다(`apps/admin/src/static-demo`). 30분이 지나면 처음 상태로 돌아간다.
+- 키오스크·홍보 사이트 온라인 예약의 정적 데모: 백오피스 API 대신 같은 경로·응답 모양으로 답하는 브라우저 안 가짜 백오피스(`static-demo-backoffice.ts`, `static-demo-booking.ts`). 키오스크 예약 확인은 전화번호 뒷자리 1234·5678.
+- 빌드 결과에 Cloudflare Pages `_headers`를 쓰는 `write-static-headers`. 보안 헤더 값은 운영과 같은 `securityHeaders()`이고, 브라우저에서 WebAssembly를 쓰는 백오피스만 `script-src`에 `'wasm-unsafe-eval'`을 더한다.
+
+### 바뀜
+
+- 공개 데모 주소: https://avocado-web-ryushin01.pages.dev/ · https://avocado-admin-ryushin01.pages.dev/ · https://avocado-kiosk-ryushin01.pages.dev/ (README·AGENTS.md·`docs/demo.md`·`docs/RUNBOOK.md`·`docs/deployment.md`).
+- 데모 안내: 정적 데모에서는 데이터가 이 브라우저에만 저장되고 세 데모가 서로 이어지지 않는다고 알린다. 홍보 사이트 정적 데모는 이미지 최적화 서버가 없어 게임 표지를 처음부터 함께 배포한 썸네일로 보여 준다.
+- 문서: `docs/deployment.md`에 Cloudflare Pages 배포와 Vercel로 되돌리는 방법(마지막 Vercel 판 `v1.3.3`)을 적었다.
+
 ### 고침
 
 - 커밋 전 검사(husky → lint-staged)가 `.ts`·`.tsx`·`.mjs` 파일을 커밋할 때 루트에 없는 `eslint`를 부르다 `ENOENT`로 실패하던 것을 고쳤다. 설정을 `lint-staged.config.mjs`로 옮기고, 파일을 가장 가까운 ESLint 설정 폴더(앱·`packages/ui`)별로 묶어 그 폴더에서 `eslint --fix`를 돌린다. 설정이 없는 곳(`pnpm lint`도 보지 않는 곳)은 Prettier만 돈다.
 - 루트 파일만 바뀐 PR에서 CI `static`이 실패하던 것을 고쳤다. 바뀐 패키지만 검사하면(`--affected`) 커버리지 결과가 하나도 없어 `coverage-report.mjs`가 실패했는데, 이때는 비교를 건너뛴다.
+
+### 제거
+
+- 세 앱의 `vercel.json`(`main`만 배포, 백오피스 보관 기간 정리 크론). 되돌릴 때 `v1.3.3`에서 되살린다.
 
 ## [1.3.3] - 2026-12-05
 

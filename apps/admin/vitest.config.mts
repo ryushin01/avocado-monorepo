@@ -2,7 +2,14 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // 정적 데모의 브라우저 DB는 마이그레이션 SQL을 문자열로 가져온다(next.config.ts의 "*.sql" 규칙과 같게).
+    {
+      name: "sql-as-text",
+      transform: (code, id) => (id.endsWith(".sql") ? `export default ${JSON.stringify(code)};` : undefined),
+    },
+  ],
   resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",

@@ -9,6 +9,14 @@ export function isDemoMode(): boolean {
   return process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 }
 
+/**
+ * 정적 데모(Cloudflare Pages): 서버 없이 브라우저만으로 돈다(DB는 이 브라우저의 PGlite, 로그인은 브라우저 저장소).
+ * NEXT_PUBLIC_DEMO_MODE=1과 함께 켠다(build:static).
+ */
+export function isStaticDemo(): boolean {
+  return process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+}
+
 /** 방문자가 바꾼 데모 데이터를 처음 상태로 되돌리는 간격(분). 메모리 DB는 서버가 쉬었다 다시 켜질 때도 처음 상태가 된다. */
 export const DEMO_RESET_MINUTES = 30;
 

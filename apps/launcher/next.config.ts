@@ -1,4 +1,5 @@
 import { securityHeaders } from "@avocado/config/security-headers";
+import { isStaticDemoBuild, staticDemoConfig } from "@avocado/config/static-demo/next-config.mjs";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
@@ -38,9 +39,13 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
+// 정적 데모 빌드(Cloudflare Pages 공개 데모): 백오피스 대신 브라우저 안 가짜 백오피스가 응답한다.
+const staticDemo = isStaticDemoBuild();
+
+export default withSentryConfig(staticDemo ? staticDemoConfig(nextConfig) : nextConfig, {
   // 브라우저는 같은 주소(/monitoring)로만 보낸다. CSP의 connect-src 'self'를 넓히지 않아도 된다.
-  tunnelRoute: "/monitoring",
+  // 정적 데모는 서버가 없어 터널을 두지 않는다.
+  tunnelRoute: staticDemo ? undefined : "/monitoring",
   silent: true,
   telemetry: false,
   // 소스맵 올리기는 SENTRY_AUTH_TOKEN이 있을 때만 동작한다.

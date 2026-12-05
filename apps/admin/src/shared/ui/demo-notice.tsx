@@ -1,4 +1,4 @@
-import { DEMO_RESET_MINUTES, demoKioskUrl, isDemoMode } from "@/shared/config";
+import { DEMO_RESET_MINUTES, demoKioskUrl, isDemoMode, isStaticDemo } from "@/shared/config";
 
 /**
  * 공개 데모에서만 보이는 안내 띠. 데이터가 가상이고 곧 처음 상태로 돌아간다는 것을 알린다.
@@ -7,6 +7,17 @@ import { DEMO_RESET_MINUTES, demoKioskUrl, isDemoMode } from "@/shared/config";
 export function DemoNotice({ offline = false }: { offline?: boolean }) {
   if (!isDemoMode()) return null;
   const kioskUrl = demoKioskUrl();
+  if (isStaticDemo()) {
+    // 정적 데모는 데이터가 이 브라우저에만 있어 키오스크 데모와 이어지지 않는다.
+    return (
+      <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 md:px-6 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-50">
+        <p>
+          <strong className="font-semibold">공개 데모</strong> · 가상 데이터이며 이 브라우저에만 저장됩니다. 바꾼 내용은{" "}
+          {DEMO_RESET_MINUTES}분이 지나면 처음 상태로 돌아갑니다.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 md:px-6 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-50">
       <p>

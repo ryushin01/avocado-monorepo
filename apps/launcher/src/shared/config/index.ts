@@ -1,1 +1,1 @@
-export { demoBackofficeUrl, isDemoMode } from "./demo";
+export { demoBackofficeUrl, isDemoMode, isStaticDemo } from "./demo";

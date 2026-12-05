@@ -16,3 +16,4 @@ apps/admin/src/db/migrations
 packages/domain/assets
 .impeccable
 .playwright-mcp
+.wrangler

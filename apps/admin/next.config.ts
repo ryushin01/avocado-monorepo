@@ -1,4 +1,5 @@
 import { securityHeaders } from "@avocado/config/security-headers";
+import { isStaticDemoBuild, staticDemoConfig } from "@avocado/config/static-demo/next-config.mjs";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
@@ -28,12 +29,29 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  // 브라우저는 같은 주소(/monitoring)로만 보낸다. CSP의 connect-src 'self'를 넓히지 않아도 된다.
-  tunnelRoute: "/monitoring",
-  silent: true,
-  telemetry: false,
-  // 소스맵 올리기는 SENTRY_AUTH_TOKEN이 있을 때만 동작한다.
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-});
+// 정적 데모 빌드(Cloudflare Pages 공개 데모): DB는 브라우저 PGlite(IndexedDB), 로그인은 브라우저 저장소(src/static-demo).
+const staticDemo = isStaticDemoBuild();
+const shim = (name: string) => ({ browser: `./src/static-demo/shims/${name}.ts` });
+
+export default withSentryConfig(
+  staticDemo
+    ? staticDemoConfig(nextConfig, {
+        resolveAlias: {
+          "next-auth": shim("next-auth"),
+          "next-auth/react": shim("next-auth-react"),
+          "next-auth/providers/credentials": shim("next-auth-credentials"),
+          "@/db/server": { browser: "./src/static-demo/db.ts" },
+        },
+      })
+    : nextConfig,
+  {
+    // 브라우저는 같은 주소(/monitoring)로만 보낸다. CSP의 connect-src 'self'를 넓히지 않아도 된다.
+    // 정적 데모는 서버가 없어 터널을 두지 않는다.
+    tunnelRoute: staticDemo ? undefined : "/monitoring",
+    silent: true,
+    telemetry: false,
+    // 소스맵 올리기는 SENTRY_AUTH_TOKEN이 있을 때만 동작한다.
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+  },
+);

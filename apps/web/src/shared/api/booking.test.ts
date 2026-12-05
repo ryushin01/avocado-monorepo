@@ -172,3 +172,30 @@ describe("백오피스 예약 API 호출", () => {
     expect(logs()).toEqual([expect.objectContaining({ event: "booking_unreachable" })]);
   });
 });
+
+describe("정적 데모(서버 없음)", () => {
+  beforeEach(() => {
+    vi.stubEnv("NEXT_PUBLIC_STATIC_DEMO", "1");
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("백오피스를 부르지 않고 브라우저 안 가짜 백오피스의 응답을 같은 규칙으로 읽는다", async () => {
+    const { fetchBookingOptions: options, submitBooking: submit } = await import("./booking");
+    expect(await options()).toMatchObject({ ok: true, data: { maxPartySize: 8 } });
+    expect(
+      await submit("c_gangnam", { date: "", time: "", partySize: 0, name: "", phone: "", agreed: false }),
+    ).toMatchObject({
+      ok: false,
+      reason: "rejected",
+      error: { code: "invalid" },
+    });
+  });
+});

@@ -4,12 +4,15 @@
 // 렌더링해야 하고 Partial Prefetching과 함께 쓸 수 없다(Next.js CSP 문서). 그래서 외부 스크립트와
 // 프레임 삽입, base·form 변조를 막는 데까지만 적용한다.
 
-/** @param {{ imgSrc?: string[] }} [options] imgSrc: 'self' 외에 이미지를 불러올 곳 */
-export function securityHeaders({ imgSrc = [] } = {}) {
+/**
+ * @param {{ imgSrc?: string[], wasm?: boolean }} [options]
+ * imgSrc: 'self' 외에 이미지를 불러올 곳. wasm: 브라우저에서 WebAssembly를 돌리는지(정적 데모의 브라우저 PGlite)
+ */
+export function securityHeaders({ imgSrc = [], wasm = false } = {}) {
   const dev = process.env.NODE_ENV === "development";
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    `script-src 'self' 'unsafe-inline'${wasm ? " 'wasm-unsafe-eval'" : ""}${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src ${["'self'", "data:", "blob:", ...imgSrc].join(" ")}`,
     "font-src 'self' data:",

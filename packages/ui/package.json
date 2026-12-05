@@ -1,13 +1,14 @@
 {
   "name": "@avocado/ui",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "exports": {
     "./components/*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./lib/*": "./src/lib/*.ts",
-    "./styles.css": "./src/styles/globals.css"
+    "./styles.css": "./src/styles/globals.css",
+    "./static-demo/*": "./src/static-demo/*.ts"
   },
   "scripts": {
     "typecheck": "tsc7 --noEmit",

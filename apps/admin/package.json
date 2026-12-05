@@ -1,10 +1,12 @@
 {
   "name": "@avocado/admin",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "private": true,
   "scripts": {
     "dev": "copy-catalog-assets public && next dev --port 3000",
     "build": "copy-catalog-assets public && next build",
+    "build:static": "copy-catalog-assets public && NEXT_PUBLIC_STATIC_DEMO=1 NEXT_PUBLIC_DEMO_MODE=1 next build && write-static-headers out --img-src http: https: --wasm",
+    "deploy:static": "pnpm dlx wrangler@4.161.0 pages deploy out --project-name avocado-admin-ryushin01 --branch main --commit-dirty=true",
     "analyze": "next analyze",
     "start": "next start --port 3000",
     "preview": "NEXTAUTH_URL=http://localhost:3000 NEXTAUTH_SECRET=local-preview-only-not-secret PGLITE_DATA_DIR=memory:// SEED_DEMO=1 BOOKING_API_TOKEN=local-preview-booking next start --port 3000",

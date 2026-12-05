@@ -99,7 +99,7 @@
   --font-sans:
     "Instrument Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
   --font-mono:
-    "IBM Plex Mono", ui-monospace, "SF Mono", menlo, consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
   --font-heading: var(--font-sans);
 }
 
@@ -112,7 +112,7 @@
 body,
 [data-slot="sidebar-inset"] {
   background-color: var(--ground);
-  background-image: radial-gradient(circle, rgb(17 17 16 / 20%) 0.55px, transparent 0.85px);
+  background-image: radial-gradient(circle, rgb(17 17 16 / 0.2) 0.55px, transparent 0.85px);
   background-size: 4px 4px;
 }
 
@@ -186,7 +186,7 @@ body,
 [data-slot="select-content"],
 [data-slot="combobox-content"] {
   border: 1px solid var(--ink);
-  box-shadow: 6px 6px 0 rgb(17 17 16 / 12%);
+  box-shadow: 6px 6px 0 rgb(17 17 16 / 0.12);
 
   --tw-ring-shadow: 0 0 #0000;
 }
@@ -194,7 +194,7 @@ body,
 [data-slot="dialog-overlay"],
 [data-slot="alert-dialog-overlay"],
 [data-slot="sheet-overlay"] {
-  background-color: rgb(17 17 16 / 45%);
+  background-color: rgb(17 17 16 / 0.45);
   backdrop-filter: none;
 }
 

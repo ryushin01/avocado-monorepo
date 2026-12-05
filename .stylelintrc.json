@@ -29,6 +29,15 @@
       {
         "message": "클래스 이름은 kebab-case(BEM의 __·-- 허용, Tailwind 유틸리티의 이스케이프 문자 허용)여야 합니다"
       }
+    ],
+    "alpha-value-notation": "number",
+    "lightness-notation": "number",
+    "hue-degree-notation": "number",
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreProperties": ["font-family", "/^--font/"]
+      }
     ]
   }
 }

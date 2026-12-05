@@ -7,6 +7,7 @@
 ### 고침
 
 - 커밋 전 검사(husky → lint-staged)가 `.ts`·`.tsx`·`.mjs` 파일을 커밋할 때 루트에 없는 `eslint`를 부르다 `ENOENT`로 실패하던 것을 고쳤다. 설정을 `lint-staged.config.mjs`로 옮기고, 파일을 가장 가까운 ESLint 설정 폴더(앱·`packages/ui`)별로 묶어 그 폴더에서 `eslint --fix`를 돌린다. 설정이 없는 곳(`pnpm lint`도 보지 않는 곳)은 Prettier만 돈다.
+- 루트 파일만 바뀐 PR에서 CI `static`이 실패하던 것을 고쳤다. 바뀐 패키지만 검사하면(`--affected`) 커버리지 결과가 하나도 없어 `coverage-report.mjs`가 실패했는데, 이때는 비교를 건너뛴다.
 
 ## [1.3.3] - 2026-12-05
 

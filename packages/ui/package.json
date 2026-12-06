@@ -41,7 +41,7 @@
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "10.6.8",
     "@storybook/addon-docs": "10.6.8",
-    "@storybook/nextjs-vite": "10.6.8",
+    "@storybook/nextjs-vite": "11.0.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",

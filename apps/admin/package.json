@@ -59,7 +59,7 @@
     "@electric-sql/pglite-tools": "0.5.0",
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@playwright/test": "^1.65.1",
-    "@storybook/nextjs-vite": "10.6.8",
+    "@storybook/nextjs-vite": "11.0.2",
     "@tailwindcss/turbopack": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

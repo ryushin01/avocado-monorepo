@@ -10,6 +10,7 @@
 
 - 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)
 - 의존성: Dependabot 갱신을 같은 내용으로 반영 — `@electric-sql/pglite` 0.5.16 → 0.6.0, `@sentry/nextjs` ^11.13.0 → ^11.17.0, `@tanstack/react-virtual` ^3.14.26 → ^3.14.28, `lucide-react` ^1.74.0 → ^1.79.0, `recharts` ^3.11.0 → ^3.11.1, `@electric-sql/pglite-tools` 0.4.16 → 0.5.0, `@storybook/nextjs-vite` 10.6.7 → 10.6.8, `@testing-library/jest-dom` ^7.0.1 → ^8.0.0, `posthog-js` 1.447.6 → 1.454.2, `@storybook/addon-a11y` 10.6.7 → 10.6.8, `@storybook/addon-docs` 10.6.7 → 10.6.8, `storybook` 10.6.7 → 10.6.8
+- 백오피스 CSS 번들 예산을 22 kB → 22.1 kB로 올림(의존성 수 버전이 올라 gzip 크기가 2바이트 늘어남)
 
 ## [1.4.1] - 2026-12-06
 

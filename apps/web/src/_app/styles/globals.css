@@ -14,9 +14,18 @@
   /* 초점 표시는 흰 패널에서도 잘 보이도록 진한 주황을 유지한다. */
   --ring: #ff5100;
 
-  /* Fontsource 패키지(root-layout.tsx에서 가져옴)의 글꼴 이름 */
-  --font-comfortaa: "Comfortaa Variable";
-  --font-gowun-dodum: "Gowun Dodum";
+  /* Fontsource 패키지(root-layout.tsx에서 가져옴)와 아래 @font-face의 글꼴 이름 */
+  --font-quicksand: "Quicksand Variable";
+  --font-nanum-round: "Avocado Round";
+}
+
+/* 나눔스퀘어라운드(네이버 나눔글꼴, SIL OFL): 한글 완성형과 소스에 쓰인 글자만 남긴 파일. 굵기는 400 하나뿐 */
+@font-face {
+  font-family: "Avocado Round";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/nanum-square-round.woff2") format("woff2");
 }
 
 @theme inline {
@@ -26,20 +35,20 @@
    * 한글은 각 운영체제의 고딕(Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR).
    */
   --font-sans:
-    var(--font-comfortaa), var(--font-gowun-dodum), "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+    var(--font-quicksand), var(--font-nanum-round), "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
     "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
   --font-heading:
-    var(--font-comfortaa), var(--font-gowun-dodum), "Arial Rounded MT Bold", "Apple SD Gothic Neo", "Malgun Gothic",
+    var(--font-quicksand), var(--font-nanum-round), "Arial Rounded MT Bold", "Apple SD Gothic Neo", "Malgun Gothic",
     "Noto Sans CJK KR", sans-serif;
   --font-stat:
-    var(--font-comfortaa), var(--font-gowun-dodum), "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+    var(--font-quicksand), var(--font-nanum-round), "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
     "Malgun Gothic", sans-serif;
   --color-page: #111;
   --color-brand-green: #76cc1c;
   --color-brand-orange: #ff5100;
 }
 
-/* 주아는 굵기가 하나라, font-bold에서 브라우저가 가짜 굵기를 만들지 않게 한다. */
+/* 나눔스퀘어라운드는 굵기가 400 하나라, font-bold에서 브라우저가 가짜 굵기를 만들지 않게 한다. */
 @layer base {
   h1,
   h2,

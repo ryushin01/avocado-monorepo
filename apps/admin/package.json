@@ -1,6 +1,6 @@
 {
   "name": "@avocado/admin",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "private": true,
   "scripts": {
     "dev": "copy-catalog-assets public && next dev --port 3000",

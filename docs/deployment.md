@@ -146,7 +146,7 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 | 키오스크(`apps/launcher`) | `avocado-kiosk-ryushin01` | https://avocado-kiosk-ryushin01.pages.dev/ |
 
 - **왜 Workers가 아니라 정적 배포인가:** Workers 무료 요금제는 요청당 CPU 10ms입니다. 백오피스는 서버에서 PGlite를 열어야 하고(처음 열 때 CPU 약 2.6초), 공유 DB(Neon)를 쓰려면 DB 주소·`NEXTAUTH_SECRET` 같은 비밀값을 Cloudflare에 넣어야 해서, 서버 없이 브라우저만으로 도는 정적 데모로 바꿨습니다.
-- **배포(이 Mac에서, 자동 배포 없음):** `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(OAuth 로그인 필요)로 올립니다. 저장소 시크릿에 Cloudflare 토큰이 없어 CI 배포 워크플로는 두지 않았습니다.
+- **배포:** `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 세 앱을 차례로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뜀). 손으로 올릴 때는 Deploy를 수동 실행하거나, 이 Mac에서 `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(이 Mac에서는 OAuth 로그인 필요)로 올립니다.
 - **환경 변수·비밀값:** 필요 없습니다. 홍보 사이트의 공유 정보·`sitemap.xml` 주소는 `build:static`이 `SITE_URL`로 넣습니다.
 - **Pages 프로젝트 만들기(처음 한 번):** Cloudflare API `POST /accounts/<계정>/pages/projects`(`{"name":"<프로젝트>","production_branch":"main"}`). `wrangler pages project create`는 쓰지 않습니다.
 - **확인:** 세 주소의 주요 화면이 200이고 보안 헤더(`content-security-policy` 등)가 붙는지 `curl -I`로 봅니다. 화면은 브라우저에서 데이터를 불러오므로 실제 동작은 브라우저로 봅니다.

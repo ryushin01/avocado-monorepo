@@ -68,7 +68,7 @@
 
 ## 7. 배포·릴리스
 
-- 공개 데모는 Cloudflare Pages 프로젝트 `avocado-web-ryushin01`(`apps/web`), `avocado-admin-ryushin01`(`apps/admin`), `avocado-kiosk-ryushin01`(`apps/launcher`)입니다(2026-12-06 Vercel 팀 일시 중지로 옮김). 자동 배포는 없고 병합한 뒤 이 Mac에서 `pnpm --filter <앱> build:static && pnpm --filter <앱> deploy:static`으로 올립니다(wrangler OAuth). 보안 헤더는 빌드가 `out/_headers`로 씁니다.
+- 공개 데모는 Cloudflare Pages 프로젝트 `avocado-web-ryushin01`(`apps/web`), `avocado-admin-ryushin01`(`apps/admin`), `avocado-kiosk-ryushin01`(`apps/launcher`)입니다(2026-12-06 Vercel 팀 일시 중지로 옮김). `main`에 병합되면 `.github/workflows/deploy.yml`이 세 앱을 `build:static`·`deploy:static`으로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뜀). 이 Mac에서도 `pnpm --filter <앱> build:static && pnpm --filter <앱> deploy:static`으로 올릴 수 있습니다(wrangler OAuth). 보안 헤더는 빌드가 `out/_headers`로 씁니다.
 - 정적 데모 빌드(`build:static`, `NEXT_PUBLIC_STATIC_DEMO=1`): 라우트는 `src/app`의 `*.demo.tsx`만 쓰고, 화면·서버 액션·저장소 코드는 그대로 브라우저 번들에 넣은 뒤 서버 연결만 브라우저용으로 바꿉니다(`packages/config/static-demo`, `@avocado/ui/static-demo`). 백오피스는 브라우저 PGlite(IndexedDB)+같은 마이그레이션·시드와 브라우저 저장소 로그인(`apps/admin/src/static-demo`), 키오스크·홍보 사이트 예약은 브라우저 안 가짜 백오피스(`shared/api/static-demo-*.ts`)를 씁니다. 세 데모는 서로 이어지지 않습니다. 자세한 내용은 `docs/demo.md`.
 - 서버 모드 데모(Vercel, 되돌릴 때): `NEXT_PUBLIC_DEMO_MODE=1`만 켜고 평소 빌드. 백오피스는 데모 전용 Neon DB(`DATABASE_URL`)를 쓰고 없으면 메모리 PGlite로 대신합니다. 데모 모드가 꺼지면 원래대로 동작해야 합니다. 되돌리는 법은 `docs/deployment.md`.
 - 보관 기간 정리(`/api/cron/retention`, `CRON_SECRET`)는 서버 배포에서 하루 한 번 부릅니다(Vercel Cron 설정은 1.4.0에서 `vercel.json`과 함께 지웠고, 되돌릴 때 다시 넣음).

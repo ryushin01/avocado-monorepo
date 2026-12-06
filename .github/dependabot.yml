@@ -3,8 +3,16 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "build(deps)"
+      prefix-development: "build(deps-dev)"
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
     cooldown:
       default-days: 3
     open-pull-requests-limit: 5

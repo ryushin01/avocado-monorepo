@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-06
+
+### 변경
+
+- 배포 자동화: `main`에 병합되면 `.github/workflows/deploy.yml`이 세 앱을 `build:static`·`deploy:static`으로 Cloudflare Pages에 올림. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜀. 이 Mac에서 올리는 방법도 그대로 둠
+- 배포 문서(AGENTS·README·RUNBOOK·deployment)를 자동 배포 기준으로 고침
+- 이 문서 아래의 버전 비교 링크가 1.2.1에서 멈춰 있던 것을 1.4.1까지 채움
+
 ## [1.4.0] - 2026-12-06
 
 Vercel 팀이 무료 사용량 초과로 2027-01-05까지 일시 중지되어(모든 주소 402) 세 앱의 공개 데모를 Cloudflare Pages로 옮겼다. Workers 무료 요금제(요청당 CPU 10ms)로는 서버에서 PGlite를 여는 백오피스를 돌릴 수 없어, 서버 없이 브라우저만으로 도는 정적 데모 빌드를 더했다. 서버 코드와 평소 빌드는 그대로다.
@@ -295,7 +303,20 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.3...v1.4.0
+[1.3.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.2...v1.3.3
+[1.3.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.1...v1.3.2
+[1.3.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.8...v1.3.0
+[1.2.8]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.7...v1.2.8
+[1.2.7]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.6...v1.2.7
+[1.2.6]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.5...v1.2.6
+[1.2.5]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.4...v1.2.5
+[1.2.4]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.3...v1.2.4
+[1.2.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.2...v1.2.3
+[1.2.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.0.0...v1.1.0

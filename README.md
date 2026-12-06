@@ -169,23 +169,25 @@ docs/
 
 ## 웹 폰트
 
-| 글꼴             | 쓰는 곳                                          | 굵기         |
-| ---------------- | ------------------------------------------------ | ------------ |
-| Quicksand        | 홍보 사이트 영문·숫자 (제목·본문·수치)           | 300~700 가변 |
-| 나눔스퀘어라운드 | 홍보 사이트 한글 (제목·본문·수치 옆 글자)        | 400          |
-| Geist            | 런처(영문·숫자 본문)                             | 가변         |
-| Playfair Display | 런처 영문 큰 제목(한글은 운영체제 명조)          | 400~900 가변 |
-| Instrument Sans  | 백오피스 영문·숫자 (제목·본문)                   | 400~700 가변 |
-| IBM Plex Mono    | 백오피스 고정폭 (경로 칩·라벨·표 머리·차트 수치) | 400·500      |
+| 글꼴             | 쓰는 곳                                            | 굵기          |
+| ---------------- | -------------------------------------------------- | ------------- |
+| Quicksand        | 홍보 사이트 영문·숫자 (제목·본문·수치)             | 300~700 가변  |
+| 나눔스퀘어라운드 | 홍보 사이트 한글 (제목·본문·수치 옆 글자)          | 400           |
+| Geist            | 런처(영문·숫자 본문)                               | 가변          |
+| Playfair Display | 런처 영문 큰 제목(한글은 운영체제 명조)            | 400~900 가변  |
+| DM Sans          | 백오피스 영문·숫자 (제목·본문)                     | 100~1000 가변 |
+| Gothic A1        | 백오피스 한글 (제목·본문, 쓰는 글자만 남긴 서브셋) | 400·700       |
+| IBM Plex Mono    | 백오피스 고정폭 (경로 칩·라벨·표 머리·차트 수치)   | 400·500       |
 
-저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 npm 패키지(Geist는 `geist`, 나머지는 Fontsource `@fontsource-variable/quicksand`·`@fontsource-variable/playfair-display`·`@fontsource-variable/instrument-sans`·`@fontsource/ibm-plex-mono`)에 든 파일을 함께 배포해 같은 사이트에서 제공하므로, 빌드할 때도 글꼴 서버에 접속하지 않습니다. 나눔스퀘어라운드는 한글 완성형과 소스에 쓰인 글자만 남긴 woff2(`apps/web/src/_app/styles/fonts`, 약 170KB)를 저장소에 두고 `@font-face`로 씁니다. 백오피스의 한글은 KoPub World 돋움(눈누, 복제·배포 금지)이 허용되지 않아 적용하지 않고 기존 글꼴을 유지합니다.
+저작자·라이선스·원본은 아래 출처 표에 있습니다. 모두 npm 패키지(Geist는 `geist`, 나머지는 Fontsource `@fontsource-variable/quicksand`·`@fontsource-variable/playfair-display`·`@fontsource-variable/dm-sans`·`@fontsource/ibm-plex-mono`)에 든 파일을 함께 배포해 같은 사이트에서 제공하므로, 빌드할 때도 글꼴 서버에 접속하지 않습니다. 나눔스퀘어라운드는 한글 완성형과 소스에 쓰인 글자만 남긴 woff2(`apps/web/src/_app/styles/fonts`, 약 170KB)를 저장소에 두고 `@font-face`로 씁니다. 백오피스의 한글은 KoPub World 돋움(눈누, 복제·배포 금지)이 허용되지 않아 적용하지 않고 기존 글꼴을 유지합니다.
 
 ## 출처
 
 | 자료                                                                             | 저작자                                                                                | 사용 허락                                                                                                                                                               | 원본                                                                                                   |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Geist 글꼴                                                                       | The Geist Project Authors(Vercel)                                                     | SIL OFL 1.1                                                                                                                                                             | [vercel/geist-font](https://github.com/vercel/geist-font)                                              |
-| Instrument Sans 글꼴                                                             | The Instrument Sans Project Authors                                                   | SIL OFL 1.1                                                                                                                                                             | [Instrument/instrument-sans](https://github.com/Instrument/instrument-sans)                            |
+| DM Sans 글꼴                                                                     | The DM Sans Project Authors(Colophon Foundry)                                         | SIL OFL 1.1                                                                                                                                                             | [Instrument/instrument-sans](https://github.com/Instrument/instrument-sans)                            |
+| Gothic A1 글꼴(백오피스 한글)                                                    | HanYang I&C                                                                           | SIL OFL 1.1                                                                                                                                                             | [Instrument/instrument-sans](https://github.com/Instrument/instrument-sans)                            |
 | IBM Plex Mono 글꼴                                                               | IBM Corp.                                                                             | SIL OFL 1.1                                                                                                                                                             | [IBM/plex](https://github.com/IBM/plex)                                                                |
 | 나눔스퀘어라운드 글꼴(쓰는 글자만 남긴 서브셋, `apps/web/scripts/build-font.py`) | NAVER Corp.(네이버 나눔글꼴)                                                          | SIL OFL 1.1                                                                                                                                                             | [yangheeryu/Gowun-Dodum](https://github.com/yangheeryu/Gowun-Dodum)                                    |
 | Quicksand 글꼴                                                                   | The Quicksand Project Authors                                                         | SIL OFL 1.1                                                                                                                                                             | [Google Fonts](https://fonts.google.com/specimen/Comfortaa)                                            |

@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-07
+
+### 변경
+
+- 폰트 처방전 10차: 백오피스 영문·숫자를 Instrument Sans에서 DM Sans(OFL, Fontsource 가변)로, 한글을 Gothic A1(HanYang I&C, SIL OFL 1.1, 한글 완성형과 소스에 쓰인 글자만 남긴 400·700 서브셋 각 약 170KB, 이름표 "Avocado Admin Gothic", `apps/admin/scripts/fonts/build-gothic-a1.py`)로 바꿈. 라벨·경로 칩의 IBM Plex Mono(고정폭)는 그대로
+- 제거: `@fontsource-variable/instrument-sans`
+- 번들 예산: 백오피스 CSS 한도를 22.1 kB → 22.2 kB로 올림(한글 `@font-face` 두 개가 늘어 20바이트 초과)
+
 ## [1.4.3] - 2026-12-06
 
 ### 변경
@@ -319,7 +327,8 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.4...HEAD
+[1.4.4]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.0...v1.4.1

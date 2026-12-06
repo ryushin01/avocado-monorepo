@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-06
+
+### 변경
+
+- 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고)으로 올림(개발 도구 경로)
+- 의존성: Dependabot 갱신을 같은 내용으로 반영 — `@electric-sql/pglite` 0.5.16 → 0.6.0, `@sentry/nextjs` ^11.13.0 → ^11.17.0, `@tanstack/react-virtual` ^3.14.26 → ^3.14.28, `lucide-react` ^1.74.0 → ^1.79.0, `recharts` ^3.11.0 → ^3.11.1, `@electric-sql/pglite-tools` 0.4.16 → 0.5.0, `@storybook/nextjs-vite` 10.6.7 → 10.6.8, `@testing-library/jest-dom` ^7.0.1 → ^8.0.0, `posthog-js` 1.447.6 → 1.454.2, `@storybook/addon-a11y` 10.6.7 → 10.6.8, `@storybook/addon-docs` 10.6.7 → 10.6.8, `storybook` 10.6.7 → 10.6.8
+
 ## [1.4.1] - 2026-12-06
 
 ### 변경
@@ -303,7 +310,8 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.2...v1.3.3

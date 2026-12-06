@@ -95,9 +95,30 @@
   word-spacing: -0.3em;
 }
 
+/*
+ * 한글: Gothic A1(HanYang I&C, SIL OFL 1.1) 중 한글 완성형과 소스에 쓰인 글자만 남긴 파일.
+ * 만드는 법은 scripts/fonts/build-gothic-a1.py. 영문·숫자는 DM Sans가 먼저 맡는다.
+ */
+@font-face {
+  font-family: "Avocado Admin Gothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/gothic-a1-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Avocado Admin Gothic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/gothic-a1-700.woff2") format("woff2");
+}
+
 @theme inline {
   --font-sans:
-    "Instrument Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
+    "DM Sans Variable", "Avocado Admin Gothic", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui,
+    sans-serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", "Malgun Gothic", monospace;
   --font-heading: var(--font-sans);

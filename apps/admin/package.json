@@ -1,6 +1,6 @@
 {
   "name": "@avocado/admin",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "scripts": {
     "dev": "copy-catalog-assets public && next dev --port 3000",
@@ -33,7 +33,7 @@
     "@avocado/ui": "workspace:*",
     "@date-fns/tz": "^1.5.0",
     "@electric-sql/pglite": "0.6.0",
-    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@sentry/nextjs": "^11.17.0",
     "@tanstack/react-table": "^9.3.1",

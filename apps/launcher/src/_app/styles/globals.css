@@ -37,12 +37,12 @@
 
 @theme inline {
   /*
-   * 큰 제목의 가는 세리프. 새 의존성·외부 요청 없이 기기에 있는 글꼴만 쓴다
-   * (Apple 기기는 Didot·AppleMyungjo, 그 밖에는 운영체제 명조로 이어짐).
+   * 큰 제목의 세리프. 영문은 Playfair Display(패키지 파일을 함께 배포, 외부 요청 없음),
+   * 한글은 기기에 있는 명조(Apple 기기는 AppleMyungjo, 그 밖에는 운영체제 명조)로 이어짐.
    */
   --font-serif:
-    "Didot", "Bodoni 72", "Bodoni MT", "Iowan Old Style", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif CJK KR",
-    "Batang", "Times New Roman", serif;
+    "Playfair Display Variable", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif CJK KR", "Batang", "Times New Roman",
+    serif;
 }
 
 /* 키오스크: 길게 눌러도 글자 선택·메뉴가 뜨지 않게 한다. */

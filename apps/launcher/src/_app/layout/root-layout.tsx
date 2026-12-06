@@ -6,6 +6,8 @@ import { GeistSans } from "geist/font/sans";
 import { OfflineNotice } from "../pwa/offline-notice";
 import { RegisterServiceWorker } from "../pwa/register-service-worker";
 
+// 영문 큰 제목(font-serif)은 Playfair Display(Fontsource, OFL, 가변 400–900). 한글은 운영체제 명조.
+import "@fontsource-variable/playfair-display/wght.css";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {

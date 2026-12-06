@@ -8,12 +8,11 @@ import { SiteMenuProvider } from "@/widgets/site-header";
 import { BRAND, SHARE_IMAGE, siteUrl } from "@/shared/config";
 import { Pageviews, WebVitals } from "@/shared/lib/analytics";
 
-import "@fontsource-variable/comfortaa/wght.css";
-import "@fontsource/gowun-dodum/400.css";
+import "@fontsource-variable/quicksand/wght.css";
 import "../styles/globals.css";
 
-// 보드게임 카페의 놀이 분위기: 한글은 제목·본문 모두 고운돋움, 영문·숫자는 둥근 Comfortaa.
-// 글꼴은 패키지(Fontsource, OFL)에 든 파일을 함께 배포해 빌드·실행 모두 외부 글꼴 서버 없이 동작한다.
+// 보드게임 카페의 놀이 분위기: 한글은 제목·본문 모두 나눔스퀘어라운드, 영문·숫자는 둥근 Quicksand.
+// 글꼴은 패키지(Fontsource, OFL)와 저장소의 한글 서브셋 파일(styles/fonts, 만드는 법은 scripts/build-font.py)을 함께 배포해 빌드·실행 모두 외부 글꼴 서버 없이 동작한다.
 // 글자 묶음별 조각 파일(unicode-range)이라 미리 받지 않고 화면에 쓰인 조각만 받는다(글꼴 이름은 globals.css의 --font-*).
 
 export const metadata: Metadata = {

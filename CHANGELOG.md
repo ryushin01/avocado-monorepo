@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-06
+
+### 변경
+
+- 화면별 폰트 적용: 홍보 사이트는 영문·숫자 Comfortaa → Quicksand(가변), 한글 고운돋움 → 나눔스퀘어라운드(네이버 나눔글꼴 OFL, 한글 완성형과 소스에 쓰인 글자만 남긴 서브셋 약 170KB, 굵기 400 하나). 키오스크는 영문 큰 제목의 세리프를 Didot·Bodoni 대체 글꼴에서 Playfair Display(가변)로 바꿈(한글은 운영체제 명조 그대로)
+- 백오피스: 한글 KoPub World 돋움은 눈누 라이선스에 "수정·복제·배포 금지"가 있어 적용을 보류하고 기존 글꼴을 그대로 둠(영문은 기존 Instrument Sans 유지 선택)
+- 안 쓰는 `@fontsource-variable/comfortaa`·`@fontsource/gowun-dodum` 제거
+
 ## [1.4.2] - 2026-12-06
 
 ### 변경
@@ -311,7 +319,8 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.3...HEAD
+[1.4.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.3.3...v1.4.0

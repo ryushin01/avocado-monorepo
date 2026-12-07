@@ -1,7 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
-
 import { fetchInventoryAction } from "../api/actions";
 import { InventoryRowActions } from "./inventory-row-actions";
 import { formatGameMeta, GameCategoryBadges, GameThumbnail } from "@/entities/game";
@@ -22,10 +20,7 @@ export function InventoryInfiniteList({
   firstPage: InventoryEntry[];
   total: number;
 }) {
-  const fetchMore = useCallback(
-    (offset: number, limit: number) => fetchInventoryAction(cafeId, filter, offset, limit),
-    [cafeId, filter],
-  );
+  const fetchMore = (offset: number, limit: number) => fetchInventoryAction(cafeId, filter, offset, limit);
 
   return (
     <InfiniteList

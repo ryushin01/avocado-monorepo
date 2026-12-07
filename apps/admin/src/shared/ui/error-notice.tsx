@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 import { Button, buttonVariants } from "@avocado/ui/components/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@avocado/ui/components/card";
+import { captureException } from "@/shared/lib/monitoring";
 
 const LAYOUT = "flex flex-1 items-center justify-center p-6";
 
@@ -24,9 +25,11 @@ export function ErrorNotice({
 }) {
   useEffect(() => {
     console.error(error);
+    captureException(error);
   }, [error]);
 
-  const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined;
+  const digest =
+    error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : undefined;
 
   const card = (
     <Card className="w-full max-w-sm">

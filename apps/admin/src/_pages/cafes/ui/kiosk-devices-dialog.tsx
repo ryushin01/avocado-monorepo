@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, KeyRound, Loader2, Trash2 } from "lucide-react";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useEffectEvent, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription, AlertTitle } from "@avocado/ui/components/alert";
@@ -38,12 +38,12 @@ export function KioskDevicesDialog({
   const [pending, startTransition] = useTransition();
 
   const reload = () => startTransition(async () => setDevices(await listKioskDevicesAction(cafeId)));
+  // effect가 부르는 함수는 effect 이벤트로 감싸 의존성에서 뺀다(lint 예외 없이 열 때·매장이 바뀔 때만 다시 읽음).
+  const onOpen = useEffectEvent(reload);
 
   // 부모가 열 때마다 이 창을 새로 그리므로(key), 보여줬던 토큰은 다시 열면 사라진다.
   useEffect(() => {
-    if (open) reload();
-    // reload는 cafeId만 쓴다
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (open) onOpen();
   }, [open, cafeId]);
 
   const issue = () =>

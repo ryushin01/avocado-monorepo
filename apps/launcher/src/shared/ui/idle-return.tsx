@@ -58,11 +58,13 @@ export function IdleReturn({ seconds = 90 }: { seconds?: number }) {
       setRemaining(null);
       idleTimer = setTimeout(warn, seconds * 1000);
     };
-    ACTIVITY_EVENTS.forEach((e) => window.addEventListener(e, reset, { passive: true }));
+    // 여러 리스너를 signal 하나로 붙여, 정리할 때 abort() 한 번으로 모두 뗀다.
+    const listeners = new AbortController();
+    ACTIVITY_EVENTS.forEach((e) => window.addEventListener(e, reset, { passive: true, signal: listeners.signal }));
     return () => {
       clearTimeout(idleTimer);
       stopCountdown();
-      ACTIVITY_EVENTS.forEach((e) => window.removeEventListener(e, reset));
+      listeners.abort();
     };
   }, [seconds]);
 

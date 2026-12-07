@@ -60,7 +60,11 @@ async function ReservationsContent({ searchParams }: Pick<PageProps<"/reservatio
   const [waitlist, tables] = await Promise.all([listWaitlistToday(cafe.id), listCafeTables(cafe.id)]);
   const today = toKstDate(waitlist.now);
   const date = parseReservationDate(params) ?? today;
-  const reservations = await listReservations(cafe.id, date);
+  // 다른 날짜를 보고 있으면 키오스크 도착 알림에 쓸 오늘 예약도 같은 때에 함께 받는다(차례로 기다리지 않음).
+  const [reservations, todaysReservations] = await Promise.all([
+    listReservations(cafe.id, date),
+    date === today ? undefined : listReservations(cafe.id, today),
+  ]);
 
   const cafeParam = user.role === "admin" ? cafe.id : undefined;
   const dayHref = (offset: number) =>
@@ -72,7 +76,7 @@ async function ReservationsContent({ searchParams }: Pick<PageProps<"/reservatio
   const isOpen = (r: Reservation) => OPEN_RESERVATION_STATUSES.includes(r.status);
   const openReservations = reservations.filter(isOpen);
   // 키오스크 도착 알림은 오늘 예약에만 오므로, 다른 날짜를 보고 있어도 오늘 예약으로 알린다.
-  const todaysOpen = date === today ? openReservations : (await listReservations(cafe.id, today)).filter(isOpen);
+  const todaysOpen = todaysReservations ? todaysReservations.filter(isOpen) : openReservations;
   const arrivals = todaysOpen.filter((r) => r.arrivedAt);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { Delete } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 
 import { Button } from "@avocado/ui/components/button";
 import { cn } from "@avocado/ui/lib/utils";
@@ -25,6 +25,8 @@ export function Keypad({
 }) {
   const [digits, setDigits] = useState("");
   const labelId = useId();
+  // 4자리를 채운 뒤 제출까지 기다리는 타이머. 그 사이 화면을 떠나면 취소해, 사라진 화면에서 제출하지 않게 한다.
+  const submitTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const press = (key: string) => {
     if (disabled) return;
@@ -35,21 +37,25 @@ export function Keypad({
     setDigits(next);
     if (next.length === 4) {
       // 화면에 4자리를 먼저 보여준 뒤 제출한다. (부작용은 상태 갱신 함수 밖에서 한 번만)
-      setTimeout(() => {
+      submitTimer.current = setTimeout(() => {
         onComplete(next);
         setDigits("");
       }, 150);
     }
   };
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (/^\d$/.test(e.key)) press(e.key);
-      else if (e.key === "Backspace") press("back");
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  // 리스너는 한 번만 붙이고, 눌린 키는 늘 최신 상태(digits·disabled)로 처리한다.
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (/^\d$/.test(e.key)) press(e.key);
+    else if (e.key === "Backspace") press("back");
   });
+  useEffect(() => {
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      clearTimeout(submitTimer.current);
+    };
+  }, []);
 
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-6">

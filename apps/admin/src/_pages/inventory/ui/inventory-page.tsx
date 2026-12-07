@@ -13,7 +13,7 @@ import { listCafes } from "@/server/cafes/data";
 import { firstParam } from "@/shared/lib/search-params";
 import { listInventory } from "@/server/inventory/data";
 import { parseInventoryFilter } from "@/entities/inventory/index.server";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 
 export default function InventoryPage({ searchParams }: PageProps<"/inventory">) {
   return (
@@ -52,10 +52,7 @@ async function InventoryContent({ searchParams }: Pick<PageProps<"/inventory">, 
   const listParams = { cafe: cafe.id, ...filter };
   const listKey = JSON.stringify(listParams);
 
-  const first = await listInventory(cafe.id, filter, pageRange(1));
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listInventory(cafe.id, filter, pageRange(page));
+  const { first, current, page, pageCount } = await loadPage(params, (range) => listInventory(cafe.id, filter, range));
 
   const cafeOptions =
     user.role === "admin" ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name })) : undefined;

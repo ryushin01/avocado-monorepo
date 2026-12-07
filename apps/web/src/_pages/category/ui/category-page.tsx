@@ -100,6 +100,7 @@ async function SortedGames({
           <li key={game.bggId}>
             <GameTile
               game={game}
+              morph
               sizes="(min-width: 1536px) 14vw, (min-width: 1280px) 17vw, (min-width: 1024px) 23vw, (min-width: 768px) 33vw, 50vw"
             />
           </li>

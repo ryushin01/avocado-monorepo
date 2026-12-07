@@ -11,7 +11,7 @@ import { getCurrentUser } from "@/server/auth/current-user";
 import { canManageCatalog } from "@/entities/user";
 import { listCatalog } from "@/server/games/data";
 import { parseGameListFilter } from "@/entities/game/index.server";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 
 export default function GamesPage({ searchParams }: PageProps<"/games">) {
   return (
@@ -30,16 +30,14 @@ export default function GamesPage({ searchParams }: PageProps<"/games">) {
 
 async function GamesContent({ searchParams }: Pick<PageProps<"/games">, "searchParams">) {
   const params = await searchParams;
-  const user = await getCurrentUser();
-  const canEdit = canManageCatalog(user);
   const filter = parseGameListFilter(params);
   const filterKey = JSON.stringify(filter);
-
-  const first = await listCatalog(filter, pageRange(1));
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  // 범위를 벗어난 페이지는 마지막 페이지로 맞춘다.
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listCatalog(filter, pageRange(page));
+  // 카탈로그는 누구나 보므로 로그인한 사람과 목록을 함께 받는다(편집 권한만 사람에 따라 다름).
+  const [user, { first, current, page, pageCount }] = await Promise.all([
+    getCurrentUser(),
+    loadPage(params, (range) => listCatalog(filter, range)),
+  ]);
+  const canEdit = canManageCatalog(user);
 
   return (
     <>

@@ -4,7 +4,7 @@ import { PageHeading } from "@/widgets/app-shell";
 import { AuditList } from "./audit-list";
 import { requireRole } from "@/server/auth/guard";
 import { listAuditLogs } from "@/server/audit/data";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 import { ListEmpty, ListSkeleton } from "@/shared/ui/list-empty";
 import { ListPagination } from "@/shared/ui/list-pagination";
 
@@ -28,11 +28,7 @@ export default function AuditPage({ searchParams }: PageProps<"/audit">) {
 async function AuditContent({ searchParams }: Pick<PageProps<"/audit">, "searchParams">) {
   await requireRole(["admin"]);
   const params = await searchParams;
-  const first = await listAuditLogs(pageRange(1));
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  // 범위를 벗어난 페이지는 마지막 페이지로 맞춘다.
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listAuditLogs(pageRange(page));
+  const { first, current, page, pageCount } = await loadPage(params, listAuditLogs);
 
   return (
     <>

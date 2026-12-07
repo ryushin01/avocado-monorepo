@@ -8,8 +8,14 @@ import { GameImage } from "./game-image";
 
 const COVER_SLOT = "inset-x-4 top-4 bottom-20 rounded-md";
 
-/** 표지 카드 (avocado 목록 카드). 10위 안이면 배지를 붙인다. */
-export function GameTile({ game, sizes }: { game: CatalogGame; sizes: string }) {
+/** 목록 표지와 상세 표지를 잇는 화면 전환 이름. 한 화면에 같은 게임이 한 번만 나올 때만 쓴다. */
+export const gameCoverTransition = (bggId: number) => `game-cover-${bggId}`;
+
+/**
+ * 표지 카드 (avocado 목록 카드). 10위 안이면 배지를 붙인다.
+ * morph를 주면 상세 화면의 표지로 이어지는 화면 전환을 건다(홈처럼 같은 게임이 여러 번 나오는 화면에서는 주지 않음).
+ */
+export function GameTile({ game, sizes, morph = false }: { game: CatalogGame; sizes: string; morph?: boolean }) {
   return (
     <Link
       href={`/game/${game.bggId}`}
@@ -22,6 +28,7 @@ export function GameTile({ game, sizes }: { game: CatalogGame; sizes: string }) 
         fill
         sizes={sizes}
         skeletonClassName={COVER_SLOT}
+        transitionName={morph ? gameCoverTransition(game.bggId) : undefined}
         className="object-contain px-4 pt-4 pb-20 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       {game.rank <= 10 && (

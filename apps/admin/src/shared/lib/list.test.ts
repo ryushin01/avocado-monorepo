@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildListHref, getPageWindow, parsePage, slice } from "./list";
+import { buildListHref, getPageWindow, loadPage, parsePage, slice } from "./list";
 
 describe("getPageWindow", () => {
   it("페이지가 적으면 모두 나열한다", () => {
@@ -47,5 +47,43 @@ describe("parsePage / slice", () => {
       total: 5,
     });
     expect(slice([1, 2])).toEqual({ items: [1, 2], total: 2 });
+  });
+});
+
+describe("loadPage", () => {
+  // 1~45번 항목이 있는 가짜 목록(한 쪽 20개 → 3쪽). 받은 범위를 기록해 몇 번 불렀는지 본다.
+  const makeFetch = () => {
+    const calls: number[] = [];
+    const fetchPage = async (range: { offset: number; limit: number }) => {
+      calls.push(range.offset);
+      const all = Array.from({ length: 45 }, (_, i) => i + 1);
+      return { items: all.slice(range.offset, range.offset + range.limit), total: all.length };
+    };
+    return { calls, fetchPage };
+  };
+
+  it("첫 쪽만 보면 한 번만 받는다", async () => {
+    const { calls, fetchPage } = makeFetch();
+    const result = await loadPage({}, fetchPage);
+    expect(result.page).toBe(1);
+    expect(result.pageCount).toBe(3);
+    expect(result.current.items[0]).toBe(1);
+    expect(calls).toEqual([0]);
+  });
+
+  it("2쪽 이상은 첫 쪽과 함께 받아 그대로 쓴다", async () => {
+    const { calls, fetchPage } = makeFetch();
+    const result = await loadPage({ page: "2" }, fetchPage);
+    expect(result.page).toBe(2);
+    expect(result.current.items[0]).toBe(21);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("끝을 넘은 쪽은 마지막 쪽으로 맞춰 다시 받는다", async () => {
+    const { calls, fetchPage } = makeFetch();
+    const result = await loadPage({ page: "9" }, fetchPage);
+    expect(result.page).toBe(3);
+    expect(result.current.items).toEqual([41, 42, 43, 44, 45]);
+    expect(calls).toHaveLength(3);
   });
 });

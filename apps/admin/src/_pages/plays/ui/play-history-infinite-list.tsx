@@ -1,7 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
-
 import { fetchPlayHistoryAction } from "../api/actions";
 import { GameThumbnail } from "@/entities/game";
 import { InfiniteList } from "@/shared/ui/infinite-list";
@@ -23,10 +21,7 @@ export function PlayHistoryInfiniteList({
   firstPage: PlayEntry[];
   total: number;
 }) {
-  const fetchMore = useCallback(
-    (offset: number, limit: number) => fetchPlayHistoryAction(cafeId, filter, offset, limit),
-    [cafeId, filter],
-  );
+  const fetchMore = (offset: number, limit: number) => fetchPlayHistoryAction(cafeId, filter, offset, limit);
 
   return (
     <InfiniteList

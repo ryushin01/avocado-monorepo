@@ -13,10 +13,12 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@avocado/ui/components/empty";
+import { captureException } from "@/shared/lib/monitoring";
 
 export function ErrorNotice({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     console.error(error);
+    captureException(error);
   }, [error]);
 
   return (

@@ -2,7 +2,7 @@
 
 import { defaultRangeExtractor, useWindowVirtualizer, windowScroll } from "@tanstack/react-virtual";
 import { RotateCw } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@avocado/ui/components/button";
 import { ItemGroup } from "@avocado/ui/components/item";
@@ -26,8 +26,6 @@ type ListState<T> = {
  * 모바일 무한 스크롤 목록. 끝에 닿으면 다음 묶음을 불러온다.
  * 이용 기록처럼 끝없이 늘어나는 목록도 가볍도록, 화면 근처의 항목만 그린다(가상화).
  * 조건이 바뀌면 부모가 key를 바꿔 처음부터 다시 시작한다.
- *
- * fetchMore는 조건이 같으면 같은 함수여야 한다(useCallback).
  */
 export function InfiniteList<T>({
   firstPage,
@@ -67,10 +65,13 @@ export function InfiniteList<T>({
     }));
   }
 
+  // fetchMore가 렌더링마다 새 함수여도 effect가 다시 돌지 않게, 늘 최신 함수를 부르는 effect 이벤트로 감싼다.
+  const fetchRange = useEffectEvent((offset: number, limit: number) => fetchMore(offset, limit));
+
   useEffect(() => {
     if (!state.stale) return;
     let cancelled = false;
-    fetchMore(state.firstPage.length, state.more.length)
+    fetchRange(state.firstPage.length, state.more.length)
       .then((result) => {
         if (cancelled) return;
         setState((s) => ({
@@ -86,7 +87,7 @@ export function InfiniteList<T>({
     return () => {
       cancelled = true;
     };
-  }, [fetchMore, state.stale, state.firstPage.length, state.more.length]);
+  }, [state.stale, state.firstPage.length, state.more.length]);
 
   const seen = new Set<string>();
   const items = [...state.firstPage, ...state.more].filter((item) => {
@@ -159,16 +160,13 @@ export function InfiniteList<T>({
 
   // 감시 요소가 화면 근처에 오면 다음 묶음을 불러온다. 불러온 개수가 바뀔 때마다
   // 다시 관찰하므로, 한 묶음으로 화면이 다 차지 않으면 바로 이어서 불러온다.
-  const loadMoreRef = useRef(loadMore);
-  useEffect(() => {
-    loadMoreRef.current = loadMore;
-  });
+  const onSentinelVisible = useEffectEvent(() => void loadMore());
   useEffect(() => {
     const sentinel = sentinelRef.current;
     if (!sentinel || !hasMore || status !== "idle") return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) void loadMoreRef.current();
+        if (entries.some((e) => e.isIntersecting)) onSentinelVisible();
       },
       { rootMargin: "300px 0px" },
     );

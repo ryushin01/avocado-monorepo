@@ -12,7 +12,7 @@ import { getCurrentUser } from "@/server/auth/current-user";
 import { resolveCafe, visibleCafes } from "@/entities/user";
 import { listCafes } from "@/server/cafes/data";
 import { firstParam } from "@/shared/lib/search-params";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 import { listActivePlays, listPlayHistory } from "@/server/plays/data";
 import { parsePlayHistoryFilter } from "@/entities/play/index.server";
 
@@ -53,10 +53,10 @@ async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchP
   const listParams = { cafe: cafe.id, ...filter };
   const listKey = JSON.stringify(listParams);
 
-  const [active, first] = await Promise.all([listActivePlays(cafe.id), listPlayHistory(cafe.id, filter, pageRange(1))]);
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listPlayHistory(cafe.id, filter, pageRange(page));
+  const [active, { first, current, page, pageCount }] = await Promise.all([
+    listActivePlays(cafe.id),
+    loadPage(params, (range) => listPlayHistory(cafe.id, filter, range)),
+  ]);
 
   const cafeOptions =
     user.role === "admin" ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name })) : undefined;

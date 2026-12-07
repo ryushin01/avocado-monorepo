@@ -16,11 +16,13 @@ import {
 } from "@avocado/ui/components/empty";
 
 import { kioskOutlineButton, kioskSolidButton } from "./kiosk-header";
+import { captureException } from "@/shared/lib/monitoring";
 
 /** 손님이 보는 오류 화면. 손으로 누르기 쉽게 버튼을 크게 둔다. */
 export function ErrorNotice({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     console.error(error);
+    captureException(error);
   }, [error]);
 
   return (

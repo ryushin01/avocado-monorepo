@@ -23,7 +23,7 @@ import {
 import { Skeleton } from "@avocado/ui/components/skeleton";
 
 import { PageHeader } from "@/widgets/site-header";
-import { GameImage } from "@/entities/game";
+import { gameCoverTransition, GameImage } from "@/entities/game";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export function generateStaticParams() {
@@ -149,6 +149,7 @@ async function GameContent({ params }: Pick<PageProps<"/game/[bggId]">, "params"
               priority
               sizes="(min-width: 1024px) 30vw, 100vw"
               skeletonClassName="inset-6 rounded-md"
+              transitionName={gameCoverTransition(game.bggId)}
               className="object-contain p-6"
             />
           </div>

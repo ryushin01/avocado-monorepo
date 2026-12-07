@@ -23,6 +23,25 @@ export function parsePage(params: Record<string, string | string[] | undefined>)
   return Number.isInteger(page) && page >= 1 ? page : 1;
 }
 
+/**
+ * 쪽 번호 목록의 데이터: 첫 쪽(전체 개수를 알려 줌)과 주소의 쪽을 함께 받는다.
+ * 주소의 쪽이 끝을 넘으면(지운 뒤 남은 옛 주소 등) 마지막 쪽으로 맞춰 그 쪽만 다시 받는다.
+ */
+export async function loadPage<T>(
+  params: Record<string, string | string[] | undefined>,
+  fetchPage: (range: ListRange) => Promise<ListResult<T>>,
+) {
+  const requested = parsePage(params);
+  const [first, wanted] = await Promise.all([
+    fetchPage(pageRange(1)),
+    requested > 1 ? fetchPage(pageRange(requested)) : undefined,
+  ]);
+  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
+  const page = Math.min(requested, pageCount);
+  const current = page === 1 ? first : page === requested && wanted ? wanted : await fetchPage(pageRange(page));
+  return { first, current, page, pageCount };
+}
+
 export type PageWindowItem = number | "ellipsis";
 
 /**

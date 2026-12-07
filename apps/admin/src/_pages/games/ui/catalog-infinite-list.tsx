@@ -1,7 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
-
 import { fetchCatalogAction } from "../api/actions";
 import { CatalogRowActions } from "./catalog-row-actions";
 import { formatHolding } from "./catalog-table";
@@ -22,7 +20,7 @@ export function CatalogInfiniteList({
   total: number;
   canEdit: boolean;
 }) {
-  const fetchMore = useCallback((offset: number, limit: number) => fetchCatalogAction(filter, offset, limit), [filter]);
+  const fetchMore = (offset: number, limit: number) => fetchCatalogAction(filter, offset, limit);
 
   return (
     <InfiniteList

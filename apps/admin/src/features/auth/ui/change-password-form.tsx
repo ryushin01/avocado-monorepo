@@ -2,7 +2,7 @@
 
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@avocado/ui/components/button";
@@ -24,14 +24,19 @@ const idOf = (name: string) => `password-${name}`;
 
 export function ChangePasswordForm() {
   const router = useRouter();
-  const [state, action, pending] = useActionState<FormState, FormData>(changePasswordAction, { status: "idle" });
-
-  useEffect(() => {
-    if (state.status !== "success") return;
-    toast.success(state.message);
-    router.replace("/");
-    router.refresh();
-  }, [state, router]);
+  // 성공했을 때 할 일(알림·이동)은 effect가 아니라 액션 안에서 결과를 받은 바로 그 자리에서 한다.
+  const [state, action, pending] = useActionState<FormState, FormData>(
+    async (prev, formData) => {
+      const next = await changePasswordAction(prev, formData);
+      if (next.status === "success") {
+        toast.success(next.message);
+        router.replace("/");
+        router.refresh();
+      }
+      return next;
+    },
+    { status: "idle" },
+  );
 
   const errors = state.status === "error" ? state.fieldErrors : {};
   return (

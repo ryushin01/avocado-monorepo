@@ -6,7 +6,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 import { GAME_CATEGORY_LABELS, type GameCategory } from "@/entities/game";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
-// 단일 계열이므로 잉크(#111110) 한 색만 쓴다. 흰 바탕 대비 18:1.
+// 단일 계열이므로 잉크(#111110) 한 색만 씁니다. 흰 바탕 대비 18:1.
 const chartConfig = {
   gameCount: {
     label: "보유 게임",
@@ -16,7 +16,7 @@ const chartConfig = {
 
 type Row = { category: GameCategory; gameCount: number; boxCount: number };
 
-/** 유형별 보유 게임 수 (가로 막대). 막대 끝에 값을 적고, 호버하면 박스 수도 보여준다. */
+// 유형별 보유 게임 수(가로 막대). 막대 끝에 값을 적고, 호버하면 박스 수도 보여 줍니다.
 export function CategoryChart({ data }: { data: Row[] }) {
   const rows = data.map((d) => ({ ...d, label: GAME_CATEGORY_LABELS[d.category] }));
 
@@ -72,7 +72,7 @@ export function CategoryChart({ data }: { data: Row[] }) {
         </BarChart>
       </ChartContainer>
 
-      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표 (초점을 받으면 차트 위에 보인다) */}
+      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표입니다(초점을 받으면 차트 위에 보임). */}
       <ChartDataTable label="유형별 보유 현황 표">
         <table>
           <caption>유형별 보유 현황</caption>

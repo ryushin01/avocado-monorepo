@@ -6,7 +6,7 @@ import { toKioskReservation } from "@/server/kiosk/to-kiosk-guest";
 import { findReservationsForKiosk } from "@/server/reservations/data";
 import { phoneLast4Schema } from "@/entities/reservation/index.server";
 
-/** 키오스크 '예약 확인': 오늘 아직 끝나지 않은 예약 중 전화번호 뒷자리가 같은 것 */
+// 키오스크 '예약 확인': 오늘 아직 끝나지 않은 예약 중 전화번호 뒷자리가 같은 것.
 export async function GET(request: Request, ctx: RouteContext<"/api/kiosk/cafes/[cafeId]/reservations">) {
   const { cafeId } = await ctx.params;
   const denied = await rejectUnauthorizedKiosk(request, cafeId);

@@ -9,17 +9,13 @@ import type { PlaySession } from "@/entities/play";
 
 const MINUTE = 60_000;
 
-/**
- * 최근 days일 동안의 이용 기록을 매번 같게 만든다(now 기준).
- *
- * - 매장이 보유한(폐기 제외) 게임만 이용된다.
- * - 게임마다 인기도가 다르다: 카탈로그 순서(BGG 순위)가 앞일수록, 그리고 게임·매장별 고정
- *   난수가 클수록 자주 이용된다.
- * - 인기도는 날마다 조금씩 오르내려서(유행) 주간 순위와 월간 순위가 달라진다.
- * - 주말에는 이용이 더 많다. 이용 시작은 한국 시간 12시~23시 사이다.
- * - 지난 기록은 모두 반납돼 있다. 반납 시각이 now 이후가 되는 기록은 만들지 않는다.
- * - 매장마다 지금 이용 중인 기록이 몇 개 있다(이용 가능 상태인 게임, 게임당 한 박스).
- */
+// 최근 days일 동안의 이용 기록을 매번 같게 만듭니다(now 기준).
+// - 매장이 보유한(폐기 제외) 게임만 이용됩니다.
+// - 게임마다 인기도가 다릅니다: 카탈로그 순서(BGG 순위)가 앞일수록, 그리고 게임·매장별 고정 난수가 클수록 자주 이용됩니다.
+// - 인기도는 날마다 조금씩 오르내려서(유행) 주간 순위와 월간 순위가 달라집니다.
+// - 주말에는 이용이 더 많습니다. 이용 시작은 한국 시간 12시~23시 사이입니다.
+// - 지난 기록은 모두 반납돼 있습니다. 반납 시각이 now 이후가 되는 기록은 만들지 않습니다.
+// - 매장마다 지금 이용 중인 기록이 몇 개 있습니다(이용 가능 상태인 게임, 게임당 한 박스).
 export function createSeedPlays(
   cafes: New<Cafe>[],
   games: New<BoardGame>[],
@@ -57,12 +53,12 @@ export function createSeedPlays(
 
     for (let d = 0; d < days; d++) {
       const dayStart = today - d * DAY;
-      // 한국 날짜의 요일
+      // 한국 날짜의 요일.
       const weekday = new Date(dayStart + 9 * 3_600_000).getUTCDay();
       const weekend = weekday === 0 || weekday === 6;
       const count = Math.round((10 + hash01(`${cafe.id}:${d}:n`) * 10) * (weekend ? 1.6 : 1));
 
-      // 그날의 가중치 (유행에 따라 0.3배~1.7배)
+      // 그날의 가중치(유행에 따라 0.3배~1.7배).
       const weights = base.map((b) => b.weight * (1 + 0.7 * Math.sin(d / 8 + b.phase)));
       const total = weights.reduce((sum, w) => sum + w, 0);
 
@@ -75,7 +71,7 @@ export function createSeedPlays(
           pick++;
         }
         const game = gameById.get(base[pick].gameId)!;
-        // 12시~23시 사이에 시작해서, 게임의 플레이 시간 범위 안에서 반납한다.
+        // 12시~23시 사이에 시작해서, 게임의 플레이 시간 범위 안에서 반납합니다.
         const start = dayStart + (12 * 60 + Math.floor(hash01(`${key}:t`) * 11 * 60)) * MINUTE;
         const duration = game.playTimeMin + Math.floor(hash01(`${key}:d`) * (game.playTimeMax - game.playTimeMin + 1));
         const end = start + Math.min(duration, 240) * MINUTE;
@@ -92,10 +88,10 @@ export function createSeedPlays(
       }
     }
 
-    // 지금 이용 중: 이용 가능한 게임 중 3~5개, 최근 2시간 반 안에 시작
     const available = owned
       .filter((i) => i.status === "available")
       .sort((a, b) => hash01(`active:${cafe.id}:${a.gameId}`) - hash01(`active:${cafe.id}:${b.gameId}`));
+    // 지금 이용 중: 이용 가능한 게임 중 3~5개, 최근 2시간 반 안에 시작.
     const activeCount = 3 + Math.floor(hash01(`active:${cafe.id}`) * 3);
     for (const item of available.slice(0, activeCount)) {
       const key = `active:${cafe.id}:${item.gameId}`;

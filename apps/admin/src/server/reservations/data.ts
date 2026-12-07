@@ -37,7 +37,7 @@ export async function bookingAvailability(cafeId: string, date: string, partySiz
 }
 
 // 현장 대기
-/** 오늘의 현장 대기와 조회 시각(대기 시간 계산용) */
+// 오늘의 현장 대기와 조회 시각(대기 시간 계산용).
 export async function listWaitlistToday(cafeId: string) {
   await connection();
   const now = new Date();

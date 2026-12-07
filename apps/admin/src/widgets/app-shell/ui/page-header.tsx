@@ -7,7 +7,7 @@ import { SidebarTrigger } from "@avocado/ui/components/sidebar";
 import { NAV_ICONS } from "../model/nav-icons";
 import { findNavItem } from "../model/navigation";
 
-/** 화면 위 머리글. 레퍼런스의 주소 칩(`www kovalseo.com`)처럼 지금 위치를 고정폭 칩으로 보인다. */
+// 화면 위 머리글. 레퍼런스의 주소 칩(`www kovalseo.com`)처럼 지금 위치를 고정폭 칩으로 보입니다.
 export function PageHeader() {
   const pathname = usePathname();
   const current = findNavItem(pathname);

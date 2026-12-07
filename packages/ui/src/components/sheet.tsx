@@ -1,3 +1,4 @@
+// 화면 가장자리에서 밀려 나오는 판(shadcn/ui Sheet)입니다. Base UI Dialog로 만들어 초점 가두기·Escape 닫기·닫은 뒤 초점 복귀가 됩니다.
 "use client";
 
 import * as React from "react";
@@ -7,22 +8,27 @@ import { cn } from "cn";
 import { Button } from "./button";
 import { XIcon } from "lucide-react";
 
+// 열림 상태를 관리하는 뿌리
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
+// 여는 버튼
 function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
+// 닫는 버튼
 function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
+// body 끝에 그리는 포털
 function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
+// 뒤를 흐리게 덮는 막. 누르면 닫힙니다.
 function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   return (
     <SheetPrimitive.Backdrop
@@ -36,6 +42,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   );
 }
 
+// 판 본문. side로 나오는 방향을 고르고, 기본으로 오른쪽 위에 닫기 버튼을 둡니다.
 function SheetContent({
   className,
   children,
@@ -48,6 +55,7 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
+      {/* 판 뒤의 어두운 막 */}
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
@@ -59,6 +67,7 @@ function SheetContent({
         {...props}
       >
         {children}
+        {/* 아이콘만 있는 닫기 버튼이라 화면 낭독기용 이름("닫기")을 함께 둡니다. */}
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
@@ -73,14 +82,17 @@ function SheetContent({
   );
 }
 
+// 판 머리말
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sheet-header" className={cn("flex flex-col gap-0.5 p-4", className)} {...props} />;
 }
 
+// 판 바닥(아래에 붙음)
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col gap-2 p-4", className)} {...props} />;
 }
 
+// 판 제목. 화면 낭독기가 대화상자 이름으로 읽습니다.
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
@@ -91,6 +103,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   );
 }
 
+// 판 설명
 function SheetDescription({ className, ...props }: SheetPrimitive.Description.Props) {
   return (
     <SheetPrimitive.Description

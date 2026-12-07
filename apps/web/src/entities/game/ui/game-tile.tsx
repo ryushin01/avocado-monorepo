@@ -6,15 +6,14 @@ import { Skeleton } from "@avocado/ui/components/skeleton";
 
 import { GameImage } from "./game-image";
 
+// 표지가 놓이는 자리(스켈레톤도 같은 자리를 씁니다).
 const COVER_SLOT = "inset-x-4 top-4 bottom-20 rounded-md";
 
-/** 목록 표지와 상세 표지를 잇는 화면 전환 이름. 한 화면에 같은 게임이 한 번만 나올 때만 쓴다. */
+// 목록 표지와 상세 표지를 잇는 화면 전환 이름. 한 화면에 같은 게임이 한 번만 나올 때만 씁니다.
 export const gameCoverTransition = (bggId: number) => `game-cover-${bggId}`;
 
-/**
- * 표지 카드 (avocado 목록 카드). 10위 안이면 배지를 붙인다.
- * morph를 주면 상세 화면의 표지로 이어지는 화면 전환을 건다(홈처럼 같은 게임이 여러 번 나오는 화면에서는 주지 않음).
- */
+// 표지 카드(avocado 목록 카드). 10위 안이면 배지를 붙입니다.
+// morph를 주면 상세 화면의 표지로 이어지는 화면 전환을 겁니다(홈처럼 같은 게임이 여러 번 나오는 화면에서는 주지 않음).
 export function GameTile({ game, sizes, morph = false }: { game: CatalogGame; sizes: string; morph?: boolean }) {
   return (
     <Link
@@ -50,8 +49,8 @@ export function GameTile({ game, sizes, morph = false }: { game: CatalogGame; si
     </Link>
   );
 }
+// 목록을 불러오는 동안 카드 자리를 그대로 잡아 두는 모양(낭독기에는 숨김).
 
-/** 목록을 불러오는 동안 카드 자리를 그대로 잡아 두는 모양 */
 export function GameTileSkeleton() {
   return (
     <div aria-hidden className="relative aspect-[2/3] overflow-hidden rounded-lg border border-page bg-muted">

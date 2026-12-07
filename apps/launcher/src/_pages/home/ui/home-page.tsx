@@ -1,3 +1,4 @@
+// 키오스크 첫 화면(서버 컴포넌트): 환영 문구, 세 가지 메뉴, 로고 출처
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,9 +13,11 @@ import { KIOSK_GUTTER, KioskDivider, KioskHeader, MonoLabel } from "@/shared/ui/
 import { fetchCafeGamesOrSnapshot } from "@/shared/api/index.server";
 import { OfflineDataNotice } from "@/shared/ui/offline-data-notice";
 
+// 로고 아이콘 출처(Flaticon). 사용 조건이라 지우지 않습니다.
 const LOGO_CREDIT = "Avocado icons created by amonrat rungreangfangsai - Flaticon";
 const LOGO_CREDIT_URL = "https://www.flaticon.com/authors/amonrat-rungreangfangsai";
 
+// 메뉴 세 칸의 주소·제목·작은 꼬리표·설명
 const MENU = [
   {
     href: "/games",
@@ -36,13 +39,9 @@ const MENU = [
   },
 ] as const;
 
-/** 메뉴가 차례로 나타나도록 항목마다 늦추는 시간(.kiosk-settle가 읽는 CSS 변수) */
+// 메뉴 칸이 차례로 떠오르게 지연 시간을 다르게 줍니다(CSS 변수 --rise-delay).
 const MENU_DELAYS = ["[--rise-delay:500ms]", "[--rise-delay:620ms]", "[--rise-delay:740ms]"] as const;
 
-/**
- * 시작 화면: 작은 꼬리표와 소개 문단, 세리프·산세리프를 섞은 큰 제목, 번호가 붙은 메뉴 목록.
- * 키오스크는 이 화면에 오래 머물러서 "지금 바로 이용 가능" 수가 낡지 않게 1분마다 다시 받는다.
- */
 export default function HomePage() {
   return (
     <>
@@ -55,9 +54,10 @@ export default function HomePage() {
           KIOSK_GUTTER,
         )}
       >
+        {/* 손님이 없는 동안에도 보유·이용 가능 수가 최신이게 1분마다 다시 받습니다. */}
         <AutoRefresh seconds={60} />
-        {/* 시작 화면은 확대된 채 남았을 때만 새로 연다. */}
         <IdleReturn />
+        {/* 환영 문구만 데이터가 필요해 Suspense로 따로 스트리밍합니다. */}
         <Suspense fallback={<Skeleton className="h-64 w-full" />}>
           <Welcome />
         </Suspense>
@@ -73,11 +73,7 @@ export default function HomePage() {
           </ul>
         </nav>
 
-        {/*
-          앱 아이콘(Flaticon 아이콘)의 출처 표기. 브라우저로 열면 작가 페이지 링크를 보이고,
-          매장 태블릿에 설치한 키오스크 앱(매니페스트 fullscreen, 지원하지 않으면 standalone)에서는
-          손님이 키오스크 밖으로 나가지 않게 같은 문구를 글자로만 보인다.
-        */}
+        {/* 브라우저에서는 링크로, 전체 화면(설치형 앱)에서는 다른 앱으로 나가지 않게 글자로만 보입니다. */}
         <p className="mt-auto text-center font-mono text-xs text-muted-foreground">
           로고 아이콘:{" "}
           <a
@@ -99,10 +95,13 @@ export default function HomePage() {
   );
 }
 
+// 매장 이름과 보유 게임 수를 보여 주는 환영 문구
 async function Welcome() {
+  // 연결이 안 되면 오프라인 목록으로 대신합니다.
   const result = await fetchCafeGamesOrSnapshot();
   if (!result.ok) return <ConnectionError reason={result.reason} />;
   const { cafe, games } = result.data;
+  // 지금 바로 빌릴 수 있는 게임 수
   const available = games.filter((g) => g.availability === "available").length;
   return (
     <header className="flex flex-col gap-[clamp(2.5rem,7vh,5rem)]">
@@ -110,10 +109,10 @@ async function Welcome() {
         <MonoLabel>Board game cafe</MonoLabel>
         <MonoLabel>{cafe.name} · Self kiosk</MonoLabel>
         <div className="flex flex-col gap-4">
-          {/* 첫 줄을 들여 쓴 회색 소개 문단. 게임 수만 흰색으로 띄운다. */}
           <p className="indent-12 text-[0.9375rem] leading-relaxed text-muted-foreground">
             {cafe.name}에 오신 것을 환영합니다.{" "}
             <span className="text-foreground tabular-nums">
+              {/* 오프라인 목록이면 이용 가능 수를 알 수 없어 빼고 씁니다. */}
               보유 게임 {games.length}종{!result.offline && ` · 지금 바로 이용 가능 ${available}종`}
             </span>
             . 게임을 찾고, 오늘 예약을 확인하고, 현장 대기를 이 화면에서 바로 할 수 있습니다.
@@ -121,8 +120,8 @@ async function Welcome() {
           {result.offline && <OfflineDataNotice />}
         </div>
       </div>
+      {/* 영문 큰 글자는 장식이라 화면 낭독기에서 숨기고, 실제 제목은 아래 h1입니다. */}
       <div className="flex flex-col">
-        {/* 큰 세리프 줄은 꾸밈 글자(상호는 머리글에 있음) */}
         <p
           aria-hidden
           lang="en"
@@ -138,6 +137,7 @@ async function Welcome() {
   );
 }
 
+// 메뉴 칸 하나. 칸 전체가 링크입니다.
 function MenuItem({
   index,
   href,
@@ -156,6 +156,7 @@ function MenuItem({
       href={href}
       className="group flex h-full flex-col gap-3 border-b border-input pt-1 pb-5 outline-none focus-visible:rounded-[5px] focus-visible:ring-3 focus-visible:ring-ring/60"
     >
+      {/* 순번·꼬리표는 장식이라 화면 낭독기에서 숨깁니다(링크 이름은 제목과 설명). */}
       <span aria-hidden className="flex items-baseline justify-between gap-3">
         <MonoLabel>Menu /0{index}</MonoLabel>
         <MonoLabel className="text-right">{tags}</MonoLabel>

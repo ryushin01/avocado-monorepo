@@ -7,7 +7,7 @@ import { bookingAvailabilityQuerySchema } from "@/entities/reservation/index.ser
 
 import { bookingError, bookingJson, rejectOverBookingLimit, rejectUnauthorizedBooking } from "../auth";
 
-/** 그날 받는 시각마다 일행이 앉을 빈 테이블이 있는지 (?date=YYYY-MM-DD&partySize=N) */
+// 그날 받는 시각마다 일행이 앉을 빈 테이블이 있는지(?date=YYYY-MM-DD&partySize=N).
 export async function GET(request: Request, ctx: RouteContext<"/api/booking/cafes/[cafeId]/availability">) {
   const { cafeId } = await ctx.params;
   const denied = rejectUnauthorizedBooking(request);

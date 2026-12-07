@@ -8,6 +8,7 @@ import { HeroCarousel } from "./hero-carousel";
 import { MainHeader, SiteMenu } from "@/widgets/site-header";
 import { BRAND } from "@/shared/config";
 
+// 홈: 왼쪽에 고정된 대문 영역과 오른쪽 유형별 게임 목록을 나란히 보여 줍니다(작은 화면은 위아래로 쌓음).
 export default function HomePage() {
   return (
     <>
@@ -33,6 +34,7 @@ export default function HomePage() {
           <HeroCarousel />
         </section>
 
+        {/* 대문은 큰 화면에서 고정되고 이 영역만 스크롤됩니다. */}
         <div className="min-w-0 lg:col-span-4 lg:pt-20">
           {CATEGORY_INFO.map((category) => (
             <CategorySection key={category.key} category={category} />

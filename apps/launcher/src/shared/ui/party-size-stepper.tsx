@@ -1,3 +1,4 @@
+// 인원을 +/- 단추로 정하는 조작부입니다. 값은 숨은 input으로 폼에 실려 서버 액션에 갑니다.
 "use client";
 
 import { Minus, Plus } from "lucide-react";
@@ -8,10 +9,7 @@ import { cn } from "@avocado/ui/lib/utils";
 
 import { kioskOutlineButton } from "./kiosk-header";
 
-/**
- * 인원 고르기: 큰 −/+ 버튼. 값은 숨은 input(name)으로 폼에 실린다.
- * labelledBy: 화면에 보이는 라벨의 id (보이는 글자와 접근 이름을 맞춘다). 없으면 "인원"
- */
+// name은 폼 값 이름, labelledBy는 이름표 요소 id입니다.
 export function PartySizeStepper({
   name,
   defaultValue = 2,
@@ -21,8 +19,10 @@ export function PartySizeStepper({
   defaultValue?: number;
   labelledBy?: string;
 }) {
+  // 인원은 1~20명으로 맞춥니다.
   const [value, setValue] = useState(defaultValue);
   const set = (n: number) => setValue(Math.min(20, Math.max(1, n)));
+  // 묶음에 이름을 붙여 화면 낭독기가 "인원" 그룹으로 읽게 합니다.
   return (
     <div
       className="flex items-center gap-4"
@@ -30,6 +30,7 @@ export function PartySizeStepper({
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : "인원"}
     >
+      {/* 사용자가 보는 숫자와 폼에 실리는 값을 같게 둡니다. */}
       <input type="hidden" name={name} value={value} />
       <Button
         type="button"
@@ -39,6 +40,7 @@ export function PartySizeStepper({
         aria-label="인원 줄이기"
       >
         <Minus className="size-6" strokeWidth={1.5} />
+        {/* 숫자가 바뀌면 화면 낭독기가 정중하게 읽어 줍니다(aria-live). */}
       </Button>
       <span className="w-24 text-center text-4xl tabular-nums" aria-live="polite">
         {value}명

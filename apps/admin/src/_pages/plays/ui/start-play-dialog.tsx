@@ -30,6 +30,7 @@ import type { RentableGame } from "@/entities/play";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 이용 시작 버튼과 창. 지금 빌려줄 수 있는 게임을 골라 인원·테이블과 함께 기록합니다.
 export function StartPlayDialog({ cafeId, cafeName }: { cafeId: string; cafeName: string }) {
   const [open, setOpen] = useState(false);
   const [games, setGames] = useState<RentableGame[] | null>(null);
@@ -40,11 +41,12 @@ export function StartPlayDialog({ cafeId, cafeName }: { cafeId: string; cafeName
     onSuccess: () => setOpen(false),
   });
 
+  // 열 때마다 지금 빌려줄 수 있는 게임을 새로 불러옵니다.
   const onOpenChange = (next: boolean) => {
     setOpen(next);
     if (!next) return;
-    // 열 때마다 지금 빌려줄 수 있는 게임을 새로 불러온다.
     setGames(null);
+    // 열 때마다 지금 빌려줄 수 있는 게임을 새로 읽습니다.
     startLoading(async () => setGames(await listRentableGamesAction(cafeId)));
   };
 
@@ -69,7 +71,7 @@ export function StartPlayDialog({ cafeId, cafeName }: { cafeId: string; cafeName
 
           <FieldGroup className="py-4">
             <FormErrorAlert message={form.formError} />
-            {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
+            {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
             <Fragment key={form.formKey}>
               <Field data-invalid={form.invalid("gameId")}>
                 <FieldLabel htmlFor="play-game">게임</FieldLabel>

@@ -20,18 +20,20 @@ import {
 } from "@/entities/game";
 import { buildListHref } from "@/shared/lib/list";
 
+// TanStack Table 설정: 정렬 기능만 씁니다.
 const features = tableFeatures({ rowSortingFeature });
 type Column = ColumnDef<typeof features, CatalogEntry>;
 
+// 보유 현황 문구("N개 매장 · M개"). 모바일 목록도 같은 문구를 씁니다.
 export function formatHolding({ holding }: CatalogEntry) {
   return holding.cafeCount === 0 ? "보유 매장 없음" : `${holding.cafeCount}개 매장 · ${holding.quantity}개`;
 }
 
+// 정렬은 서버가 하지만, 값을 읽는 함수(accessorFn)가 있어야 정렬할 수 있는 열이 됩니다.
 const COLUMNS: Column[] = [
   {
     id: "name",
     header: "이름",
-    // 정렬은 서버가 하지만, 값을 읽는 함수가 있어야 정렬할 수 있는 열이 된다.
     accessorFn: (game) => game.name,
     cell: ({ row }) => <GameNameCell game={row.original} />,
   },
@@ -67,6 +69,7 @@ const COLUMNS: Column[] = [
   },
 ];
 
+// 수정 권한이 있을 때만 붙는 작업 열.
 const ACTIONS: Column = {
   id: "actions",
   enableSorting: false,
@@ -74,6 +77,7 @@ const ACTIONS: Column = {
   cell: ({ row }) => <CatalogRowActions game={row.original} />,
 };
 
+// 열마다 줄바꿈 방지·색 같은 칸 모양.
 const CELL_CLASS: Record<string, string | undefined> = {
   players: "whitespace-nowrap",
   playTime: "whitespace-nowrap",
@@ -82,10 +86,8 @@ const CELL_CLASS: Record<string, string | undefined> = {
 
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
 
-/**
- * 카탈로그 표. 정렬은 서버가 하고(전체 목록 기준이어야 하므로) 상태는 URL에 둔다.
- * 머리글은 링크라서 새 탭으로 열 수 있고, 정렬된 주소를 그대로 공유할 수 있다.
- */
+// 카탈로그 표. 정렬은 서버가 하고(전체 목록 기준이어야 하므로) 상태는 URL에 둡니다.
+// 머리글은 링크라서 새 탭으로 열 수 있고, 정렬된 주소를 그대로 공유할 수 있습니다.
 export function CatalogTable({
   games,
   canEdit,
@@ -95,7 +97,7 @@ export function CatalogTable({
   canEdit: boolean;
   filter: GameListFilter;
 }) {
-  // TanStack Table은 내부 값을 직접 바꾸므로 React Compiler의 자동 메모이제이션에서 뺀다.
+  // TanStack Table은 내부 값을 직접 바꾸므로 React Compiler의 자동 메모이제이션에서 뺍니다.
   "use no memo";
 
   const columns = useMemo(() => (canEdit ? [...COLUMNS, ACTIONS] : COLUMNS), [canEdit]);

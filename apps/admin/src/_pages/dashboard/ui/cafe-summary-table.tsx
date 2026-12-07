@@ -5,7 +5,7 @@ import type { CafeInventoryStats } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
 import type { PlayUsageSummary } from "@/entities/play";
 
-/** 관리자용: 매장별 재고·이용 현황 */
+// 관리자용: 매장별 재고·이용 현황 표. 숫자를 누르면 그 조건의 목록으로 이동합니다.
 export function CafeSummaryTable({ cafes, usage }: { cafes: CafeInventoryStats[]; usage: PlayUsageSummary["cafes"] }) {
   const usageOf = new Map(usage.map((u) => [u.cafeId, u]));
   return (

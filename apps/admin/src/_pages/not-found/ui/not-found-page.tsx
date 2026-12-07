@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonVariants } from "@avocado/ui/components/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@avocado/ui/components/card";
 
+// 없는 주소의 안내 화면입니다. 대시보드로 돌아가는 링크를 둡니다.
 export function NotFoundPage() {
   return (
     <main id="main" tabIndex={-1} className="flex flex-1 items-center justify-center p-6">

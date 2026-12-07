@@ -1,14 +1,13 @@
+// 공개 데모에서만 보이는 안내 띠입니다. 손님 화면을 가리지 않게 한 줄로 짧게 둡니다.
+// 화면 위쪽 main 밖에 있으므로 이름 붙은 보조 영역(aside)으로 둬서, 영역으로 훑는 화면 낭독기 사용자도 찾게 합니다.
 import { demoBackofficeUrl, isDemoMode, isStaticDemo } from "@/shared/config";
 
-/**
- * 공개 데모에서만 보이는 안내 띠. 손님 화면을 가리지 않게 한 줄로 짧게 둔다.
- * 화면 위쪽 main 밖에 있으므로 이름 붙은 보조 랜드마크(aside)로 둬서, 랜드마크로 훑는 화면 낭독기 사용자도 찾게 한다.
- */
 export function DemoNotice() {
+  // 데모가 아니면 아무것도 그리지 않습니다.
   if (!isDemoMode()) return null;
   const backofficeUrl = demoBackofficeUrl();
+  // 정적 데모는 이 브라우저 안의 가짜 백오피스가 응답하므로 백오피스 데모와 이어지지 않습니다.
   if (isStaticDemo()) {
-    // 정적 데모는 이 브라우저 안의 가짜 백오피스가 응답해 백오피스 데모와 이어지지 않는다.
     return (
       <aside
         aria-label="공개 데모 안내"
@@ -21,6 +20,7 @@ export function DemoNotice() {
       </aside>
     );
   }
+  // 서버 모드 데모: 백오피스 데모 주소가 있으면 링크를 함께 보여 줍니다.
   return (
     <aside
       aria-label="공개 데모 안내"
@@ -29,6 +29,7 @@ export function DemoNotice() {
       <p>
         <strong className="font-semibold">공개 데모</strong> · 매장과 손님은 가상 데이터이고, 30분마다 처음 상태로
         돌아갑니다.
+        {/* 새 탭으로 여는 링크는 rel="noopener"로 원래 창을 지킵니다. */}
         {backofficeUrl && (
           <>
             {" "}

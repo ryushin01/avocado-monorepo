@@ -1,9 +1,6 @@
+// 백오피스에 닿지 못해 함께 배포한 카탈로그로 게임 목록을 보여 줄 때의 안내입니다. role="status"로 알립니다.
 import { CloudOff } from "lucide-react";
 
-/**
- * 백오피스에 닿지 않아 함께 배포한 스냅숏으로 대신 보여 줄 때의 안내.
- * 화면 낭독기도 알 수 있게 role="status"로 둔다. 어두운 바탕 위 amber-100 글자는 대비 4.5:1을 넘는다.
- */
 export function OfflineDataNotice() {
   return (
     <p

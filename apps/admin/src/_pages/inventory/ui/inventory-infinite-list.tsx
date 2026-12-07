@@ -8,7 +8,7 @@ import { InfiniteList } from "@/shared/ui/infinite-list";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import type { InventoryEntry, InventoryFilter } from "@/entities/inventory";
 
-/** 모바일 재고 목록 */
+// 모바일 재고 목록. 아래로 스크롤하면 다음 묶음을 서버에서 받아 이어 붙입니다.
 export function InventoryInfiniteList({
   cafeId,
   filter,

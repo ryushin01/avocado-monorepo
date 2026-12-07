@@ -7,12 +7,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CAFE_STATUS_LABELS, type CafeOverview } from "@/entities/cafe";
 import { buildListHref } from "@/shared/lib/list";
 
+// 운영 상태 배지(운영 중 · 폐점).
 function CafeStatusBadge({ cafe }: { cafe: CafeOverview }) {
   return <Badge variant={cafe.status === "open" ? "default" : "outline"}>{CAFE_STATUS_LABELS[cafe.status]}</Badge>;
 }
 
+// 매장 이름. 운영 중인 매장만 재고 관리에서 고를 수 있으므로 그때만 링크입니다.
 function CafeName({ cafe }: { cafe: CafeOverview }) {
-  // 운영 중인 매장만 재고 관리에서 고를 수 있다.
   return cafe.status === "open" ? (
     <Link
       href={buildListHref("/inventory", { cafe: cafe.id })}
@@ -25,10 +26,11 @@ function CafeName({ cafe }: { cafe: CafeOverview }) {
   );
 }
 
-/** 데스크톱은 표, 모바일은 카드 목록. 매장 수가 많지 않아 한 번에 보여준다. */
+// 매장 목록. 매장 수가 많지 않아 쪽 나누기 없이 한 번에 보여 줍니다.
 export function CafeList({ cafes }: { cafes: CafeOverview[] }) {
   return (
     <>
+      {/* 데스크톱은 표로 보여 줍니다. */}
       <div className="hidden rounded-lg border md:block">
         <Table label="매장 목록">
           <TableHeader>
@@ -74,6 +76,7 @@ export function CafeList({ cafes }: { cafes: CafeOverview[] }) {
         </Table>
       </div>
 
+      {/* 모바일은 카드 목록으로 보여 줍니다. */}
       <ItemGroup aria-label="매장 목록" className="gap-2 md:hidden">
         {cafes.map((cafe) => (
           <Item key={cafe.id} variant="outline" role="listitem" data-testid="cafe-item">

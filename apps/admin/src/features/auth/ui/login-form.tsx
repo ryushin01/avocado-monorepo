@@ -13,13 +13,11 @@ import { FormErrorAlert } from "@/shared/ui/form-error-alert";
 
 const subscribeNothing = () => () => {};
 
-/** 이메일·비밀번호 로그인. 성공하면 원래 가려던 화면(callbackUrl)으로 간다. */
 export function LoginForm({ callbackUrl, initialError }: { callbackUrl: string; initialError?: string }) {
   const router = useRouter();
   const [error, setError] = useState(initialError);
   const [pending, startTransition] = useTransition();
-  // 하이드레이션 전에 제출하면 onSubmit이 없어 브라우저가 폼을 GET으로 보내 비밀번호가 주소에 실린다.
-  // 그래서 준비될 때까지 버튼을 막는다(기본 버튼이 비활성이면 Enter로도 제출되지 않는다).
+  // 브라우저에서 화면이 살아난 뒤에만 로그인 버튼을 누를 수 있게 합니다.
   const hydrated = useSyncExternalStore(
     subscribeNothing,
     () => true,
@@ -30,6 +28,7 @@ export function LoginForm({ callbackUrl, initialError }: { callbackUrl: string; 
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     startTransition(async () => {
+      // 이메일·비밀번호로 로그인하고 결과를 받습니다.
       const result = await signIn("credentials", {
         email: String(data.get("email") ?? ""),
         password: String(data.get("password") ?? ""),
@@ -43,6 +42,7 @@ export function LoginForm({ callbackUrl, initialError }: { callbackUrl: string; 
         );
         return;
       }
+      // 성공하면 가려던 주소로 이동합니다.
       router.replace(callbackUrl);
       router.refresh();
     });
@@ -54,7 +54,6 @@ export function LoginForm({ callbackUrl, initialError }: { callbackUrl: string; 
         <FormErrorAlert message={error} />
         <Field>
           <FieldLabel htmlFor="login-email">이메일</FieldLabel>
-          {/* 로그인만 하는 화면이라 첫 입력란에 바로 초점을 준다. */}
           {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
           <Input id="login-email" name="email" type="email" autoComplete="username" required autoFocus />
         </Field>

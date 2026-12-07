@@ -1,4 +1,4 @@
-// 정적 데모 빌드에서 `next-auth/react` 대신 쓴다. 로그인은 서버와 같은 authorize(잠금·재직 확인)를 브라우저 DB로 부른다.
+// 정적 데모 빌드에서 `next-auth/react` 대신 씁니다. 로그인은 서버와 같은 authorize(잠금·재직 확인)를 브라우저 DB로 부릅니다.
 import { authOptions } from "@/server/auth/options";
 
 import { notifyDataChanged } from "@avocado/ui/static-demo/data-version";

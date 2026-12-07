@@ -1,3 +1,4 @@
+// 홈의 유형 한 구역: 제목, 순위 상위 게임 가로 목록, 전체 목록 링크, 사이 사진
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,16 +16,19 @@ import { CATEGORY_BANNERS } from "@/shared/config";
 
 import { GameTile } from "@/entities/game";
 
+// 가로 목록에 보일 게임 수
 const PREVIEW_COUNT = 10;
-// 끝에 닿은 쪽 버튼은 감추고 클릭도 아래 카드로 넘긴다. 키보드로 초점이 오면 보여 주고, 그때는 클릭을 카드로 넘기지 않는다.
+// 이전·다음 화살표 모양. 끝에 닿으면 흐리게 보이되(aria-disabled) 초점은 남습니다.
 const ARROW =
   "size-10 bg-card/90 aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:focus-visible:pointer-events-auto aria-disabled:focus-visible:opacity-50";
 
-/** 홈 화면의 유형 소개: 설명, 순위 상위 게임 넘겨 보기, 전체 목록 링크 */
+// 한 유형의 구역. 이 유형 상위 게임과 사이 사진(banner)을 보여 줍니다.
 export function CategorySection({ category }: { category: CategoryInfo }) {
   const games = catalogGamesIn(category.key).slice(0, PREVIEW_COUNT);
   const banner = CATEGORY_BANNERS[category.key];
+  // 건너뛰기 링크가 가리킬 "전체 목록" 링크의 id
   const listLinkId = `category-${category.key}-list`;
+  // 구역 이름을 제목과 aria-labelledby로 잇습니다.
   return (
     <section aria-labelledby={`category-${category.key}`}>
       <div className="flex flex-col gap-12 rounded-lg border border-page bg-card px-5 py-12 text-card-foreground lg:px-12 lg:py-24">
@@ -37,7 +41,7 @@ export function CategorySection({ category }: { category: CategoryInfo }) {
           </h2>
           <p className="tracking-tighter text-muted-foreground">{category.description}</p>
         </div>
-        {/* 키보드 사용자가 유형마다 카드와 화살표를 모두 지나지 않아도 되게 한다. 초점을 받으면 나타난다. */}
+        {/* 카드가 열 장이라 키보드 사용자가 한 번에 건너뛸 수 있게 링크를 둡니다(초점이 있을 때만 보임). */}
         <div className="relative">
           <a
             href={`#${listLinkId}`}
@@ -45,6 +49,7 @@ export function CategorySection({ category }: { category: CategoryInfo }) {
           >
             {category.label} 카드 건너뛰기
           </a>
+          {/* 가로로 넘기는 카드 목록. 같은 게임이 홈에 여러 번 나오지 않으므로 화면 전환 이름은 쓰지 않습니다. */}
           <Carousel
             opts={{ align: "start" }}
             aria-label={`${category.label} 순위 상위 게임`}
@@ -64,6 +69,7 @@ export function CategorySection({ category }: { category: CategoryInfo }) {
             <CarouselNext className={`right-2 ${ARROW}`} />
           </Carousel>
         </div>
+        {/* 이 유형의 전체 목록으로 가는 링크 */}
         <Link
           id={listLinkId}
           href={`/games/${category.key}`}
@@ -75,11 +81,11 @@ export function CategorySection({ category }: { category: CategoryInfo }) {
           <ArrowRight className="size-4" />
         </Link>
       </div>
+      {/* 사진이 있으면 구역 아래에 펼쳐 보입니다. 장식이 아니라 매장 분위기를 전하므로 alt를 둡니다. */}
       {banner && (
         <div className="space-reveal relative h-[50vw] overflow-hidden rounded-lg border border-page lg:h-[28vw]">
           <Image
             src={banner.src}
-            // 사이트 사진은 이미 줄인 webp라 최적화 서버를 거치지 않는다(변환 한도 402에도 그대로 보이게).
             unoptimized
             alt={banner.alt}
             fill

@@ -8,8 +8,8 @@ import { requireRole } from "@/server/auth/guard";
 import { listCafes } from "@/server/cafes/data";
 import { listUsers } from "@/server/users/data";
 
+// 직원 관리 화면. 관리자만 볼 수 있습니다.
 export default function StaffPage() {
-  // 사용자(쿠키)를 읽어 권한을 확인하므로 Suspense 안에서 렌더링한다.
   return (
     <Suspense
       fallback={
@@ -25,6 +25,7 @@ export default function StaffPage() {
 }
 
 async function StaffContent() {
+  // 사용자(쿠키)를 읽어 권한을 확인하므로 Suspense 안에서 렌더링합니다.
   const me = await requireRole(["admin"]);
   const [users, cafes] = await Promise.all([listUsers(), listCafes()]);
   const cafeOptions = cafes.filter((c) => c.status === "open").map((c) => ({ value: c.id, label: c.name }));

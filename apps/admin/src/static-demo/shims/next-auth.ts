@@ -1,4 +1,4 @@
-// 정적 데모 빌드에서 `next-auth` 대신 쓴다. 세션은 브라우저 저장소에서 읽는다(../session.ts).
+// 정적 데모 빌드에서 `next-auth` 대신 씁니다. 세션은 브라우저 저장소에서 읽습니다(../session.ts).
 import { readSessionUserId } from "../session";
 
 export type NextAuthOptions = Record<string, unknown>;

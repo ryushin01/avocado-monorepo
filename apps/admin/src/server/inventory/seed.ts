@@ -5,10 +5,8 @@ import { hash01 } from "@/shared/lib/hash";
 
 import type { InventoryItem, InventoryStatus } from "@/entities/inventory";
 
-/**
- * 매장마다 카탈로그의 일부(약 55~75%)를 보유하도록 시드 재고를 만든다.
- * 수량·상태는 원본 데이터에 없으므로 매장·게임 조합으로 고정 생성한다.
- */
+// 매장마다 카탈로그의 일부(약 55~75%)를 보유하도록 시드 재고를 만듭니다.
+// 수량·상태는 원본 데이터에 없으므로 매장·게임 조합으로 고정 생성합니다.
 export function createSeedInventory(cafes: New<Cafe>[], games: New<BoardGame>[]): New<InventoryItem>[] {
   const base = Date.UTC(2026, 9, 1);
   return cafes.flatMap((cafe, cafeIndex) => {

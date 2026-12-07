@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 
-/**
- * 차트와 같은 데이터의 표. 평소에는 화면에 보이지 않고(화면 낭독기는 읽음), Tab으로 초점을 받으면 차트 위에 나타난다.
- * 차트는 화면 낭독기에서 숨기고(aria-hidden) 초점도 받지 않으므로(accessibilityLayer={false}), 툴팁에만 있는 값
- * (박스 수, 잘린 게임 이름, 일별 횟수)을 마우스 없이 보는 사용자는 이 표로 본다(KWCAG 6.1.1).
- * 본문 바로가기 링크처럼 초점을 받을 때만 보여, 마우스로 보는 화면은 그대로다. 감싸는 요소는 relative여야 한다.
- */
+// 차트와 같은 데이터의 표. 평소에는 화면에 보이지 않고(화면 낭독기는 읽음), Tab으로 초점을 받으면 차트 위에 나타납니다.
+// 차트는 화면 낭독기에서 숨기고(aria-hidden) 초점도 받지 않으므로(accessibilityLayer={false}), 툴팁에만 있는 값
+// (박스 수, 잘린 게임 이름, 일별 횟수)을 마우스 없이 보는 사용자는 이 표로 봅니다(KWCAG 6.1.1).
+// 본문 바로가기 링크처럼 초점을 받을 때만 보여, 마우스로 보는 화면은 그대로입니다. 감싸는 요소는 relative여야 합니다.
 export function ChartDataTable({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div

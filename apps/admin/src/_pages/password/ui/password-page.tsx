@@ -10,9 +10,10 @@ import { Skeleton } from "@avocado/ui/components/skeleton";
 import { ChangePasswordForm } from "@/features/auth";
 import { getSignedInUser } from "@/server/auth/current-user";
 
+// 비밀번호 변경 화면의 <title>입니다.
 export const metadata: Metadata = { title: "비밀번호 변경 · 보드게임 카페 백오피스" };
 
-/** 본인 비밀번호 변경. 임시 비밀번호인 직원은 다른 화면 대신 여기로 온다. */
+// 본인 비밀번호 변경. 임시 비밀번호인 직원은 다른 화면 대신 여기로 옵니다.
 export default function PasswordPage() {
   return (
     <main id="main" tabIndex={-1} className="flex min-h-dvh items-center justify-center bg-muted/40 p-4">
@@ -25,6 +26,7 @@ export default function PasswordPage() {
   );
 }
 
+// 로그인한 직원을 읽는 부분이라 Suspense 안에서 그립니다. 임시 비밀번호면 안내 문구가 달라지고 '취소'는 숨깁니다.
 async function PasswordContent() {
   const user = await getSignedInUser();
   return (

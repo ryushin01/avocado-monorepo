@@ -1,13 +1,16 @@
+// 라디오 버튼 묶음(shadcn/ui, Base UI 기반)입니다. 화살표 키로 선택지 사이를 움직입니다.
 "use client";
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cn } from "cn";
 
+// 묶음 전체. 세로로 쌓습니다.
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return <RadioGroupPrimitive data-slot="radio-group" className={cn("grid w-full gap-2", className)} {...props} />;
 }
 
+// 선택지 하나. 고르면 가운데에 점(Indicator)이 생깁니다.
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root

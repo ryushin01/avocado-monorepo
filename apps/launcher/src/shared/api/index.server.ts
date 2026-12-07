@@ -1,2 +1,2 @@
-// 서버 컴포넌트(화면)가 읽는 백오피스 키오스크 API. server-only라 클라이언트 컴포넌트에서는 가져올 수 없다.
+// 서버 컴포넌트가 읽는 백오피스 호출의 공개 API입니다. 손님 화면(클라이언트)이 부르는 서버 액션은 index.ts로 나눴습니다.
 export { fetchCafeGames, fetchCafeGamesOrSnapshot, fetchWaitlist, type ApiResult } from "./backoffice";

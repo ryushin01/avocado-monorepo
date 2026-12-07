@@ -20,14 +20,17 @@ import { summarizeInventory } from "@/server/inventory/data";
 import { buildListHref } from "@/shared/lib/list";
 import { getPopularityRanking, summarizePlayUsage } from "@/server/plays/data";
 
+// 대시보드 화면. 숫자 요약, 인기 게임, 점검 중 목록, 분포 차트를 보여 줍니다.
 export default function DashboardPage() {
   return (
+    // 사용자·매장을 읽는 부분은 Suspense 안에서 그리고, 그동안 뼈대를 보여 줍니다.
     <Suspense fallback={<DashboardSkeleton />}>
       <DashboardContent />
     </Suspense>
   );
 }
 
+// 불러오는 동안 요약 칸과 큰 영역의 자리를 잡는 뼈대(요약 칸 6개)입니다.
 function DashboardSkeleton() {
   return (
     <>
@@ -42,10 +45,13 @@ function DashboardSkeleton() {
   );
 }
 
+// 대시보드 본문: 필요한 집계를 한꺼번에 받아(워터폴 방지) 그립니다.
 async function DashboardContent() {
   const [user, cafes] = await Promise.all([getCurrentUser(), listCafes()]);
+  // 스태프는 소속 매장 하나만 봅니다.
   const scope = visibleCafes(user, cafes);
   const cafeIds = scope.map((c) => c.id);
+  // 재고 요약·인기 순위·이용 현황을 동시에 읽어 대기 시간을 줄입니다.
   const [summary, week, month, usage] = await Promise.all([
     summarizeInventory(cafeIds),
     getPopularityRanking(cafeIds, "week"),
@@ -54,7 +60,6 @@ async function DashboardContent() {
   ]);
   const isAdmin = user.role === "admin";
   const { totals } = summary;
-  // 스태프는 소속 매장 하나만 본다.
   const myCafe = isAdmin ? undefined : scope[0];
 
   return (
@@ -69,6 +74,7 @@ async function DashboardContent() {
         }
       />
 
+      {/* 관리자는 '운영 매장'을, 스태프는 '폐기'를 보여 칸 수를 맞춥니다. */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         {isAdmin && <StatTile label="운영 매장" value={totals.cafeCount} unit="개" icon={Store} />}
         <StatTile
@@ -156,6 +162,7 @@ async function DashboardContent() {
         </Card>
       </div>
 
+      {/* 매장별 비교는 모든 매장을 보는 관리자에게만 의미가 있습니다. */}
       {isAdmin && (
         <Card>
           <CardHeader>

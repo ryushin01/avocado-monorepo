@@ -11,7 +11,7 @@ import type { GameInput, GameListFilter } from "@/entities/game";
 const repository = async () => createGameRepository(await getDb());
 
 export async function listCatalog(filter?: GameListFilter, range?: ListRange) {
-  // 인메모리 목 데이터가 빌드 시 정적 셸에 포함되지 않도록 요청 시점으로 미룬다.
+  // 인메모리 목 데이터가 빌드 시 정적 셸에 포함되지 않도록 요청 시점으로 미룹니다.
   await connection();
   return (await repository()).list(filter, range);
 }

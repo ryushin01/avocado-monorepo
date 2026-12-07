@@ -1,3 +1,4 @@
+// 브랜드 소개 화면(서버 컴포넌트): 브랜드 특징, 매장 둘러보기, 매장 안내, 가맹 문의
 import { CalendarCheck, Dices, Mail, MonitorSmartphone, Phone } from "lucide-react";
 
 import { buttonVariants } from "@avocado/ui/components/button";
@@ -9,12 +10,14 @@ import { pageMetadata } from "@/shared/lib/page-metadata";
 
 import { StoreTour } from "./store-tour";
 
+// 탭 제목·설명·공유 정보
 export const metadata = pageMetadata({
   title: "브랜드 소개",
   description: `${BRAND.name}의 브랜드 소개, 매장 안내, 가맹 문의`,
   path: "/about",
 });
 
+// 브랜드 특징 카드 세 장의 내용
 const FEATURES = [
   {
     icon: Dices,
@@ -33,18 +36,23 @@ const FEATURES = [
   },
 ];
 
-// 모바일에서 고정 머리글(48px)이 제목을 가리지 않게 한다.
+// 구역 공통 간격. scroll-mt는 #stores 같은 링크로 이동할 때 머리글에 가리지 않게 하는 여백입니다.
 const SECTION = "flex scroll-mt-16 flex-col gap-6 lg:scroll-mt-10";
+// 전화·메일 링크: 최소 높이 44px로 손가락으로 누르기 쉽게 합니다.
 const CONTACT_LINK = "inline-flex min-h-11 items-center gap-2 underline underline-offset-4";
 
+// 전화번호를 tel: 링크로 바꿉니다(모바일에서 누르면 바로 전화).
 const telHref = (phone: string) => `tel:${phone}`;
 
+// 화면 틀은 바로 그립니다. 모든 내용이 정적이라 데이터를 기다릴 곳이 없습니다.
 export default function AboutPage() {
   return (
+    // 데스크톱은 8칸 격자: 왼쪽 2칸이 머리글, 오른쪽 6칸이 본문
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-8">
       <PageHeader title="ABOUT" back={{ href: "/", label: "홈으로" }} />
       <main id="main" tabIndex={-1} className="min-w-0 scroll-mt-14 lg:col-span-6 lg:scroll-mt-0">
         <div className="flex flex-col gap-16 rounded-lg border border-page bg-card px-5 py-10 text-card-foreground lg:px-[60px] lg:py-[100px]">
+          {/* 브랜드 소개와 특징 */}
           <section className="flex flex-col gap-4">
             <h1 className="text-3xl font-bold text-balance md:text-4xl">{BRAND.tagline}</h1>
             <p className="max-w-2xl tracking-tighter text-muted-foreground">
@@ -54,6 +62,7 @@ export default function AboutPage() {
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, body }) => (
                 <li key={title} className="flex flex-col gap-2 rounded-lg border p-5">
+                  {/* 아이콘은 장식이라 화면 낭독기에서 숨깁니다. */}
                   <Icon aria-hidden className="size-6 text-brand-orange" />
                   <h2 className="font-bold">{title}</h2>
                   <p className="text-sm text-muted-foreground">{body}</p>
@@ -63,9 +72,11 @@ export default function AboutPage() {
           </section>
         </div>
 
+        {/* 스크롤하면 사진이 옆으로 걸어가는 매장 둘러보기 */}
         <StoreTour />
 
         <div className="flex flex-col gap-16 rounded-lg border border-page bg-card px-5 py-10 text-card-foreground lg:px-[60px] lg:py-[100px]">
+          {/* 매장 안내: aria-labelledby로 제목과 영역을 잇습니다. */}
           <section id="stores" aria-labelledby="stores-title" className={SECTION}>
             <h2 id="stores-title" className="text-2xl font-bold">
               매장 안내
@@ -95,6 +106,7 @@ export default function AboutPage() {
             </ul>
           </section>
 
+          {/* 가맹 문의: 링크를 버튼처럼 보이게 할 때는 buttonVariants를 씁니다(링크로 읽힘). */}
           <section id="franchise" aria-labelledby="franchise-title" className={SECTION}>
             <h2 id="franchise-title" className="text-2xl font-bold">
               가맹 문의
@@ -118,6 +130,7 @@ export default function AboutPage() {
             </div>
           </section>
 
+          {/* 가상 정보임을 알리는 안내 */}
           <p className="text-sm text-muted-foreground">
             포트폴리오용 예시 사이트입니다. 매장, 영업시간, 연락처는 모두 가상의 정보입니다.
           </p>

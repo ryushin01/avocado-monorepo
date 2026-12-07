@@ -21,8 +21,10 @@ import { FormTextField } from "@/shared/ui/form-text-field";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { descriptionIdOf, errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 소속 매장 선택지(값과 화면에 보일 이름).
 export type CafeOption = { value: string; label: string };
 
+// 역할 선택지(값과 화면에 보일 이름).
 const ROLE_ITEMS = ROLES.map((r) => ({ value: r, label: ROLE_LABELS[r] }));
 
 function toFormValues(user?: User) {
@@ -34,6 +36,7 @@ function toFormValues(user?: User) {
   };
 }
 
+// 직원 등록·수정이 함께 쓰는 창. 열려 있는 동안만 안쪽 폼을 그립니다.
 export function StaffFormDialog({
   title,
   description,
@@ -49,11 +52,11 @@ export function StaffFormDialog({
   title: string;
   description: string;
   submitLabel: string;
-  /** 수정할 직원. 없으면 빈 폼(등록) */
+  // 수정할 직원. 없으면 빈 폼(등록)입니다.
   user?: User;
-  /** 소속 매장으로 고를 수 있는 매장 (운영 중) */
+  // 소속 매장으로 고를 수 있는 매장(운영 중)입니다.
   cafes: CafeOption[];
-  /** 자기 자신을 수정할 때는 역할을 바꿀 수 없다. */
+  // 자기 자신을 수정할 때는 역할을 바꿀 수 없습니다.
   lockRole?: boolean;
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
   open: boolean;
@@ -64,7 +67,7 @@ export function StaffFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger && <DialogTrigger render={trigger} />}
       <DialogContent className="sm:max-w-md">
-        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작한다. */}
+        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작합니다. */}
         <StaffForm
           title={title}
           description={description}
@@ -100,7 +103,7 @@ function StaffForm({
   onSaved: () => void;
 }) {
   // 창을 연 시점의 값. 열려 있는 동안 화면이 다시 받아져도 이 값과 버전을 쓰고,
-  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않는다.
+  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않습니다.
   const [user] = useState(latest);
   const form = useDialogForm(action, {
     defaults: toFormValues(user),
@@ -114,13 +117,13 @@ function StaffForm({
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
-      {/* form이 다시 마운트될 때(제출 후) 역할 선택도 입력값으로 되돌린다. */}
       <StaffFields form={form} cafes={cafes} lockRole={lockRole} isNew={!user} />
       <DialogFormFooter submitLabel={submitLabel} pending={form.pending} />
     </form>
   );
 }
 
+// 입력 칸 묶음. 역할이 스태프일 때만 소속 매장을 고릅니다.
 function StaffFields({
   form,
   cafes,
@@ -130,9 +133,10 @@ function StaffFields({
   form: ReturnType<typeof useDialogForm>;
   cafes: CafeOption[];
   lockRole: boolean;
-  /** 등록이면 초기 비밀번호가 필수 */
+  // 등록이면 초기 비밀번호가 필수입니다.
   isNew: boolean;
 }) {
+  // form이 다시 마운트될 때(제출 후) 역할 선택도 입력값으로 되돌립니다.
   const [role, setRole] = useState<Role>(form.text("role") === "admin" ? "admin" : "staff");
 
   const textField = (name: string, label: string, props: React.ComponentProps<typeof Input> = {}) => (
@@ -142,13 +146,13 @@ function StaffFields({
   return (
     <FieldGroup className="py-4">
       <FormErrorAlert message={form.formError} />
-      {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
+      {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
       <Fragment key={form.formKey}>
         {textField("name", "이름")}
         {textField("email", "이메일", { type: "email", inputMode: "email" })}
+        {/* 비밀번호는 실패해도 되돌려 채우지 않습니다. */}
         <Field data-invalid={form.invalid("password")}>
           <FieldLabel htmlFor="staff-password">{isNew ? "초기 비밀번호" : "임시 비밀번호 (재설정할 때만)"}</FieldLabel>
-          {/* 비밀번호는 실패해도 되돌려 채우지 않는다. */}
           <Input
             id="staff-password"
             name="password"
@@ -187,7 +191,7 @@ function StaffFields({
               ))}
             </SelectContent>
           </Select>
-          {/* 비활성 Select는 값을 보내지 않으므로 숨은 값으로 보낸다. */}
+          {/* 비활성 Select는 값을 보내지 않으므로 숨은 값으로 보냅니다. */}
           {lockRole && <input type="hidden" name="role" value={role} />}
           <FieldDescription id={descriptionIdOf("staff-role")}>
             {lockRole

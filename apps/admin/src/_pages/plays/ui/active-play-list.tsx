@@ -16,7 +16,7 @@ import { ElapsedTime, formatPlayMeta } from "@/entities/play";
 import { formatTime } from "@/shared/lib/format";
 import type { PlayEntry } from "@/entities/play";
 
-/** 지금 이용 중인 게임. now는 서버에서 조회한 시각이고, 경과 시간은 브라우저에서 1분마다 갱신된다. */
+// 지금 이용 중인 게임. now는 서버에서 조회한 시각이고, 경과 시간은 브라우저에서 1분마다 갱신됩니다.
 export function ActivePlayList({ plays, now }: { plays: PlayEntry[]; now: number }) {
   if (plays.length === 0) {
     return (

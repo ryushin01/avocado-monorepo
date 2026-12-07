@@ -14,23 +14,28 @@ import { FormErrorAlert } from "@/shared/ui/form-error-alert";
 import type { FormState } from "@/shared/lib/form";
 import { descriptionIdOf, errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 입력 칸 정의. hint가 있으면 칸 아래에 안내 문구를 붙입니다.
 const FIELDS = [
   { name: "current", label: "지금 비밀번호", autoComplete: "current-password" },
   { name: "next", label: "새 비밀번호", autoComplete: "new-password", hint: "8자 이상" },
   { name: "confirm", label: "새 비밀번호 확인", autoComplete: "new-password" },
 ] as const;
 
+// 칸마다 고유한 id(레이블·오류 연결용).
 const idOf = (name: string) => `password-${name}`;
 
+// 비밀번호 변경 폼. 성공하면 알림을 띄우고 대시보드로 이동합니다.
 export function ChangePasswordForm() {
   const router = useRouter();
-  // 성공했을 때 할 일(알림·이동)은 effect가 아니라 액션 안에서 결과를 받은 바로 그 자리에서 한다.
   const [state, action, pending] = useActionState<FormState, FormData>(
+    // 성공했을 때 할 일(알림·이동)은 effect가 아니라 액션 안에서 결과를 받은 바로 그 자리에서 합니다.
     async (prev, formData) => {
+      // 성공하면 알림을 띄우고 대시보드로 이동합니다.
       const next = await changePasswordAction(prev, formData);
       if (next.status === "success") {
         toast.success(next.message);
         router.replace("/");
+        // 서버 컴포넌트가 바뀐 로그인 상태를 다시 읽게 합니다.
         router.refresh();
       }
       return next;

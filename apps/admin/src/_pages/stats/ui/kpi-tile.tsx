@@ -6,7 +6,7 @@ import { Delta } from "./delta";
 import { formatNumber } from "@/shared/lib/format";
 import { Sparkline } from "./sparkline";
 
-/** 숫자 하나 + 지난 기간 대비 증감 + (있으면) 작은 추이선 */
+// 숫자 하나 + 지난 기간 대비 증감 + (있으면) 작은 추이선.
 export function KpiTile({
   label,
   icon: Icon,
@@ -14,6 +14,7 @@ export function KpiTile({
   previous,
   unit,
   upIsGood,
+  // 예: "지난 28일"
   comparedTo,
   trend,
 }: {
@@ -23,7 +24,6 @@ export function KpiTile({
   previous: number | null;
   unit: string;
   upIsGood?: boolean;
-  /** 예: "지난 28일" */
   comparedTo: string;
   trend?: { current: number[]; previous: number[] };
 }) {

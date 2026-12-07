@@ -1,3 +1,4 @@
+// 여러 줄 입력 칸(shadcn/ui Textarea)입니다. field-sizing-content로 내용만큼 높이가 늘어납니다.
 import * as React from "react";
 import { cn } from "cn";
 

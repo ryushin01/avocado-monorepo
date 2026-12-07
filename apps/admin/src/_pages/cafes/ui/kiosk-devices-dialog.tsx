@@ -16,10 +16,8 @@ import { issueKioskTokenAction, listKioskDevicesAction, revokeKioskDeviceAction 
 import type { KioskDevice } from "@/entities/cafe";
 import { formatDateTime } from "@/shared/lib/format";
 
-/**
- * 매장 키오스크(런처) 기기 토큰. 기기마다 토큰을 따로 발급하고, 잃어버린 기기는 폐기한다.
- * 토큰 원문은 발급 직후 이 창에서 한 번만 보여준다.
- */
+// 매장 키오스크(런처) 기기 토큰 창. 기기마다 토큰을 따로 발급하고, 잃어버린 기기는 폐기합니다.
+// 토큰 원문은 발급 직후 이 창에서 한 번만 보여 줍니다.
 export function KioskDevicesDialog({
   cafeId,
   cafeName,
@@ -37,17 +35,19 @@ export function KioskDevicesDialog({
   const [name, setName] = useState("");
   const [pending, startTransition] = useTransition();
 
+  // 서버에서 기기 목록을 다시 읽습니다.
   const reload = () => startTransition(async () => setDevices(await listKioskDevicesAction(cafeId)));
-  // effect가 부르는 함수는 effect 이벤트로 감싸 의존성에서 뺀다(lint 예외 없이 열 때·매장이 바뀔 때만 다시 읽음).
+  // effect가 부르는 함수는 effect 이벤트로 감싸 의존성에서 뺍니다(lint 예외 없이 열 때·매장이 바뀔 때만 다시 읽음).
   const onOpen = useEffectEvent(reload);
 
-  // 부모가 열 때마다 이 창을 새로 그리므로(key), 보여줬던 토큰은 다시 열면 사라진다.
+  // 창이 열릴 때(또는 매장이 바뀔 때) 목록을 읽습니다.
   useEffect(() => {
     if (open) onOpen();
   }, [open, cafeId]);
 
   const issue = () =>
     startTransition(async () => {
+      // 발급하면 토큰 원문을 화면에 한 번만 보여 줍니다.
       const result = await issueKioskTokenAction(cafeId, name);
       if (!result.ok) return void toast.error(result.message);
       setIssued({ name: result.device.name, token: result.token });
@@ -58,6 +58,7 @@ export function KioskDevicesDialog({
 
   const revoke = (device: KioskDevice) =>
     startTransition(async () => {
+      // 폐기한 뒤에도 목록을 다시 읽어 상태를 맞춥니다.
       const result = await revokeKioskDeviceAction(cafeId, device.id);
       if (result.ok) toast.success(result.message);
       else toast.error(result.message);
@@ -66,6 +67,7 @@ export function KioskDevicesDialog({
 
   const copy = async () => {
     if (!issued) return;
+    // 토큰을 클립보드에 복사합니다.
     await navigator.clipboard.writeText(issued.token);
     setCopied(true);
   };
@@ -80,6 +82,7 @@ export function KioskDevicesDialog({
           </DialogDescription>
         </DialogHeader>
 
+        {/* 부모가 열 때마다 이 창을 새로 그리므로(key), 보여 줬던 토큰은 다시 열면 사라집니다. */}
         {issued && (
           <Alert>
             <KeyRound />
@@ -113,7 +116,7 @@ export function KioskDevicesDialog({
           </Button>
         </div>
 
-        {/* 목록(role=list) 안에는 항목만 둔다. 불러오는 중·없음 안내는 목록 밖에 보인다. */}
+        {/* 목록(role=list) 안에는 항목만 둡니다. 불러오는 중·없음 안내는 목록 밖에 보입니다. */}
         {devices === null ? (
           <p className="text-sm text-muted-foreground">불러오는 중…</p>
         ) : devices.length === 0 ? (

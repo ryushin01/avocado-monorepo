@@ -9,10 +9,8 @@ import type { DailyPoint } from "@/entities/stat";
 import { formatShortDate, formatTickDate } from "@/shared/lib/format";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
-/**
- * 일별 이용 추이. 이번 기간(잉크 실선)을 강조하고, 지난 기간(회색 점선)은 비교용으로 겹친다.
- * 회색은 강조하지 않는 맥락 색이라 색 하나만으로 구분하지 않도록 점선·범례를 함께 쓴다.
- */
+// 일별 이용 추이. 이번 기간(잉크 실선)을 강조하고, 지난 기간(회색 점선)은 비교용으로 겹칩니다.
+// 회색은 강조하지 않는 맥락 색이라 색 하나만으로 구분하지 않도록 점선·범례를 함께 씁니다.
 export function TrendChart({ data, period }: { data: DailyPoint[]; period: number }) {
   const config = {
     current: { label: `최근 ${period}일`, theme: { light: "#111110", dark: "#f4f4f2" } },
@@ -74,7 +72,7 @@ export function TrendChart({ data, period }: { data: DailyPoint[]; period: numbe
           />
         </LineChart>
       </ChartContainer>
-      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표 (초점을 받으면 차트 위에 보인다) */}
+      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표입니다(초점을 받으면 차트 위에 보임). */}
       <ChartDataTable label="일별 이용 횟수 표">
         <table>
           <caption>일별 이용 횟수</caption>

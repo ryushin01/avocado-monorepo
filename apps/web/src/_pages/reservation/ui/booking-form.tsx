@@ -26,11 +26,11 @@ import { formatVisit } from "../model/format-visit";
 
 const IDLE: BookingFormState = { status: "idle" };
 const EMPTY: BookingFormValues = { time: "", name: "", phone: "", memo: "", agreed: false };
-/** 오류가 나면 이 순서로 첫 칸에 초점을 옮긴다(KWCAG 7.3.1). */
+// 오류가 나면 이 순서로 첫 칸에 초점을 옮깁니다(KWCAG 7.3.1).
 const FIELD_ORDER = ["time", "name", "phone", "memo", "agreed"] as const;
 const id = (field: string) => `booking-${field}`;
 
-/** 2단계: 시각과 연락처를 받아 예약한다. 예약되면 완료 안내로 바뀐다. */
+// 2단계: 시각과 연락처를 받아 예약합니다. 예약되면 완료 안내로 바뀝니다.
 export function BookingForm({
   cafe,
   date,
@@ -43,9 +43,12 @@ export function BookingForm({
   slots: BookingSlot[];
 }) {
   const [state, formAction, pending] = useActionState(bookAction, IDLE);
+  // 오류가 난 칸으로 초점을 옮기려고 폼을 가리킵니다.
   const formRef = useRef<HTMLFormElement>(null);
+  // 예약이 끝나면 완료 제목으로 초점을 옮기려고 가리킵니다.
   const doneRef = useRef<HTMLHeadingElement>(null);
 
+  // 성공하면 완료 제목으로, 오류가 있으면 첫 오류 칸으로 초점을 옮깁니다.
   useEffect(() => {
     if (state.status === "success") return void doneRef.current?.focus();
     if (state.status !== "error") return;
@@ -53,7 +56,7 @@ export function BookingForm({
     if (!first) return;
     const form = formRef.current;
     // 시각은 고른 것(없으면 고를 수 있는 첫 시각, 그것도 없으면 '방문 시각' 제목)으로,
-    // 나머지는 오류 문구를 이은 칸(aria-errormessage)으로 옮긴다.
+    // 나머지는 오류 문구를 이은 칸(aria-errormessage)으로 옮깁니다.
     const target =
       first === "time"
         ? (form?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]') ??
@@ -74,20 +77,14 @@ export function BookingForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <form
-        ref={formRef}
-        // 보낼 때마다 다시 그려 입력값을 되살린다(폼 액션은 끝나면 칸을 비운다).
-        key={error?.attempt ?? 0}
-        action={formAction}
-        noValidate
-        className="flex flex-col gap-8"
-      >
+      {/* 보낼 때마다 key를 바꿔 다시 그려 입력값을 되살립니다(폼 액션은 끝나면 칸을 비움). */}
+      <form ref={formRef} key={error?.attempt ?? 0} action={formAction} noValidate className="flex flex-col gap-8">
         <input type="hidden" name="cafe" value={cafe.id} />
         <input type="hidden" name="date" value={date} />
         <input type="hidden" name="partySize" value={partySize} />
 
         <FieldSet data-invalid={invalid("time")}>
-          {/* 고를 수 있는 시각이 하나도 남지 않으면 초점을 이 제목으로 옮긴다(아래 오류 문구와 함께 읽힘). */}
+          {/* 고를 수 있는 시각이 하나도 남지 않으면 초점을 이 제목으로 옮깁니다(아래 오류 문구와 함께 읽힘). */}
           <FieldLegend
             id={`${id("time")}-legend`}
             tabIndex={-1}
@@ -189,13 +186,14 @@ export function BookingForm({
           {pending ? "예약하는 중…" : "예약하기"}
         </Button>
       </form>
-      {/* 칸과 관계없는 오류(연결 문제 등)는 처음부터 있는 알림 영역에서 읽힌다. 칸 오류는 칸 아래에 있다. */}
+      {/* 칸과 관계없는 오류(연결 문제 등)는 처음부터 있는 알림 영역에서 읽힙니다. 칸 오류는 칸 아래에 있습니다. */}
       <div role="alert" aria-atomic="true" className="text-sm font-medium text-destructive">
         {error && !hasFieldErrors ? error.message : ""}
       </div>
     </div>
   );
 }
+// 예약 완료 안내. 방문 정보와 도착 뒤 키오스크로 확인하는 방법을 알려 줍니다.
 
 function BookingDone({
   ref,

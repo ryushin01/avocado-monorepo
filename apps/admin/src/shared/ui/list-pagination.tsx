@@ -9,6 +9,7 @@ import {
 } from "@avocado/ui/components/pagination";
 import { buildListHref, getPageWindow } from "@/shared/lib/list";
 
+// 쪽 번호 이동. 쪽이 하나뿐이면 그리지 않고, 이동해도 검색 조건(params)을 유지합니다.
 export function ListPagination({
   page,
   pageCount,
@@ -18,7 +19,7 @@ export function ListPagination({
   page: number;
   pageCount: number;
   path: string;
-  /** 페이지를 넘겨도 유지할 검색 조건 */
+  // 페이지를 넘겨도 유지할 검색 조건.
   params: Record<string, string | undefined>;
 }) {
   if (pageCount <= 1) return null;
@@ -39,8 +40,8 @@ export function ListPagination({
             </PaginationItem>
           ) : (
             <PaginationItem key={item}>
+              {/* 접근 이름 "2페이지"가 보이는 숫자로 시작하게 합니다(KWCAG 6.5.3). */}
               <PaginationLink href={href(item)} isActive={item === page}>
-                {/* 접근 이름 "2페이지"가 보이는 숫자로 시작하게 한다(KWCAG 6.5.3). */}
                 {item}
                 <span className="sr-only">페이지</span>
               </PaginationLink>

@@ -30,6 +30,7 @@ import type { CafeTable } from "@/entities/cafe";
 
 import { ReservationFormDialog } from "./reservation-form-dialog";
 
+// 취소·노쇼는 되돌릴 수 없어서 한 번 더 확인합니다.
 const CONFIRM: Partial<Record<ReservationStatus, { title: string; body: string; label: string }>> = {
   cancelled: { title: "예약을 취소할까요?", body: "취소한 예약은 다시 되돌릴 수 없습니다.", label: "예약 취소" },
   no_show: {
@@ -39,7 +40,7 @@ const CONFIRM: Partial<Record<ReservationStatus, { title: string; body: string; 
   },
 };
 
-/** 입장은 가장 자주 쓰므로 버튼으로, 나머지는 메뉴에 둔다. 끝난 예약에는 아무 작업도 없다. */
+// 입장은 가장 자주 쓰므로 버튼으로, 나머지는 메뉴에 둡니다. 끝난 예약에는 아무 작업도 없습니다.
 export function ReservationRowActions({
   reservation,
   date,
@@ -57,6 +58,7 @@ export function ReservationRowActions({
   if (!can("seated")) return null;
 
   const change = (to: ReservationStatus) =>
+    // 상태를 바꾸는 동안 버튼을 막고, 성공하면 확인 창을 닫습니다.
     startTransition(async () => {
       const result = await changeReservationStatusAction(cafeId, id, to);
       if (result.ok) {

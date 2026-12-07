@@ -5,6 +5,7 @@ import { firstParam } from "@/shared/lib/search-params";
 
 import type { PlayHistoryFilter } from "./types";
 
+// 이용 시작 폼의 입력 검증. 테이블은 비워도 됩니다.
 export const playStartSchema = z.object({
   gameId: z.string({ error: "이용할 게임을 선택해주세요." }).min(1, "이용할 게임을 선택해주세요."),
   playerCount: z.coerce
@@ -20,12 +21,13 @@ export const playStartSchema = z.object({
 
 export type PlayStartInput = z.infer<typeof playStartSchema>;
 
+// 지난 기록 필터의 검증.
 export const playHistoryFilterSchema = z.object({
   q: z.string().trim().max(100).optional(),
   date: z.iso.date().optional(),
 });
 
-/** URL 검색 파라미터 → 이용 기록 필터. 알 수 없는 값은 무시한다. */
+// URL 검색 파라미터 → 이용 기록 필터. 알 수 없는 값은 무시합니다.
 export function parsePlayHistoryFilter(params: Record<string, string | string[] | undefined>): PlayHistoryFilter {
   const date = z.iso.date().safeParse(firstParam(params.date));
   return {

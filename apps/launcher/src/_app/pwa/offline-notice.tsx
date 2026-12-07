@@ -1,3 +1,4 @@
+// 브라우저의 연결 상태를 읽으므로 클라이언트 컴포넌트입니다.
 "use client";
 
 import { WifiOff } from "lucide-react";
@@ -5,12 +6,10 @@ import { useOffline } from "next/offline";
 
 import { Alert, AlertDescription, AlertTitle } from "@avocado/ui/components/alert";
 
-/**
- * 태블릿의 인터넷이 끊기면 화면 맨 위에 알린다. 그동안 누른 화면 이동·예약 확인·대기 등록은
- * Next.js(experimental.useOffline)가 미뤄 두었다가 다시 연결되면 이어서 보낸다(보내는 동안 대기 등록의 '뒤로'는 막힘).
- * 화면 낭독기가 읽도록 알림 영역(Alert, role="alert")은 처음부터 두고 내용만 바꾼다.
- */
+// 인터넷이 끊기면 화면 맨 위에 붙는 안내 띠입니다. role="alert" 영역은 늘 그려 두고(평소 sr-only) 내용만 바꿔,
+// 끊기는 순간 화면 낭독기가 바로 읽게 합니다.
 export function OfflineNotice() {
+  // Next.js가 브라우저의 online·offline 이벤트를 구독해 알려 줍니다.
   const offline = useOffline();
   return (
     <Alert

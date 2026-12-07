@@ -1,3 +1,4 @@
+// 확인이 꼭 필요한 대화상자(shadcn/ui AlertDialog, Base UI 기반)입니다. 바깥을 눌러도 닫히지 않고 버튼으로만 닫힙니다.
 "use client";
 
 import * as React from "react";
@@ -6,18 +7,22 @@ import { cn } from "cn";
 
 import { Button } from "./button";
 
+// 열림 상태를 관리하는 뿌리
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
+// 여는 버튼
 function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
   return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
 }
 
+// body 끝에 그리는 포털
 function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
   return <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />;
 }
 
+// 뒤를 덮는 막
 function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdrop.Props) {
   return (
     <AlertDialogPrimitive.Backdrop
@@ -31,6 +36,7 @@ function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdr
   );
 }
 
+// 대화상자 본문. size="sm"이면 좁은 창과 두 칸 버튼 배치를 씁니다.
 function AlertDialogContent({
   className,
   size = "default",
@@ -40,6 +46,7 @@ function AlertDialogContent({
 }) {
   return (
     <AlertDialogPortal>
+      {/* 뒤의 어두운 막 */}
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Popup
         data-slot="alert-dialog-content"
@@ -54,6 +61,7 @@ function AlertDialogContent({
   );
 }
 
+// 제목·설명 묶음(가운데 정렬)
 function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -67,6 +75,7 @@ function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">)
   );
 }
 
+// 버튼 줄
 function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -80,6 +89,7 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">)
   );
 }
 
+// 머리말 위의 아이콘 자리
 function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -93,6 +103,7 @@ function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) 
   );
 }
 
+// 제목(role="alertdialog"의 접근 이름)
 function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return (
     <AlertDialogPrimitive.Title
@@ -106,6 +117,7 @@ function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof A
   );
 }
 
+// 설명
 function AlertDialogDescription({
   className,
   ...props
@@ -122,10 +134,12 @@ function AlertDialogDescription({
   );
 }
 
+// 확인 버튼. 동작을 마치면 부르는 쪽이 open을 바꿔 닫습니다.
 function AlertDialogAction({ className, ...props }: React.ComponentProps<typeof Button>) {
   return <Button data-slot="alert-dialog-action" className={cn(className)} {...props} />;
 }
 
+// 취소 버튼. Base UI Close라 누르면 바로 닫힙니다.
 function AlertDialogCancel({
   className,
   variant = "outline",

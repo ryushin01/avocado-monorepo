@@ -19,22 +19,15 @@ const STEP_CLASS = [
   "bg-[var(--heat-6)]",
 ];
 
-/** 0이면 0(빈칸), 아니면 최댓값 대비 1~6단계 */
 const stepOf = (count: number, max: number) =>
   count === 0 || max === 0 ? 0 : Math.max(1, Math.ceil((count / max) * STEPS));
 
-/**
- * 요일 × 시간대 이용 시작 횟수. 잉크 한 가지 색의 진하기로 많고 적음을 보여준다.
- *
- * 격자 자체가 접근 가능한 표(role="grid")다. Tab으로는 한 번만 들어오고, 안에서는 화살표·Home·End로
- * 칸을 옮긴다(칸마다 Tab을 누르지 않아도 된다). 칸마다 "월요일 14시 12회" 같은 이름이 있어
- * 화면 낭독기도 같은 내용을 읽고, 마우스를 올리거나 초점을 주면 툴팁으로 횟수를 보여준다.
- */
 export function UsageHeatmap({ hours, cells, max }: { hours: number[]; cells: HeatmapCell[]; max: number }) {
   const counts = new Map(cells.map((c) => [`${c.weekday}:${c.hour}`, c.count]));
   const countOf = (weekday: number, hour: number) => counts.get(`${weekday}:${hour}`) ?? 0;
 
   const [active, setActive] = useState({ row: 0, col: 0 });
+  // 칸마다 요소를 모아 두고 방향키로 초점을 옮깁니다.
   const refs = useRef(new Map<string, HTMLElement>());
   const rows = WEEKDAYS.length;
   const cols = hours.length;
@@ -64,7 +57,6 @@ export function UsageHeatmap({ hours, cells, max }: { hours: number[]; cells: He
   return (
     <div className="flex flex-col gap-3">
       <div className="overflow-x-auto">
-        {/* APG 그리드 패턴: 초점은 칸(gridcell)이 roving tabindex로 받고, 화살표 키는 그리드에서 한꺼번에 처리한다. */}
         {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
         <div
           role="grid"

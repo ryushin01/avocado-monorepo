@@ -15,6 +15,7 @@ import type { Reservation } from "@/entities/reservation";
 import type { WaitlistEntry } from "@/entities/waitlist";
 import { createSeedAudit, type SeedAuditLog } from "@/server/audit/seed";
 
+// 개발·테스트용 초기 데이터의 모양.
 export type SeedData = {
   cafes: New<Cafe>[];
   games: New<BoardGame>[];
@@ -24,14 +25,12 @@ export type SeedData = {
   reservations: New<Reservation>[];
   waitlist: WaitlistEntry[];
   tables: CafeTable[];
-  /** 변경 이력 화면이 처음부터 비지 않게 넣는 지난 작업 몇 건 */
+  // 변경 이력 화면이 처음부터 비지 않게 넣는 지난 작업 몇 건.
   audit: SeedAuditLog[];
 };
 
-/**
- * 개발·테스트용 초기 데이터. 주지 않은 항목은 시드로 채운다(재고는 매장·게임으로, 이용 기록은 재고로 만든다).
- * 이용 기록·예약·대기는 now 기준이라 같은 now면 매번 같은 결과다.
- */
+// 개발·테스트용 초기 데이터. 주지 않은 항목은 시드로 채웁니다(재고는 매장·게임으로, 이용 기록은 재고로 만듭니다).
+// 이용 기록·예약·대기는 now 기준이라 같은 now면 매번 같은 결과입니다.
 export function createSeedData(init: Partial<SeedData> = {}, now = new Date()): SeedData {
   const cafes = init.cafes ?? SEED_CAFES.map((c) => ({ ...c }));
   const games = init.games ?? createSeedGames();

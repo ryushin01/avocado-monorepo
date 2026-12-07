@@ -10,10 +10,8 @@ import { captureException } from "@/shared/lib/monitoring";
 
 const LAYOUT = "flex flex-1 items-center justify-center p-6";
 
-/**
- * 오류 화면. 오류 번호는 서버 로그의 digest와 같아서 문의를 받으면 로그를 찾을 수 있다.
- * 이미 `<main>` 안에 그릴 때(백오피스 레이아웃)는 insideMain을 넘겨 `<main>`이 겹치지 않게 한다.
- */
+// 오류 화면. 오류 번호는 서버 로그의 digest와 같아서 문의를 받으면 로그를 찾을 수 있습니다.
+// 이미 <main> 안에 그릴 때(백오피스 레이아웃)는 insideMain을 넘겨 <main>이 겹치지 않게 합니다.
 export function ErrorNotice({
   error,
   retry,
@@ -23,6 +21,7 @@ export function ErrorNotice({
   retry: () => void;
   insideMain?: boolean;
 }) {
+  // 오류가 바뀔 때마다 로그와 Sentry에 한 번 보냅니다.
   useEffect(() => {
     console.error(error);
     captureException(error);

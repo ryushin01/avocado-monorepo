@@ -5,12 +5,13 @@ import { BookingForm } from "./booking-form";
 import { BookingSearch } from "./booking-search";
 import { BookingUnavailable } from "./booking-unavailable";
 
-/** 예약 단계. 선택지와 빈 시각은 요청마다 백오피스에서 받는다. */
+// 예약 단계. 선택지와 빈 시각은 요청마다 백오피스에서 받습니다.
 export async function BookingSteps({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  // 주소의 검색어와 예약 선택지를 동시에 읽습니다.
   const [params, options] = await Promise.all([searchParams, fetchBookingOptions()]);
   if (!options.ok) return <BookingUnavailable reason={options.reason} />;
   if (options.data.cafes.length === 0 || options.data.dates.length === 0) return <BookingUnavailable reason="off" />;
@@ -18,18 +19,18 @@ export async function BookingSteps({
   const query = parseBookingQuery(params, options.data);
   const today = kstToday();
   const { cafe, date, partySize } = query;
+  // 매장·날짜·인원을 모두 골랐을 때만 빈 시간을 조회합니다.
   const availability = cafe && date && partySize ? await fetchBookingAvailability(cafe.id, date, partySize) : null;
 
-  // 검색 결과는 늘 같은 자리의 상태 영역으로 알린다. 주소만 바뀌는 이동(빈 시간 보기)에서 React가 이 영역의
-  // 내용만 바꾸므로 화면 낭독기가 읽는다. 결과 영역(2단계)은 새로 생기므로 거기에 role을 두지 않는다.
+  // 검색 결과는 늘 같은 자리의 상태 영역으로 알립니다. 주소만 바뀌는 이동(빈 시간 보기)에서 React가 이 영역의
+  // 내용만 바꾸므로 화면 낭독기가 읽습니다. 결과 영역(2단계)은 새로 생기므로 거기에 role을 두지 않습니다.
   const result =
     cafe && date && partySize && availability?.ok
       ? (() => {
           const open = availability.data.slots.filter((slot) => slot.available).length;
           return open > 0
             ? `${cafe.name} ${formatBookingDate(date, today)} ${partySize}명: 빈 시간 ${open}개를 찾았습니다.`
-            : // 날짜만 바꿔 다시 찾아도 빈 결과 문구가 달라지게(같은 글자면 다시 읽히지 않음) 매장·날짜를 넣는다.
-              `${cafe.name} ${formatBookingDate(date, today)}: ${partySize}명이 앉을 빈 시간이 없습니다. 다른 날짜나 매장을 골라 주세요.`;
+            : `${cafe.name} ${formatBookingDate(date, today)}: ${partySize}명이 앉을 빈 시간이 없습니다. 다른 날짜나 매장을 골라 주세요.`;
         })()
       : "";
 
@@ -51,7 +52,7 @@ export async function BookingSteps({
             <BookingUnavailable reason={availability.reason} message={availability.error?.message} />
           ) : availability.data.slots.some((slot) => slot.available) ? (
             <BookingForm
-              // 매장·날짜·인원을 바꾸면 새 폼으로 시작한다.
+              // 매장·날짜·인원을 바꾸면 새 폼으로 시작합니다.
               key={`${cafe.id}:${date}:${partySize}`}
               cafe={cafe}
               date={date}

@@ -9,7 +9,7 @@ import { Delta } from "./delta";
 import { formatNumber } from "@/shared/lib/format";
 import { Sparkline } from "./sparkline";
 
-/** 관리자용 매장 비교. 추이선은 모든 매장이 같은 세로 축을 써서 크기를 바로 비교할 수 있다. */
+// 관리자용 매장 비교. 추이선은 모든 매장이 같은 세로 축(max)을 써서 크기를 바로 비교할 수 있습니다.
 export function CafeComparisonTable({ cafes, period }: { cafes: CafeStats[]; period: number }) {
   const max = Math.max(1, ...cafes.flatMap((c) => c.daily));
   return (

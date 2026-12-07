@@ -9,11 +9,12 @@ const STATUS_VARIANT = {
   retired: "outline",
 } as const satisfies Record<InventoryStatus, string>;
 
+// 재고 상태 배지(이용 가능 · 점검 중 · 폐기).
 export function InventoryStatusBadge({ status }: { status: InventoryStatus }) {
   return <Badge variant={STATUS_VARIANT[status]}>{INVENTORY_STATUS_LABELS[status]}</Badge>;
 }
 
-/** 손님이 이용 중인 박스 수. 없으면 그리지 않는다. */
+// 손님이 이용 중인 박스 수. 없으면 그리지 않습니다.
 export function InUseBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return (

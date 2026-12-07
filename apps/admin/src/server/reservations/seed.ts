@@ -9,7 +9,7 @@ import { pickTable, type Reservation, type ReservationStatus, type TakenSeat } f
 const HOUR = 3_600_000;
 const MINUTE = 60_000;
 
-// 지어낸 손님. 전화번호는 실제로 쓰이지 않는 010-0000-xxxx 형식이다.
+// 지어낸 손님. 전화번호는 실제로 쓰이지 않는 010-0000-xxxx 형식입니다.
 const NAMES = [
   "김민준",
   "이서연",
@@ -27,11 +27,9 @@ const NAMES = [
 const fakePhone = (key: string) => `0100000${String(Math.floor(hash01(key) * 10000)).padStart(4, "0")}`;
 const pick = (key: string) => NAMES[Math.floor(hash01(key) * NAMES.length)];
 
-/**
- * 매장마다 오늘과 내일의 예약을 만든다(now 기준, 매번 같은 결과).
- * 오늘 이미 지난 시각의 예약은 입장 또는 노쇼, 앞으로의 예약은 확정 또는 가예약이다.
- * 노쇼가 아닌 예약은 매장 테이블에 배정하고(배정 규칙은 온라인 예약과 같음), 몇 건은 온라인으로 받은 예약이다.
- */
+// 매장마다 오늘과 내일의 예약을 만듭니다(now 기준, 매번 같은 결과).
+// 오늘 이미 지난 시각의 예약은 입장 또는 노쇼, 앞으로의 예약은 확정 또는 가예약입니다.
+// 노쇼가 아닌 예약은 매장 테이블에 배정하고(배정 규칙은 온라인 예약과 같음), 몇 건은 온라인으로 받은 예약입니다.
 export function createSeedReservations(
   cafes: New<Cafe>[],
   now = new Date(),
@@ -42,7 +40,7 @@ export function createSeedReservations(
   const taken: TakenSeat[] = [];
   for (const cafe of cafes) {
     if (cafe.status !== "open") continue;
-    // 오늘 13·15·17·19·20시, 내일 14·18시
+    // 오늘 13·15·17·19·20시, 내일 14·18시.
     const slots = [13, 15, 17, 19, 20].map((h) => today + h * HOUR).concat([14, 18].map((h) => today + DAY + h * HOUR));
     slots.forEach((start, i) => {
       const key = `${cafe.id}:res:${i}`;
@@ -77,7 +75,7 @@ export function createSeedReservations(
   return list;
 }
 
-/** 매장마다 오늘의 현장 대기: 입장 1팀, 호출 1팀, 대기 2팀 */
+// 매장마다 오늘의 현장 대기: 입장 1팀, 호출 1팀, 대기 2팀.
 export function createSeedWaitlist(cafes: New<Cafe>[], now = new Date()): WaitlistEntry[] {
   const list: WaitlistEntry[] = [];
   const at = (minutesAgo: number) => new Date(now.getTime() - minutesAgo * MINUTE).toISOString();

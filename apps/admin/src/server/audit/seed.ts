@@ -5,11 +5,13 @@ import type { Cafe } from "@/entities/cafe";
 import type { User } from "@/entities/user";
 import { DAY } from "@/shared/lib/kst-time";
 
+// 시드로 넣는 변경 이력 한 줄의 모양.
 export type SeedAuditLog = typeof auditLogs.$inferInsert;
 
+// 한 시간(밀리초).
 const HOUR = 3_600_000;
 
-/** 며칠 전(daysAgo) 몇 시간 전(hoursAgo)에 누가 무엇을 했는지. 손님 정보·비밀번호·토큰 원문은 넣지 않는다. */
+// 며칠 전(daysAgo) 몇 시간 전(hoursAgo)에 누가 무엇을 했는지. 손님 정보·비밀번호·토큰 원문은 넣지 않습니다.
 const SAMPLES: {
   daysAgo: number;
   hoursAgo: number;
@@ -76,10 +78,8 @@ const SAMPLES: {
   },
 ];
 
-/**
- * 변경 이력 화면이 처음부터 비어 보이지 않도록 넣는 지난 작업 몇 건(now 기준, 매번 같은 결과).
- * 시드에 없는 직원·매장을 가리키는 기록은 빼서, 직원·매장을 따로 준 테스트에서도 외래 키 오류가 나지 않는다.
- */
+// 변경 이력 화면이 처음부터 비어 보이지 않도록 넣는 지난 작업 몇 건(now 기준, 매번 같은 결과)입니다.
+// 시드에 없는 직원·매장을 가리키는 기록은 빼서, 직원·매장을 따로 준 테스트에서도 외래 키 오류가 나지 않습니다.
 export function createSeedAudit(users: New<User>[], cafes: New<Cafe>[], now = new Date()): SeedAuditLog[] {
   const names = new Map(users.map((u) => [u.id, u.name]));
   const cafeIds = new Set(cafes.map((c) => c.id));

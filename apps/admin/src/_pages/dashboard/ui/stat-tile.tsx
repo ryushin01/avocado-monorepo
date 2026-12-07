@@ -4,7 +4,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@avocado/ui/compon
 
 import { formatNumber } from "@/shared/lib/format";
 
-/** 숫자 하나를 크게 보여주는 요약 칸. 레퍼런스의 결과 칸처럼 잉크 띠(고정폭 라벨) 아래에 큰 숫자를 둔다. */
+// 숫자 하나를 크게 보여 주는 요약 칸. 레퍼런스의 결과 칸처럼 잉크 띠(고정폭 라벨) 아래에 큰 숫자를 둡니다.
 export function StatTile({
   label,
   value,

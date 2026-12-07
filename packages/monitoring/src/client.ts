@@ -1,54 +1,60 @@
+// 브라우저 오류 모니터링(Sentry)을 늦게 불러오는 도우미입니다.
+// Sentry SDK는 크므로 첫 화면이 다 그려진 뒤에 따로 받아, 첫 화면의 자바스크립트를 늘리지 않습니다.
 import { withoutVisitorTracking, type SentryOptions } from "./options";
 
+// import("./sentry")가 돌려줄 모듈의 타입입니다(실제로 받기 전에도 타입만 씁니다).
 type SentryModule = typeof import("./sentry");
 
-/** Sentry를 받기 전에 모아 둘 오류 수. 오류가 반복돼도 메모리를 계속 쓰지 않게 한다. */
+// Sentry를 받기 전에 모아 둘 오류의 최대 수. 오류가 반복돼도 메모리를 계속 쓰지 않게 합니다.
 const MAX_EARLY_ERRORS = 20;
-/** Sentry를 받지 못했을 때 다시 받기까지 기다리는 시간. 실패할 때마다 두 배로 늘리고 10분을 넘기지 않는다. */
+// 받지 못했을 때 다시 시도하기까지 기다리는 시간. 실패할 때마다 두 배로 늘리되 10분을 넘기지 않습니다.
 const RETRY_BASE_MS = 30_000;
 const RETRY_MAX_MS = 10 * 60_000;
 
-/**
- * 브라우저 오류 모니터링. 앱마다 한 번 만들어(shared의 monitoring) instrumentation-client.ts와 오류 화면에서 쓴다.
- * DSN이 있을 때만 Sentry를 첫 화면 뒤(load 이후 한가할 때)에 따로 받아, 첫 화면의 자바스크립트를 늘리지 않는다.
- */
+// 앱마다 한 번 만들어(shared/lib/monitoring) instrumentation-client.ts와 오류 화면이 씁니다.
 export function createMonitoring(sentryOptions: SentryOptions) {
+  // 받는 중인 Sentry(Promise), 다 받은 Sentry, 실패 횟수, 다음 시도 시각을 이 함수 안에 가둬 둡니다(클로저).
   let sentry: Promise<SentryModule | null> | null = null;
   let ready: SentryModule | null = null;
   let failures = 0;
   let retryAt = 0;
-  /** Sentry를 받는 동안 난 오류. type이 있으면 전역 처리기가 잡은 처리되지 않은 오류다. */
+  // Sentry를 받는 동안 난 오류. type이 있으면 전역 처리기가 잡은 "처리되지 않은 오류"입니다.
   const early: { error: unknown; type?: string }[] = [];
+  // 상한까지만 모읍니다.
   const keep = (error: unknown, type?: string) => {
     if (early.length < MAX_EARLY_ERRORS) early.push({ error, type });
   };
 
-  /** 받는 동안 난 오류는 MAX_EARLY_ERRORS까지 모았다가 처리되지 않은 오류로 보낸다. DSN이 없으면 아무것도 하지 않는다. */
+  // Sentry 받기를 시작합니다. DSN이 없거나, 이미 받는 중이거나, 서버이거나, 다시 시도할 때가 아니면 아무것도 하지 않습니다.
   function initMonitoring() {
     if (!sentryOptions.enabled || sentry || typeof window === "undefined" || Date.now() < retryAt) return;
+    // 받는 동안 난 전역 오류와 처리되지 않은 Promise 거부를 모아 둡니다.
     const onError = (event: ErrorEvent) => keep(event.error ?? event.message, "onerror");
     const onRejection = (event: PromiseRejectionEvent) => keep(event.reason, "onunhandledrejection");
     window.addEventListener("error", onError);
     window.addEventListener("unhandledrejection", onRejection);
+    // 다 받았거나 실패하면 모으기를 멈춥니다.
     const stopBuffering = () => {
       window.removeEventListener("error", onError);
       window.removeEventListener("unhandledrejection", onRejection);
     };
+    // 첫 화면 뒤 → 모듈 받기 → 초기화 순서로 이어 갑니다.
     sentry = afterFirstPaint()
       .then(() => import("./sentry"))
       .then((Sentry) => {
+        // 방문자 추적 기능(세션·행동 기록)은 빼고 초기화합니다.
         Sentry.init({ ...sentryOptions, integrations: withoutVisitorTracking });
         stopBuffering();
         failures = 0;
         ready = Sentry;
+        // 모아 둔 오류를 보냅니다. splice(0)은 배열을 비우면서 꺼낸 원소들을 돌려줍니다.
         for (const { error, type } of early.splice(0)) {
           if (type) captureUnhandled(Sentry, error, type);
           else Sentry.captureException(error);
         }
         return Sentry;
       })
-      // Sentry를 받지 못해도 화면은 그대로 돈다. 모아 둔 오류는 버리고, 원인은 개발자 도구에 남긴다.
-      // 일시적인 연결 끊김일 수 있으므로 간격을 두고 다시 받는다(키오스크는 하루 종일 켜져 있다).
+      // 받지 못하면(오프라인·차단) 모은 오류를 버리고, 늘어나는 간격으로 다시 시도합니다.
       .catch((error: unknown) => {
         console.warn("오류 모니터링(Sentry)을 불러오지 못했습니다.", error);
         stopBuffering();
@@ -62,7 +68,7 @@ export function createMonitoring(sentryOptions: SentryOptions) {
       });
   }
 
-  /** 오류 화면(error.tsx)이 받은 오류를 보낸다. Sentry를 받는 중이면 한도 안에서 모아 두었다가 보낸다. */
+  // 화면에서 잡은 오류를 보냅니다. 아직 받기 전이면 받기를 시작하고 오류는 모아 둡니다.
   function captureException(error: unknown) {
     if (!sentryOptions.enabled) return;
     if (ready) {
@@ -76,20 +82,18 @@ export function createMonitoring(sentryOptions: SentryOptions) {
   return { initMonitoring, captureException };
 }
 
-/**
- * 페이지를 다 받은 뒤(load) 브라우저가 한가할 때 풀린다. 첫 화면을 그리는 동안 Sentry를 받느라 대역폭을 나눠 쓰지 않게 한다.
- * requestIdleCallback이 없는 브라우저(Safari 등)는 바로 다음 차례에 푼다. load가 10초 안에 오지 않으면 그때 바로 푼다.
- */
+// 페이지 load가 끝나고 브라우저가 한가할 때 풀리는 Promise입니다.
 function afterFirstPaint(): Promise<void> {
   return new Promise((resolve) => {
+    // requestIdleCallback이 있으면 한가할 때(늦어도 3초 안), 없으면(사파리 일부) 바로 다음 차례에 풉니다.
     const idle = () =>
       "requestIdleCallback" in window
         ? window.requestIdleCallback(() => resolve(), { timeout: 3000 })
         : setTimeout(resolve, 0);
+    // 이미 다 불러왔으면 바로 한가할 때를 기다립니다.
     if (document.readyState === "complete") idle();
     else {
-      // 끝나지 않는 요청(스트림, 멈춘 이미지 등)이 load를 붙잡아도 10초가 지나면 바로 받기 시작한다.
-      // load가 먼저 오면 이 기한을 거두고 한가할 때를 기다린다.
+      // load가 오지 않는 경우를 대비해 10초 뒤에는 그냥 풉니다.
       const deadline = setTimeout(resolve, 10_000);
       const onLoad = () => {
         clearTimeout(deadline);
@@ -100,7 +104,7 @@ function afterFirstPaint(): Promise<void> {
   });
 }
 
-/** 전역 처리기가 잡은 것처럼 '처리되지 않은 오류'로 표시해 보낸다. (captureException은 기본으로 handled: true) */
+// 전역 처리기가 잡은 오류를 "처리되지 않음"으로 표시해 보냅니다(Sentry 대시보드에서 구분됨).
 function captureUnhandled(Sentry: SentryModule, error: unknown, type: string) {
   Sentry.withScope((scope) => {
     scope.addEventProcessor((event) => {

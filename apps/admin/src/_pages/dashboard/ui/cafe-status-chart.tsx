@@ -7,10 +7,10 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 import type { CafeInventoryStats } from "@/entities/inventory";
 import { INVENTORY_STATUS_LABELS, type InventoryStatus } from "@/entities/inventory";
 
-// 상태(state)를 나타내므로 상태 팔레트를 쓴다: 이용 가능 = good, 점검 중 = warning.
-// 폐기는 경고가 아니라 '쓰지 않음'이라 중립 회색으로 둔다.
+// 상태(state)를 나타내므로 상태 팔레트를 씁니다: 이용 가능 = good, 점검 중 = warning.
+// 폐기는 경고가 아니라 '쓰지 않음'이라 중립 회색으로 둡니다.
 // 점검 중(노랑)은 밝은 배경에서 대비가 3:1 미만이므로 색만으로 구분하지 않도록
-// 범례에 아이콘·이름을 함께 두고, 같은 수치를 아래 '매장별 현황' 표로도 제공한다.
+// 범례에 아이콘·이름을 함께 두고, 같은 수치를 아래 '매장별 현황' 표로도 제공합니다.
 const STATUS_STYLE: Record<InventoryStatus, { color: string; icon: LucideIcon }> = {
   available: { color: "#0ca30c", icon: CircleCheck },
   maintenance: { color: "#fab219", icon: Wrench },
@@ -23,7 +23,7 @@ const chartConfig = Object.fromEntries(
   ORDER.map((status) => [status, { label: INVENTORY_STATUS_LABELS[status], color: STATUS_STYLE[status].color }]),
 ) satisfies ChartConfig;
 
-/** 관리자용: 매장별 재고 상태 구성 (가로 누적 막대, 게임 종류 수) */
+// 관리자용: 매장별 재고 상태 구성(가로 누적 막대, 게임 종류 수).
 export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
   const rows = cafes.map((c) => ({
     name: c.cafe.name,
@@ -54,6 +54,7 @@ export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
         aria-hidden
       >
         <BarChart
+          // 차트 그림은 낭독기에 숨기고(aria-hidden) 같은 수치는 '매장별 현황' 표가 알려 줍니다.
           accessibilityLayer={false}
           data={rows}
           layout="vertical"
@@ -91,7 +92,7 @@ export function CafeStatusChart({ cafes }: { cafes: CafeInventoryStats[] }) {
               dataKey={status}
               stackId="status"
               fill={`var(--color-${status})`}
-              // 조각 사이에 배경색 2px 틈을 둬 경계를 구분한다.
+              // 조각 사이에 배경색 2px 틈을 둬 경계를 구분합니다.
               stroke="var(--card)"
               strokeWidth={2}
               maxBarSize={24}

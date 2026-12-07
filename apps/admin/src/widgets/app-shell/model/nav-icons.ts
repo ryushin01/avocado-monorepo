@@ -13,6 +13,7 @@ import {
 
 import type { NavIcon } from "./navigation";
 
+// 메뉴 항목 이름 → 아이콘.
 export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   dashboard: LayoutDashboard,
   stats: ChartLine,

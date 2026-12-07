@@ -1,3 +1,4 @@
+// 예약 확인 흐름은 숫자 패드 입력과 단계 전환이 있어 클라이언트 컴포넌트입니다.
 "use client";
 
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -16,28 +17,34 @@ import { IdleReturn } from "@/shared/ui/idle-return";
 import { Keypad } from "@/shared/ui/keypad";
 import { kioskOutlineButton, kioskSolidButton, MonoLabel } from "@/shared/ui/kiosk-header";
 
+// 화면 단계: 뒷자리 입력(오류 문구 포함) → 찾은 예약 목록 → 도착 알림 완료
 type Step =
   | { name: "enter"; message?: string }
   | { name: "results"; phone4: string; reservations: KioskReservation[] }
   | { name: "arrived"; reservation: KioskReservation };
 
-/** 손님 정보(가린 이름·시각·뒷자리)가 보이는 결과 화면에서 경고를 띄우기까지의 시간(그 뒤 20초 안에 연장하지 않으면 처음 화면) */
+// 손님 정보(가린 이름)가 보이는 화면에서 경고를 띄우기까지의 초. 다음 손님이 보지 않게 짧게 둡니다.
 const RESULT_SECONDS = 30;
 
-/** 예약 확인: 뒷자리 입력 → 내 예약 고르기 → 도착 알리기 */
+// 뒷자리를 넣으면 예약을 찾고, 예약마다 "도착했어요"로 도착을 알립니다.
 export function ReservationFlow() {
   const [step, setStep] = useState<Step>({ name: "enter" });
+  // 서버 액션을 부르는 동안 버튼을 막으려고 전환(transition)의 처리 중 상태를 씁니다.
   const [pending, startTransition] = useTransition();
 
+  // 뒷자리로 오늘 예약을 찾습니다. 실패하면 입력 단계로 돌아가 안내합니다.
   const lookup = (phone4: string) =>
     startTransition(async () => {
+      // 뒷자리로 오늘 예약을 찾습니다.
       const result = await lookupReservationsAction(phone4);
       if (!result.ok) return setStep({ name: "enter", message: "예약을 불러오지 못했습니다. 직원에게 문의해주세요." });
       setStep({ name: "results", phone4, reservations: result.data.reservations });
     });
 
+  // 도착 알림. 서버가 다시 뒷자리를 확인하므로 찾을 때 쓴 뒷자리를 함께 보냅니다.
   const checkIn = (phone4: string, reservation: KioskReservation) =>
     startTransition(async () => {
+      // 도착을 알리고 결과를 받습니다.
       const result = await checkInAction(reservation.id, phone4);
       if (!result.ok) {
         return setStep({
@@ -48,6 +55,7 @@ export function ReservationFlow() {
       setStep({ name: "arrived", reservation: result.data.reservation });
     });
 
+  // 단계별 내용을 고릅니다.
   let content: ReactNode;
   if (step.name === "arrived") {
     content = (
@@ -99,6 +107,7 @@ export function ReservationFlow() {
                 <Button
                   size="lg"
                   className={cn(kioskSolidButton, "h-12 px-7 text-base")}
+                  // 이미 도착을 알린 예약과 처리 중에는 누를 수 없습니다.
                   disabled={pending || r.arrived}
                   onClick={() => checkIn(phone4, r)}
                 >
@@ -129,11 +138,11 @@ export function ReservationFlow() {
     );
   }
 
-  // 오류 알림은 단계가 바뀌어도 그대로 두고 내용만 바꾼다(오류와 함께 새로 생긴 영역은 화면 낭독기가 놓칠 수 있다).
   return (
     <div className="flex flex-col gap-4">
-      {/* 조회 결과·도착 완료 화면은 다음 손님이 보지 않게 30초 동안 만지지 않으면 경고하고, 연장하지 않으면 처음 화면으로 돌아간다. */}
+      {/* 결과가 보이는 동안에는 30초 뒤 처음 화면으로 돌아갈지 묻습니다. */}
       {step.name !== "enter" && <IdleReturn seconds={RESULT_SECONDS} />}
+      {/* 알림 영역은 단계와 관계없이 늘 그려 두고 내용만 바꿉니다. */}
       <AlertMessage message={step.name === "enter" ? step.message : undefined} className="text-center" />
       {content}
     </div>

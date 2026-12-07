@@ -1,7 +1,4 @@
-/**
- * 정적 데모(Cloudflare Pages): 서버 없이 정적 파일만으로 배포한다. 온라인 예약은 백오피스 대신 브라우저 안 가짜 백오피스
- * (shared/api/static-demo-booking.ts)가 응답한다(build:static).
- */
+// 서버 없는 정적 데모 빌드인지(NEXT_PUBLIC_ 값은 빌드할 때 번들에 글자로 박힘). 이 안에는 비밀값을 두지 않습니다.
 export function isStaticDemo(): boolean {
   return process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
 }

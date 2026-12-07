@@ -1,42 +1,43 @@
+// 키오스크 화면 공통 머리글과 모양 도우미(글자 꾸밈, 버튼 클래스, 구분선)입니다.
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { cn } from "@avocado/ui/lib/utils";
 
+// 지금 화면이 어디인지
 export type KioskSection = "home" | "games" | "reservation" | "waitlist";
 
+// 머리글 오른쪽에 둘 메뉴. 홈은 따로 그립니다.
 const NAV: { section: Exclude<KioskSection, "home">; href: string; label: string }[] = [
   { section: "games", href: "/games", label: "게임 둘러보기" },
   { section: "reservation", href: "/reservation", label: "예약 확인" },
 ];
 
-/** 화면 가장자리 여백. 머리글과 본문이 같은 세로선에 맞도록 함께 쓴다. */
+// 화면 양옆 여백. 화면 너비에 따라 24~92px로 변합니다.
 export const KIOSK_GUTTER = "px-[clamp(1.5rem,6.25vw,5.75rem)]";
 
-/** 머리글 글자 링크: 손가락으로 누르기 쉽게 높이 44px을 확보한다. */
+// 머리글 링크 모양. 최소 높이 44px로 손가락으로 누르기 쉽게 합니다.
 const navLink =
   "relative inline-flex min-h-11 items-center px-2 whitespace-nowrap text-[0.9375rem] text-foreground outline-none transition-opacity duration-300 hover:opacity-60 focus-visible:rounded-[5px] focus-visible:ring-3 focus-visible:ring-ring/60";
 
 const rightRow = "flex items-center justify-end gap-[clamp(0.5rem,2.75vw,4.5rem)]";
 
-/** 외곽선 버튼: 테두리만 있다가 누르거나 올리면 밝게 채운다. 지금 화면이면(aria-current) 채운 채로 둔다. */
+// 외곽선 동작 링크·칩 모양
 export const outlineAction =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[5px] whitespace-nowrap border border-input px-7 text-[0.9375rem] text-foreground outline-none transition-colors duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/60 aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground";
 
-/** shadcn Button(outline)에 덧씌우는 키오스크 외곽선 모양. 어두운 테마의 반투명 바탕을 지우고 누르면 밝게 채운다. */
+// 외곽선 버튼: 마우스를 올리면 채워집니다.
 export const kioskOutlineButton =
   "rounded-[5px] border-input bg-transparent font-normal transition-colors duration-300 hover:bg-primary hover:text-primary-foreground dark:border-input dark:bg-transparent dark:hover:bg-primary";
 
-/** shadcn Button(default)에 덧씌우는 키오스크 채운 버튼 모양. */
+// 채운 버튼
 export const kioskSolidButton = "rounded-[5px] font-normal transition-colors duration-300";
 
-/**
- * 모든 화면 위의 머리글: 왼쪽 가로줄과 세리프 상호, 가운데 로고, 오른쪽 메뉴.
- * 시작 화면은 본문이 곧 메뉴이므로 오른쪽에 메뉴 링크 대신 짧은 소개만 둔다(같은 이름의 링크가 겹치지 않게).
- */
+// 머리글. 홈에서는 메뉴 없이 장식 글자만, 다른 화면에서는 이동 링크를 보여 줍니다.
 export function KioskHeader({ current }: { current: KioskSection }) {
   const isHome = current === "home";
+  // 로고 줄: 가는 선과 서체 글자
   const brand = (
     <>
       <span aria-hidden className="h-px w-8 bg-foreground/70" />
@@ -47,6 +48,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
   );
   return (
     <header className={cn("kiosk-settle grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-7", KIOSK_GUTTER)}>
+      {/* 홈이 아니면 로고를 눌러 처음 화면으로 돌아갑니다. */}
       {isHome ? (
         <p className="flex min-h-11 items-center gap-3">{brand}</p>
       ) : (
@@ -54,7 +56,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
           {brand}
         </Link>
       )}
-      {/* 앱 아이콘과 같은 로고. 상호는 왼쪽 글자가 알려 주므로 꾸밈으로 둔다. */}
+      {/* 가운데 로고 그림은 장식이라 alt를 비웁니다. */}
       <Image src="/icon-192.png" alt="" width={36} height={36} unoptimized className="size-9" />
       {isHome ? (
         <div className={rightRow}>
@@ -67,6 +69,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
           </span>
         </div>
       ) : (
+        // 이름 있는 이동 영역. 지금 화면은 aria-current="page"로 알립니다.
         <nav aria-label="화면 이동" className={rightRow}>
           <Link href="/" className={navLink}>
             처음으로
@@ -93,7 +96,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
   );
 }
 
-/** 회색 고정폭 대문자 꼬리표(레퍼런스의 작은 라벨). */
+// 고정폭 작은 꼬리표 글자
 export function MonoLabel({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span className={cn("font-mono text-xs leading-snug tracking-[0.02em] text-muted-foreground uppercase", className)}>
@@ -102,10 +105,7 @@ export function MonoLabel({ children, className }: { children: ReactNode; classN
   );
 }
 
-/**
- * 화면 제목: 앞 낱말은 가는 세리프 대문자, 뒤 낱말은 산세리프. 화면 낭독기에는 "앞 뒤" 한 줄로 읽힌다.
- * label은 제목 위 왼쪽의 고정폭 꼬리표.
- */
+// 화면 제목: 영문 서체(serif)와 한글(sans)을 섞고 떠오르는 효과를 줍니다.
 export function KioskTitle({ label, serif, sans }: { label: string; serif: string; sans: string }) {
   return (
     <div className="flex flex-col gap-5">
@@ -121,7 +121,7 @@ export function KioskTitle({ label, serif, sans }: { label: string; serif: strin
   );
 }
 
-/** 양 끝에 작은 삼각형이 달린 가는 구분선(꾸밈). */
+// 가는 구분선. 양 끝의 작은 삼각형은 장식입니다.
 export function KioskDivider({ className }: { className?: string }) {
   return (
     <div

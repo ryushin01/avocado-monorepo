@@ -26,14 +26,13 @@ import { FormTextField } from "@/shared/ui/form-text-field";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { descriptionIdOf, errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 예약 상태 선택지(확정 · 가예약).
 const STATUS_ITEMS = [
   { value: "confirmed", label: "확정" },
   { value: "pending", label: "가예약" },
 ];
 
-/**
- * 테이블 선택지: 자동 배정, 배정 안 함, 쓰는 테이블. 지금 배정된 테이블은 쓰지 않게 됐어도 남겨 그대로 둘 수 있게 한다.
- */
+// 테이블 선택지: 자동 배정, 배정 안 함, 쓰는 테이블. 지금 배정된 테이블은 쓰지 않게 됐어도 남겨 그대로 둘 수 있게 합니다.
 function tableItems(tables: CafeTable[], current?: string) {
   return [
     { value: "auto", label: "자동 배정 (빈 테이블)" },
@@ -44,6 +43,7 @@ function tableItems(tables: CafeTable[], current?: string) {
   ];
 }
 
+// 예약 한 건을 폼 칸 값으로 바꿉니다. 새 예약이면 기본값(2명, 18:00, 확정, 자동 배정)입니다.
 function toFormValues(reservation: Reservation | undefined, date: string) {
   if (!reservation) {
     return { name: "", phone: "", partySize: "2", date, time: "18:00", memo: "", status: "confirmed", table: "auto" };
@@ -60,7 +60,7 @@ function toFormValues(reservation: Reservation | undefined, date: string) {
   };
 }
 
-/** 예약 등록·수정 창. reservation이 있으면 수정이다. */
+// 예약 등록·수정 창. reservation이 있으면 수정입니다.
 export function ReservationFormDialog({
   cafeId,
   reservation,
@@ -72,9 +72,9 @@ export function ReservationFormDialog({
 }: {
   cafeId: string;
   reservation?: Reservation;
-  /** 새 예약의 기본 날짜 (목록에서 보고 있는 날) */
+  // 새 예약의 기본 날짜(목록에서 보고 있는 날).
   date: string;
-  /** 매장의 테이블 (쓰지 않는 것 포함) */
+  // 매장의 테이블(쓰지 않는 것 포함).
   tables: CafeTable[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -84,7 +84,7 @@ export function ReservationFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger && <DialogTrigger render={trigger} />}
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
-        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작한다. */}
+        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작합니다. */}
         <ReservationForm
           cafeId={cafeId}
           reservation={reservation}
@@ -111,10 +111,10 @@ function ReservationForm({
   onSaved: () => void;
 }) {
   // 창을 연 시점의 예약. 열려 있는 동안 목록이 다시 받아져도(15초 자동 갱신) 이 값과 버전을 쓰고,
-  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않는다.
+  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않습니다.
   const [reservation] = useState(latest);
   const [defaults] = useState(() => toFormValues(reservation, date));
-  // 선택지도 창을 연 시점으로 고정한다. 자동 갱신으로 목록이 바뀌어도 고른 값이 사라지지 않는다.
+  // 선택지도 창을 연 시점으로 고정합니다. 자동 갱신으로 목록이 바뀌어도 고른 값이 사라지지 않습니다.
   const [tableChoices] = useState(() => tableItems(latestTables, reservation?.tableId));
   const form = useDialogForm(saveReservationAction.bind(null, cafeId, reservation?.id ?? null), {
     defaults,
@@ -137,7 +137,7 @@ function ReservationForm({
       </DialogHeader>
       <FieldGroup className="py-4">
         <FormErrorAlert message={form.formError} />
-        {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
+        {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
         <Fragment key={form.formKey}>
           <div className="grid grid-cols-2 gap-4">
             {field("name", "이름")}

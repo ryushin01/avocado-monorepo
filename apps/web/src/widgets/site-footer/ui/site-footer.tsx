@@ -4,6 +4,7 @@ import { CATEGORY_INFO } from "@avocado/domain/catalog";
 
 import { BRAND, SITE_LINKS } from "@/shared/config";
 
+// 링크 하나의 공통 모양(누르기 쉬운 높이 확보).
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export function SiteFooter() {
@@ -37,7 +38,7 @@ export function SiteFooter() {
         게임 정보와 순위는 BoardGameGeek 자료를 바탕으로 합니다. 포트폴리오용 예시 사이트이며, 매장과 연락처는 가상의
         정보입니다.
       </p>
-      {/* 파비콘·앱 아이콘(Flaticon 아이콘)의 출처 표기 */}
+      {/* 파비콘·앱 아이콘(Flaticon 아이콘)의 출처 표기. */}
       <p className="mt-1 text-xs text-muted-foreground">
         로고 아이콘:{" "}
         <a

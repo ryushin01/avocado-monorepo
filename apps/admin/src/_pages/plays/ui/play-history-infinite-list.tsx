@@ -9,7 +9,7 @@ import { formatDateTime, formatMinutes } from "@/shared/lib/format";
 import { minutesBetween } from "@/shared/lib/kst-time";
 import type { PlayEntry, PlayHistoryFilter } from "@/entities/play";
 
-/** 모바일 지난 이용 기록 */
+// 모바일 지난 이용 기록. 아래로 스크롤하면 다음 묶음을 서버에서 받아 이어 붙입니다.
 export function PlayHistoryInfiniteList({
   cafeId,
   filter,

@@ -19,7 +19,7 @@ function Name({ user, isSelf }: { user: User; isSelf: boolean }) {
   );
 }
 
-/** 데스크톱은 표, 모바일은 카드 목록 */
+// 직원 목록. 데스크톱은 표, 모바일은 카드 목록입니다.
 export function StaffList({
   users,
   cafes,
@@ -27,9 +27,9 @@ export function StaffList({
   currentUserId,
 }: {
   users: User[];
-  /** 소속 매장 이름 표시용 (폐점 포함) */
+  // 소속 매장 이름 표시용(폐점 포함).
   cafes: Cafe[];
-  /** 소속 매장으로 고를 수 있는 매장 */
+  // 소속 매장으로 고를 수 있는 매장.
   cafeOptions: CafeOption[];
   currentUserId: string;
 }) {
@@ -43,6 +43,7 @@ export function StaffList({
 
   return (
     <>
+      {/* 데스크톱은 표로 보여 줍니다. */}
       <div className="hidden rounded-lg border md:block">
         <Table label="직원 목록">
           <TableHeader>
@@ -78,6 +79,7 @@ export function StaffList({
         </Table>
       </div>
 
+      {/* 모바일은 카드 목록으로 보여 줍니다. */}
       <ItemGroup aria-label="직원 목록" className="gap-2 md:hidden">
         {users.map((user) => (
           <Item key={user.id} variant="outline" role="listitem" data-testid="staff-item">

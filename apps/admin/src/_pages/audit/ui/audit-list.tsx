@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { AUDIT_ACTION_LABELS, type AuditEntry } from "@/entities/audit";
 import { formatDateTime } from "@/shared/lib/format";
 
-/** 데스크톱은 표, 모바일은 카드 목록 */
+// 변경 이력 목록. 데스크톱은 표, 모바일은 카드 목록으로 같은 내용을 보여 줍니다.
 export function AuditList({ entries }: { entries: AuditEntry[] }) {
   return (
     <>

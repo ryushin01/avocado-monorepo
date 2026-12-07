@@ -2,9 +2,10 @@ import { z } from "zod";
 
 import { TABLE_SEATS_MAX } from "./table";
 
-/** 빈 문자열은 값 없음(undefined)으로 본다. */
+// 빈 문자열은 값 없음(undefined)으로 봅니다.
 const optionalText = (schema: z.ZodType<string>) => z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
 
+// 매장 등록·수정 폼의 입력 검증.
 export const cafeInputSchema = z.object({
   name: z
     .string({ error: "매장 이름을 입력해주세요." })
@@ -28,7 +29,7 @@ export const cafeInputSchema = z.object({
 
 export type CafeInput = z.infer<typeof cafeInputSchema>;
 
-/** 테이블 추가 폼 */
+// 테이블 추가 폼의 입력 검증.
 export const cafeTableInputSchema = z.object({
   label: z
     .string({ error: "테이블 이름을 입력해주세요." })

@@ -4,14 +4,17 @@ import { PageHeading } from "@/widgets/app-shell";
 import { AuditList } from "./audit-list";
 import { requireRole } from "@/server/auth/guard";
 import { listAuditLogs } from "@/server/audit/data";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 import { ListEmpty, ListSkeleton } from "@/shared/ui/list-empty";
 import { ListPagination } from "@/shared/ui/list-pagination";
 
+// 화면 설명 문구. 기록은 고치거나 지울 수 없다는 점을 함께 알립니다.
 const DESCRIPTION = "누가 언제 재고·게임·매장·직원·키오스크 토큰을 바꿨는지 봅니다. 기록은 고치거나 지울 수 없습니다.";
 
+// 변경 이력 화면. 관리자만 볼 수 있고, 목록은 쪽 단위로 받아 옵니다.
 export default function AuditPage({ searchParams }: PageProps<"/audit">) {
   return (
+    // 조회하는 동안 제목과 뼈대를 먼저 보여 줍니다.
     <Suspense
       fallback={
         <>
@@ -25,14 +28,13 @@ export default function AuditPage({ searchParams }: PageProps<"/audit">) {
   );
 }
 
+// 권한 확인과 쪽 조회는 요청마다 일어나므로 Suspense 안쪽에서 합니다.
 async function AuditContent({ searchParams }: Pick<PageProps<"/audit">, "searchParams">) {
+  // 변경 이력은 관리자만 볼 수 있습니다.
   await requireRole(["admin"]);
   const params = await searchParams;
-  const first = await listAuditLogs(pageRange(1));
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  // 범위를 벗어난 페이지는 마지막 페이지로 맞춘다.
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listAuditLogs(pageRange(page));
+  // 주소의 쪽 번호로 이력을 한 쪽 읽습니다.
+  const { first, current, page, pageCount } = await loadPage(params, listAuditLogs);
 
   return (
     <>

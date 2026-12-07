@@ -1,22 +1,19 @@
+// 표(shadcn/ui Table)입니다. label로 표 이름을 받고, 표가 가로로 넘칠 때만 바깥 상자가
+// 이름 있는 영역(role="region", tabIndex=0)이 되어 키보드로 좌우 스크롤할 수 있게 고쳤습니다.
 "use client";
 
 import * as React from "react";
 import { cn } from "cn";
 
-/**
- * label: 표 이름. 표가 가로로 넘쳐 스크롤해야 할 때는 그 영역이 초점을 받아 키보드(화살표)로 스크롤할 수 있게 하고,
- * 영역 이름으로도 쓴다(KWCAG 6.1.1). 같은 화면에 표가 여럿이면 이름이 겹치지 않게 준다.
- * (shadcn 원본에서 고친 곳: docs/conventions.md)
- */
 function Table({ className, label, ...props }: React.ComponentProps<"table"> & { label?: string }) {
+  // 넘치는지 잴 바깥 상자
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = React.useState(false);
 
+  // 상자나 표의 크기가 바뀔 때마다 넘치는지 다시 잽니다(ResizeObserver). 1px 여유는 반올림 차이입니다.
   React.useEffect(() => {
     const container = containerRef.current;
-    // ResizeObserver가 없는 환경(jsdom 컴포넌트 테스트 등)에서는 넘침을 재지 않는다.
     if (!container || typeof ResizeObserver === "undefined") return;
-    // 관찰을 시작할 때 한 번, 그 뒤로 크기가 바뀔 때마다 넘치는지 다시 본다.
     const observer = new ResizeObserver(() => setScrollable(container.scrollWidth > container.clientWidth + 1));
     observer.observe(container);
     if (container.firstElementChild) observer.observe(container.firstElementChild);
@@ -28,6 +25,7 @@ function Table({ className, label, ...props }: React.ComponentProps<"table"> & {
       ref={containerRef}
       data-slot="table-container"
       className="relative w-full overflow-x-auto rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      // 넘칠 때만 영역·초점 속성을 붙입니다. 넘치지 않는데 초점을 받으면 쓸모없는 Tab 정지점이 생깁니다.
       {...(scrollable ? { role: "region", tabIndex: 0, "aria-label": `${label ?? "표"} (좌우로 스크롤)` } : {})}
     >
       <table
@@ -40,14 +38,17 @@ function Table({ className, label, ...props }: React.ComponentProps<"table"> & {
   );
 }
 
+// 머리 줄 묶음
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return <thead data-slot="table-header" className={cn("[&_tr]:border-b", className)} {...props} />;
 }
 
+// 본문 줄 묶음. 마지막 줄의 밑줄은 뺍니다.
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return <tbody data-slot="table-body" className={cn("[&_tr:last-child]:border-0", className)} {...props} />;
 }
 
+// 합계 줄 묶음
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -58,6 +59,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
+// 줄 하나. 마우스를 올리면 옅게 칠합니다.
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -71,6 +73,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
+// 머리 칸
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -84,6 +87,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   );
 }
 
+// 본문 칸
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -94,6 +98,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   );
 }
 
+// 표 설명(caption)
 function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
   return (
     <caption data-slot="table-caption" className={cn("mt-4 text-sm text-muted-foreground", className)} {...props} />

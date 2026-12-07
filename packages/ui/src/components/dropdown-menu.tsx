@@ -1,3 +1,5 @@
+// 드롭다운 메뉴(shadcn/ui DropdownMenu, Base UI Menu 기반)입니다. 화살표 키로 항목을 옮기고 Escape로 닫힙니다.
+// 이 프로젝트는 하위 메뉴(Sub)를 쓰지 않습니다(마우스와 모바일에서 다루기 어려움, docs/conventions.md).
 "use client";
 
 import * as React from "react";
@@ -5,18 +7,22 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "cn";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
 
+// 열림 상태를 관리하는 뿌리
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
 }
 
+// body 끝에 그리는 포털
 function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
 }
 
+// 메뉴를 여는 버튼
 function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
 }
 
+// 펼쳐지는 메뉴 판. 기본으로 버튼 아래 왼쪽에 맞춰 붙습니다.
 function DropdownMenuContent({
   align = "start",
   alignOffset = 0,
@@ -47,10 +53,12 @@ function DropdownMenuContent({
   );
 }
 
+// 항목 묶음
 function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
+// 묶음 이름표. inset이면 체크 표시 자리만큼 들여 씁니다.
 function DropdownMenuLabel({
   className,
   inset,
@@ -68,6 +76,7 @@ function DropdownMenuLabel({
   );
 }
 
+// 메뉴 항목 하나. destructive면 붉은 글자(삭제 등)
 function DropdownMenuItem({
   className,
   inset,
@@ -91,10 +100,12 @@ function DropdownMenuItem({
   );
 }
 
+// 하위 메뉴 뿌리(원본에 있지만 쓰지 않음)
 function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />;
 }
 
+// 하위 메뉴를 여는 항목
 function DropdownMenuSubTrigger({
   className,
   inset,
@@ -119,6 +130,7 @@ function DropdownMenuSubTrigger({
   );
 }
 
+// 하위 메뉴 판
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -3,
@@ -143,6 +155,7 @@ function DropdownMenuSubContent({
   );
 }
 
+// 켜고 끄는 항목. 켜져 있으면 오른쪽에 체크 표시
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -176,10 +189,12 @@ function DropdownMenuCheckboxItem({
   );
 }
 
+// 하나만 고르는 항목 묶음
 function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
   return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
+// 하나만 고르는 항목. 기본으로 눌러도 메뉴가 닫히지 않으므로 쓰는 쪽에서 closeOnClick을 줍니다.
 function DropdownMenuRadioItem({
   className,
   children,
@@ -211,6 +226,7 @@ function DropdownMenuRadioItem({
   );
 }
 
+// 항목 사이 구분선
 function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
   return (
     <MenuPrimitive.Separator
@@ -221,6 +237,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
   );
 }
 
+// 오른쪽에 붙는 단축키 표시
 function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span

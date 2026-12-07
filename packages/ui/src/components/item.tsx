@@ -1,3 +1,5 @@
+// 목록 항목(shadcn/ui Item)과 그 안의 그림·내용·동작 영역입니다. 모바일 목록 카드에 씁니다.
+// 묶음(ItemGroup)은 role="list"이므로, 안의 Item에는 role="listitem"을 줍니다(docs/conventions.md).
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -6,6 +8,7 @@ import { cn } from "cn";
 
 import { Separator } from "./separator";
 
+// 항목 묶음. 화면 낭독기가 "목록, 항목 n개"로 읽습니다.
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -20,10 +23,12 @@ function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 항목 사이 구분선
 function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
   return <Separator data-slot="item-separator" orientation="horizontal" className={cn("my-2", className)} {...props} />;
 }
 
+// 항목 모양: 테두리 없음·테두리·옅은 바탕, 크기 세 가지
 const itemVariants = cva(
   "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
   {
@@ -46,6 +51,7 @@ const itemVariants = cva(
   },
 );
 
+// 항목 하나. render로 링크 등 다른 요소로 그릴 수 있습니다.
 function Item({
   className,
   variant = "default",
@@ -70,6 +76,7 @@ function Item({
   });
 }
 
+// 왼쪽 그림 자리의 모양: 기본, 아이콘, 사진(정사각형으로 자름)
 const itemMediaVariants = cva(
   "flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
   {
@@ -87,6 +94,7 @@ const itemMediaVariants = cva(
   },
 );
 
+// 왼쪽 그림 자리
 function ItemMedia({
   className,
   variant = "default",
@@ -102,6 +110,7 @@ function ItemMedia({
   );
 }
 
+// 가운데 글자 영역(남은 너비를 채움)
 function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -115,6 +124,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 제목 한 줄. 넘치면 말줄임합니다.
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -128,6 +138,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 설명 두 줄까지
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -141,10 +152,12 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
+// 오른쪽 버튼 자리
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="item-actions" className={cn("flex items-center gap-2", className)} {...props} />;
 }
 
+// 항목 맨 위 줄(전체 너비)
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -155,6 +168,7 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 항목 맨 아래 줄(전체 너비)
 function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

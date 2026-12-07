@@ -1,6 +1,6 @@
-// 정적 데모의 로그인 상태. 서버의 JWT 쿠키 대신 브라우저 저장소에 직원 id와 만료 시각만 둔다.
+// 정적 데모의 로그인 상태. 서버의 JWT 쿠키 대신 브라우저 저장소에 직원 id와 만료 시각만 둡니다.
 const KEY = "avocado-admin-demo:session";
-/** 서버 설정(authOptions.session.maxAge)과 같은 12시간 */
+// 서버 설정(authOptions.session.maxAge)과 같은 12시간.
 const MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
 export function readSessionUserId(now = Date.now()): string | undefined {

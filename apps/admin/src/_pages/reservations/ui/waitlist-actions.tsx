@@ -10,10 +10,11 @@ import { changeWaitlistStatusAction } from "../api/actions";
 import { canChangeWaitlist } from "@/entities/waitlist";
 import type { WaitlistEntry, WaitlistStatus } from "@/entities/waitlist";
 
-/** 대기 한 팀의 버튼: 호출 → 입장, 이탈 */
+// 대기 한 팀의 버튼: 호출 → 입장, 이탈
 export function WaitlistActions({ entry }: { entry: WaitlistEntry }) {
   const [pending, startTransition] = useTransition();
   const change = (to: WaitlistStatus) =>
+    // 대기 상태를 바꾸는 동안 버튼을 막고 결과를 알립니다.
     startTransition(async () => {
       const result = await changeWaitlistStatusAction(entry.cafeId, entry.id, to);
       if (result.ok) toast.success(result.message);

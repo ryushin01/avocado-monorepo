@@ -9,11 +9,8 @@ const config = {
   current: { label: "이번 기간", theme: { light: "#111110", dark: "#f4f4f2" } },
 } satisfies ChartConfig;
 
-/**
- * 작은 추이선. 지난 기간은 회색, 이번 기간은 잉크(검정)로 이어 그린다.
- * 숫자는 옆의 글자가 전하므로 화면 낭독기에는 숨긴다.
- * max를 주면 여러 줄(매장별)이 같은 세로 축을 쓴다.
- */
+// 작은 추이선. 지난 기간은 회색, 이번 기간은 잉크(검정)로 이어 그립니다. 숫자는 옆의 글자가 전하므로 화면 낭독기에는 숨깁니다.
+// max를 주면 여러 줄(매장별)이 같은 세로 축을 씁니다.
 export function Sparkline({
   current,
   previous = [],
@@ -25,10 +22,10 @@ export function Sparkline({
   max?: number;
   className?: string;
 }) {
+  // 두 선이 끊기지 않게 지난 기간 마지막 점을 이번 기간 선의 시작으로도 씁니다.
   const data = [
     ...previous.map((v, i) => ({
       previous: v,
-      // 두 선이 끊기지 않게 지난 기간 마지막 점을 이번 기간 선의 시작으로도 쓴다.
       current: i === previous.length - 1 ? v : null,
     })),
     ...current.map((v) => ({ previous: null, current: v })),

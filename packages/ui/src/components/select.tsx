@@ -1,3 +1,5 @@
+// 선택 상자(shadcn/ui Select, Base UI 기반)입니다. 직접 그린 목록이라 모양을 맞출 수 있고, 키보드 탐색이 됩니다.
+// 폼으로 값을 보내려면 Root에 name을 줍니다(숨은 input을 Base UI가 만듦).
 "use client";
 
 import * as React from "react";
@@ -5,18 +7,22 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "cn";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 
+// 뿌리는 Base UI 것을 그대로 씁니다.
 const Select = SelectPrimitive.Root;
 
+// 선택지 묶음
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return <SelectPrimitive.Group data-slot="select-group" className={cn("scroll-my-1 p-1", className)} {...props} />;
 }
 
+// 고른 값을 보여 주는 자리
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value data-slot="select-value" className={cn("flex flex-1 text-left", className)} {...props} />
   );
 }
 
+// 상자를 여는 버튼. 오른쪽에 아래 화살표를 붙입니다.
 function SelectTrigger({
   className,
   size = "default",
@@ -41,6 +47,7 @@ function SelectTrigger({
   );
 }
 
+// 펼쳐지는 목록. alignItemWithTrigger면 고른 항목이 버튼 위치에 겹치도록 놓입니다(운영체제 기본 select처럼).
 function SelectContent({
   className,
   children,
@@ -71,6 +78,7 @@ function SelectContent({
           )}
           {...props}
         >
+          {/* 목록이 길면 위아래에 스크롤 화살표가 생깁니다. */}
           <SelectScrollUpButton />
           <SelectPrimitive.List>{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
@@ -80,6 +88,7 @@ function SelectContent({
   );
 }
 
+// 묶음 이름표
 function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
   return (
     <SelectPrimitive.GroupLabel
@@ -90,6 +99,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   );
 }
 
+// 선택지 하나. 고른 항목은 오른쪽에 체크 표시가 붙습니다.
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
   return (
     <SelectPrimitive.Item
@@ -112,6 +122,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
   );
 }
 
+// 선택지 사이 구분선
 function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {
   return (
     <SelectPrimitive.Separator
@@ -122,6 +133,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   );
 }
 
+// 위로 스크롤 화살표(마우스를 올리면 올라감)
 function SelectScrollUpButton({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
   return (
     <SelectPrimitive.ScrollUpArrow
@@ -137,6 +149,7 @@ function SelectScrollUpButton({ className, ...props }: React.ComponentProps<type
   );
 }
 
+// 아래로 스크롤 화살표
 function SelectScrollDownButton({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
   return (
     <SelectPrimitive.ScrollDownArrow

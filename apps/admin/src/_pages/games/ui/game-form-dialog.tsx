@@ -28,13 +28,16 @@ import { FormTextField } from "@/shared/ui/form-text-field";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 난이도 선택지(값과 화면에 보일 이름).
 const DIFFICULTY_ITEMS = GAME_DIFFICULTIES.map((d) => ({
   value: d,
   label: GAME_DIFFICULTY_LABELS[d],
 }));
 
+// 폼 값은 모두 문자열(또는 문자열 목록)입니다. 입력은 서버가 다시 검증합니다.
 type FormValues = Record<string, string | string[]>;
 
+// 등록 폼의 처음 값.
 const BLANK: FormValues = {
   name: "",
   englishName: "",
@@ -47,6 +50,7 @@ const BLANK: FormValues = {
   playTimeMax: "60",
 };
 
+// 게임 한 건을 폼 칸 값으로 바꿉니다. 게임이 없으면 등록용 처음 값입니다.
 function toFormValues(game?: BoardGame): FormValues {
   if (!game) return BLANK;
   return {
@@ -62,6 +66,7 @@ function toFormValues(game?: BoardGame): FormValues {
   };
 }
 
+// 게임 등록·수정이 함께 쓰는 창. 열려 있는 동안만 안쪽 폼을 그립니다.
 export function GameFormDialog({
   title,
   description,
@@ -75,7 +80,7 @@ export function GameFormDialog({
   title: string;
   description: string;
   submitLabel: string;
-  /** 수정할 게임. 없으면 빈 폼(등록) */
+  // 수정할 게임. 없으면 빈 폼(등록)입니다.
   game?: BoardGame;
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
   open: boolean;
@@ -86,7 +91,7 @@ export function GameFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger && <DialogTrigger render={trigger} />}
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
-        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작한다. */}
+        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작합니다. */}
         <GameForm
           title={title}
           description={description}
@@ -100,6 +105,7 @@ export function GameFormDialog({
   );
 }
 
+// 폼 본체: 입력 칸, 저장 결과 처리, 오류 표시.
 function GameForm({
   title,
   description,
@@ -116,7 +122,7 @@ function GameForm({
   onSaved: () => void;
 }) {
   // 창을 연 시점의 값. 열려 있는 동안 화면이 다시 받아져도 이 값과 버전을 쓰고,
-  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않는다.
+  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않습니다.
   const [game] = useState(latest);
   const form = useDialogForm(action, {
     defaults: toFormValues(game),
@@ -140,9 +146,9 @@ function GameForm({
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
 
+      {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
       <FieldGroup className="py-4">
         <FormErrorAlert message={form.formError} />
-        {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
         <Fragment key={form.formKey}>
           {textField("name", "게임 이름")}
           {textField("englishName", "영문 이름 (선택)")}

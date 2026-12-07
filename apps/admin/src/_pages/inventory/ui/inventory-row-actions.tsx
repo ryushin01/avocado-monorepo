@@ -36,17 +36,21 @@ import {
   type InventoryStatus,
 } from "@/entities/inventory";
 
+// 상태 값이 허용된 값인지 확인하는 타입 가드(메뉴가 unknown을 넘기기 때문).
 function isInventoryStatus(value: unknown): value is InventoryStatus {
   return (INVENTORY_STATUSES as readonly unknown[]).includes(value);
 }
 
+// 재고 한 줄의 작업 메뉴(수정·상태 변경·제외)와 각 작업의 창을 묶습니다.
 export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
   const [editOpen, setEditOpen] = useState(false);
   const [removeOpen, setRemoveOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const { cafeId, gameId, game } = entry;
 
+  // 서버 액션을 실행하고 결과를 알림(토스트)으로 보여 줍니다. 성공하면 onDone을 부릅니다.
   const run = (action: () => Promise<ActionResult>, onDone?: () => void) =>
+    // 서버 액션을 부르는 동안 버튼을 막고, 결과를 알림으로 보여 줍니다.
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
@@ -76,8 +80,7 @@ export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
             수량·상태 수정
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          {/* 하위 메뉴는 마우스 호버로 열린 뒤 클릭하면 닫히고, 모바일에서는 옆으로
-              펼칠 공간이 부족해서 상태 선택지를 메인 메뉴에 바로 둔다. */}
+          {/* 하위 메뉴는 마우스 호버로 열린 뒤 클릭하면 닫히고, 모바일에서는 옆으로 펼칠 공간이 부족해서 상태 선택지를 메인 메뉴에 바로 둡니다. */}
           <DropdownMenuGroup>
             <DropdownMenuLabel className="flex items-center gap-1.5">
               <RefreshCw className="size-3.5" />
@@ -101,6 +104,7 @@ export function InventoryRowActions({ entry }: { entry: InventoryEntry }) {
 
       <InventoryEditDialog entry={entry} open={editOpen} onOpenChange={setEditOpen} />
 
+      {/* 제외는 되돌릴 수 없어서 한 번 더 확인합니다. */}
       <AlertDialog open={removeOpen} onOpenChange={setRemoveOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

@@ -18,7 +18,7 @@ import {
 
 const repository = async () => createPlayRepository(await getDb());
 
-/** 최근 7일(주간)·30일(월간) 인기 게임 순위. 지금 시각을 기준으로 계산한다. */
+// 최근 7일(주간)·30일(월간) 인기 게임 순위. 지금 시각을 기준으로 계산합니다.
 export async function getPopularityRanking(cafeIds: string[], period: PopularityPeriod): Promise<PopularityRanking> {
   await connection();
   const to = new Date();
@@ -27,13 +27,13 @@ export async function getPopularityRanking(cafeIds: string[], period: Popularity
   return { period, from: from.toISOString(), to: to.toISOString(), items };
 }
 
-/** 대시보드: 지금 이용 중·오늘·최근 7일 이용 횟수 */
+// 대시보드: 지금 이용 중·오늘·최근 7일 이용 횟수.
 export async function summarizePlayUsage(cafeIds: string[]) {
   await connection();
   return (await repository()).usage(cafeIds, new Date());
 }
 
-/** 지금 이용 중인 기록과 조회 시각(경과 시간 계산용) */
+// 지금 이용 중인 기록과 조회 시각(경과 시간 계산용).
 export async function listActivePlays(cafeId: string) {
   await connection();
   const plays = await (await repository()).listActive(cafeId);

@@ -26,21 +26,14 @@ import {
 } from "@avocado/ui/components/dropdown-menu";
 import type { User } from "@/entities/user";
 
-export function StaffRowActions({
-  user,
-  cafes,
-  isSelf,
-}: {
-  user: User;
-  cafes: CafeOption[];
-  /** 지금 로그인한 본인 */
-  isSelf: boolean;
-}) {
+// 직원 한 줄의 작업 메뉴(정보 수정, 퇴사/복직). isSelf면 본인이라 퇴사 처리를 막습니다.
+export function StaffRowActions({ user, cafes, isSelf }: { user: User; cafes: CafeOption[]; isSelf: boolean }) {
   const [editOpen, setEditOpen] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const setActive = (active: boolean) =>
+    // 퇴사·복직 결과를 알리고 확인 창을 닫습니다.
     startTransition(async () => {
       const result = await setUserActiveAction(user.id, active);
       if (result.ok) {
@@ -91,6 +84,7 @@ export function StaffRowActions({
         onOpenChange={setEditOpen}
       />
 
+      {/* 퇴사는 로그인을 막으므로 한 번 더 확인합니다. */}
       <AlertDialog open={leaveOpen} onOpenChange={setLeaveOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

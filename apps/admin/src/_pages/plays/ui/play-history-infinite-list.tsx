@@ -1,7 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
-
 import { fetchPlayHistoryAction } from "../api/actions";
 import { GameThumbnail } from "@/entities/game";
 import { InfiniteList } from "@/shared/ui/infinite-list";
@@ -11,7 +9,7 @@ import { formatDateTime, formatMinutes } from "@/shared/lib/format";
 import { minutesBetween } from "@/shared/lib/kst-time";
 import type { PlayEntry, PlayHistoryFilter } from "@/entities/play";
 
-/** 모바일 지난 이용 기록 */
+// 모바일 지난 이용 기록. 아래로 스크롤하면 다음 묶음을 서버에서 받아 이어 붙입니다.
 export function PlayHistoryInfiniteList({
   cafeId,
   filter,
@@ -23,10 +21,7 @@ export function PlayHistoryInfiniteList({
   firstPage: PlayEntry[];
   total: number;
 }) {
-  const fetchMore = useCallback(
-    (offset: number, limit: number) => fetchPlayHistoryAction(cafeId, filter, offset, limit),
-    [cafeId, filter],
-  );
+  const fetchMore = (offset: number, limit: number) => fetchPlayHistoryAction(cafeId, filter, offset, limit);
 
   return (
     <InfiniteList

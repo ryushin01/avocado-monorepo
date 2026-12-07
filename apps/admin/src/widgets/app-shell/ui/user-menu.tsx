@@ -20,8 +20,10 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@avocado/ui/com
 
 import { ROLE_LABELS, type User } from "@/entities/user";
 
+// 사이드바 아래 계정 메뉴: 직원 정보, 비밀번호 변경, 로그아웃.
 export function UserMenu({ user, cafeName }: { user: User; cafeName?: string }) {
   const [pending, startTransition] = useTransition();
+  // 로그아웃하고 로그인 화면으로 이동합니다.
   const logout = () => startTransition(() => signOut({ callbackUrl: "/login" }));
 
   return (
@@ -37,7 +39,7 @@ export function UserMenu({ user, cafeName }: { user: User; cafeName?: string }) 
               />
             }
           >
-            {/* 접근 이름은 보이는 이름·역할에 '계정 메뉴'를 덧붙인다(KWCAG 6.5.3). 첫 글자 아바타는 꾸밈이다. */}
+            {/* 접근 이름은 보이는 이름·역할에 '계정 메뉴'를 덧붙입니다(KWCAG 6.5.3). 첫 글자 아바타는 꾸밈입니다. */}
             <Avatar className="size-8 rounded-none after:hidden" aria-hidden>
               <AvatarFallback className="rounded-none bg-foreground text-background">
                 {user.name.slice(0, 1)}

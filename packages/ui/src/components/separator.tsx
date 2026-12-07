@@ -1,3 +1,4 @@
+// 가로·세로 구분선(shadcn/ui Separator)입니다. Base UI가 role="separator"와 방향 속성을 붙여 줍니다.
 "use client";
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";

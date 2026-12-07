@@ -25,12 +25,14 @@ import {
 import type { ActionResult } from "@/shared/lib/form";
 import type { PlayEntry } from "@/entities/play";
 
-/** 이용 중인 기록: 반납 버튼 + (잘못 입력했을 때) 취소 메뉴 */
+// 이용 중인 기록: 반납 버튼 + (잘못 입력했을 때) 취소 메뉴
 export function ActivePlayActions({ play }: { play: PlayEntry }) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
+  // 서버 액션을 실행하고 결과를 알림(토스트)으로 보여 줍니다. 성공하면 onDone을 부릅니다.
   const run = (action: () => Promise<ActionResult>, onDone?: () => void) =>
+    // 서버 액션을 부르는 동안 버튼을 막고, 결과를 알림으로 보여 줍니다.
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
@@ -69,6 +71,7 @@ export function ActivePlayActions({ play }: { play: PlayEntry }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
+      {/* 취소는 기록을 지우므로 한 번 더 확인합니다. */}
       <AlertDialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

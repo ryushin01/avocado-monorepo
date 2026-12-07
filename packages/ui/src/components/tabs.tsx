@@ -1,9 +1,11 @@
+// 탭(shadcn/ui Tabs, Base UI 기반)입니다. 화살표 키로 탭을 옮기고, 고른 탭의 패널만 보입니다.
 "use client";
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
+// 탭 전체. 가로 탭이면 탭 줄과 패널을 세로로 쌓습니다.
 function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive.Root.Props) {
   return (
     <TabsPrimitive.Root
@@ -15,6 +17,7 @@ function Tabs({ className, orientation = "horizontal", ...props }: TabsPrimitive
   );
 }
 
+// 탭 줄의 모양. default는 회색 바탕, line은 밑줄 모양입니다.
 const tabsListVariants = cva(
   "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
   {
@@ -30,6 +33,7 @@ const tabsListVariants = cva(
   },
 );
 
+// 탭 버튼들을 담는 줄(role="tablist")
 function TabsList({
   className,
   variant = "default",
@@ -45,6 +49,7 @@ function TabsList({
   );
 }
 
+// 탭 버튼 하나. 고른 탭(data-active)은 바탕이 밝아지고, line 모양이면 아래 막대(after)가 보입니다.
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
@@ -61,6 +66,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   );
 }
 
+// 탭 패널(role="tabpanel")
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel data-slot="tabs-content" className={cn("flex-1 text-sm outline-none", className)} {...props} />

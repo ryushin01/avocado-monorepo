@@ -1,6 +1,7 @@
-// 정적 데모 빌드(NEXT_PUBLIC_STATIC_DEMO=1)의 온라인 예약. 주소(?cafe=&date=&people=)마다 달라지는 화면이라 브라우저에서 그린다.
+// 정적 데모의 /reservation 라우트. 서버가 없으므로 브라우저 안 데모 라우터가 화면을 그립니다.
 import { StaticDemoReservation } from "@/static-demo/static-demo-reservation";
 
+// 페이지 제목은 평소 화면과 같게 둡니다.
 export { metadata } from "@/_pages/reservation";
 
 export default function StaticDemoReservationPage() {

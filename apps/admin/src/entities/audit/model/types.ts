@@ -1,4 +1,4 @@
-/** 변경 이력에 남기는 관리 작업. 손님 정보가 오가는 예약·대기와 횟수가 많은 이용 기록은 남기지 않는다. */
+// 변경 이력에 남기는 관리 작업. 손님 정보가 오가는 예약·대기와 횟수가 많은 이용 기록은 남기지 않습니다.
 export const AUDIT_ACTIONS = [
   "inventory.add",
   "inventory.update",
@@ -22,6 +22,7 @@ export const AUDIT_ACTIONS = [
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
+// 화면에 보일 작업 이름.
 export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   "inventory.add": "재고 추가",
   "inventory.update": "재고 수정",
@@ -44,22 +45,23 @@ export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   "table.activate": "테이블 다시 사용",
 };
 
-/** 기록할 내용. detail에 비밀번호·토큰 원문·손님 정보를 넣지 않는다. */
+// 기록할 내용. detail에 비밀번호·토큰 원문·손님 정보를 넣지 않습니다.
 export type AuditInput = {
   action: AuditAction;
-  /** 작업 대상의 이름 (게임, 매장, 직원, 기기). 대상의 이름이 나중에 바뀌어도 그때 이름을 남긴다. */
+  // 작업 대상의 이름(게임, 매장, 직원, 기기). 대상의 이름이 나중에 바뀌어도 그때 이름을 남깁니다.
   targetName: string;
-  /** 관련 매장 */
+  // 관련 매장.
   cafeId?: string;
-  /** 예: 수량 3개 → 5개 */
+  // 예: 수량 3개 → 5개
   detail?: string;
 };
 
+// 화면에 보이는 변경 이력 한 건.
 export type AuditEntry = {
   id: string;
   at: string;
   actorId: string;
-  /** 작업할 때의 직원 이름 */
+  // 작업할 때의 직원 이름.
   actorName: string;
   action: AuditAction;
   targetName: string;

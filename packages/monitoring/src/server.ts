@@ -1,40 +1,43 @@
+// 서버 쪽 오류 모니터링입니다. 각 앱의 instrumentation.ts가 서버가 켜질 때 부릅니다.
 import * as Sentry from "@sentry/nextjs";
 
 import { logRequestError, reportErrorsTo } from "@avocado/logger";
 
 import type { SentryOptions } from "./options";
 
-/** 같은 로그 이벤트를 다시 보내기까지 기다리는 시간. 백오피스가 오래 멈추면 키오스크가 1분마다 같은 오류를 남기므로 묶는다. */
+// 같은 오류를 다시 보내기까지의 간격(10분). 반복되는 오류가 한도를 다 쓰지 않게 합니다.
 const REPEAT_INTERVAL_MS = 10 * 60_000;
 
-/**
- * 서버 오류 모니터링을 켠다. 앱의 instrumentation.ts의 register에서 한 번 부른다. DSN이 없으면 아무것도 보내지 않는다.
- * logError로 남기는 오류(백오피스 연결 실패, 설정 빠짐, 변경 이력 실패 등)도 함께 보내되, 같은 이벤트는 10분에 한 번만 보낸다.
- * 요청 처리 중 오류는 onRequestError(createRequestErrorHandler)가 따로 보낸다.
- */
+// 서버용 Sentry를 켜고, 로거의 logError가 Sentry에도 보내도록 이어 줍니다. now는 테스트에서 시각을 바꿔 끼우려고 받습니다.
 export function registerServerMonitoring(options: SentryOptions, now: () => number = Date.now) {
   Sentry.init(options);
+  // DSN이 없으면 로그만 남깁니다.
   if (!options.enabled) return;
+  // 서비스·사건 이름별로 마지막으로 보낸 시각을 기억합니다.
   const lastSent = new Map<string, number>();
   reportErrorsTo(({ service, event, error, fields }) => {
+    // 요청 오류는 아래 onRequestError 처리기가 이미 보내므로 겹쳐 보내지 않습니다.
     if (event === "request_error") return;
     const key = `${service}:${event}`;
     const last = lastSent.get(key);
+    // 10분 안에 같은 사건을 보냈으면 건너뜁니다.
     if (last !== undefined && now() - last < REPEAT_INTERVAL_MS) return;
     lastSent.set(key, now());
+    // 이 보고에만 태그·문맥을 붙이도록 범위(scope)를 따로 엽니다.
     Sentry.withScope((scope) => {
       scope.setTag("event", event);
-      // fields는 로그와 같아 손님 정보·토큰이 없다(logError 규칙).
       scope.setContext("log", fields);
+      // 오류 객체가 있으면 예외로, 없으면 메시지로 보냅니다.
       if (error) Sentry.captureException(error);
       else Sentry.captureMessage(event, "error");
     });
   });
 }
 
+// Sentry.captureRequestError의 인자 타입을 그대로 빌려 씁니다.
 type RequestErrorArgs = Parameters<typeof Sentry.captureRequestError>;
 
-/** instrumentation.ts의 onRequestError. 오류를 로그(한 줄 JSON)로 남기고 Sentry로도 보낸다. */
+// Next.js의 onRequestError로 넘길 처리기를 만듭니다. 로그를 남기고 Sentry에도 보냅니다.
 export function createRequestErrorHandler(service: string) {
   return (error: RequestErrorArgs[0], request: RequestErrorArgs[1], context: RequestErrorArgs[2]) => {
     logRequestError(service, error, request, context);

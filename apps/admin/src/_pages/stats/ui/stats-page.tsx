@@ -21,8 +21,10 @@ import { toKstDate } from "@/shared/lib/kst-time";
 import { getStats } from "@/server/stats/data";
 import { parseStatPeriod } from "@/entities/stat";
 
+// 많이 쓰인 게임·거의 안 쓰인 게임 표에 보일 줄 수.
 const TURNOVER_ROWS = 10;
 
+// 통계 화면: 기간·매장 조건에 맞춰 KPI, 추이, 시간대 분포, 게임 회전율, 매장 비교를 보여 줍니다.
 export default function StatsPage({ searchParams }: PageProps<"/stats">) {
   return (
     <Suspense fallback={<StatsSkeleton />}>
@@ -31,6 +33,7 @@ export default function StatsPage({ searchParams }: PageProps<"/stats">) {
   );
 }
 
+// 불러오는 동안 KPI 칸 4개와 큰 영역의 자리를 잡는 뼈대입니다.
 function StatsSkeleton() {
   return (
     <>
@@ -45,6 +48,7 @@ function StatsSkeleton() {
   );
 }
 
+// 통계 본문. 사용자·매장을 읽으므로 Suspense 안에서 그립니다.
 async function StatsContent({ searchParams }: Pick<PageProps<"/stats">, "searchParams">) {
   const [params, user, cafes] = await Promise.all([searchParams, getCurrentUser(), listCafes()]);
   const allowed = visibleCafes(user, cafes);
@@ -60,12 +64,13 @@ async function StatsContent({ searchParams }: Pick<PageProps<"/stats">, "searchP
     );
   }
 
-  const isAdmin = user.role === "admin";
   // 관리자는 전체 또는 매장 하나, 스태프는 요청과 관계없이 소속 매장
+  const isAdmin = user.role === "admin";
   const requested = firstParam(params.cafe);
   const picked = isAdmin ? allowed.find((c) => c.id === requested) : allowed[0];
   const scope = picked ? [picked] : allowed;
   const period = parseStatPeriod(params);
+  // 선택한 매장·기간의 통계를 읽습니다.
   const stats = await getStats(
     scope.map((c) => c.id),
     period,
@@ -184,6 +189,7 @@ async function StatsContent({ searchParams }: Pick<PageProps<"/stats">, "searchP
         </Card>
       </div>
 
+      {/* 전체 매장을 보고 있는 관리자에게만 매장 비교가 의미 있습니다. */}
       {isAdmin && !picked && (
         <Card>
           <CardHeader>

@@ -5,10 +5,8 @@ import type { GameTurnover } from "@/entities/stat";
 
 import { formatNumber } from "@/shared/lib/format";
 
-/**
- * 게임 회전율 표. 박스당 이용 횟수를 칸 안의 가로 막대로 함께 보여준다.
- * 막대 길이는 max(같은 화면의 최댓값) 기준이라 두 표를 나란히 비교할 수 있다.
- */
+// 게임 회전율 표. 박스당 이용 횟수를 칸 안의 가로 막대로 함께 보여 줍니다.
+// 막대 길이는 max(같은 화면의 최댓값) 기준이라 두 표를 나란히 비교할 수 있습니다.
 export function TurnoverTable({ rows, max, caption }: { rows: GameTurnover[]; max: number; caption: string }) {
   return (
     <Table label={caption}>

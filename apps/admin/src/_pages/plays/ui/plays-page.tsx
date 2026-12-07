@@ -12,10 +12,11 @@ import { getCurrentUser } from "@/server/auth/current-user";
 import { resolveCafe, visibleCafes } from "@/entities/user";
 import { listCafes } from "@/server/cafes/data";
 import { firstParam } from "@/shared/lib/search-params";
-import { LIST_PAGE_SIZE, pageRange, parsePage } from "@/shared/lib/list";
+import { loadPage } from "@/shared/lib/list";
 import { listActivePlays, listPlayHistory } from "@/server/plays/data";
 import { parsePlayHistoryFilter } from "@/entities/play/index.server";
 
+// 이용 기록 화면: 지금 이용 중인 게임과 지난 기록(검색·쪽 나누기)을 한 매장 기준으로 보여 줍니다.
 export default function PlaysPage({ searchParams }: PageProps<"/plays">) {
   return (
     <Suspense
@@ -31,10 +32,11 @@ export default function PlaysPage({ searchParams }: PageProps<"/plays">) {
   );
 }
 
+// 필요한 데이터를 받는 본문. 사용자·매장을 읽으므로 Suspense 안에서 그립니다.
 async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchParams">) {
   const params = await searchParams;
   const [user, cafes] = await Promise.all([getCurrentUser(), listCafes()]);
-  // 스태프는 cafe 파라미터와 관계없이 소속 매장만 본다.
+  // 스태프는 cafe 파라미터와 관계없이 소속 매장만 봅니다.
   const cafe = resolveCafe(user, cafes, firstParam(params.cafe));
 
   if (!cafe) {
@@ -53,11 +55,13 @@ async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchP
   const listParams = { cafe: cafe.id, ...filter };
   const listKey = JSON.stringify(listParams);
 
-  const [active, first] = await Promise.all([listActivePlays(cafe.id), listPlayHistory(cafe.id, filter, pageRange(1))]);
-  const pageCount = Math.max(1, Math.ceil(first.total / LIST_PAGE_SIZE));
-  const page = Math.min(parsePage(params), pageCount);
-  const current = page === 1 ? first : await listPlayHistory(cafe.id, filter, pageRange(page));
+  // 지금 이용 중인 목록과 지난 기록 쪽은 서로 기다리지 않게 함께 받습니다.
+  const [active, { first, current, page, pageCount }] = await Promise.all([
+    listActivePlays(cafe.id),
+    loadPage(params, (range) => listPlayHistory(cafe.id, filter, range)),
+  ]);
 
+  // 관리자만 매장을 바꿔 볼 수 있습니다.
   const cafeOptions =
     user.role === "admin" ? visibleCafes(user, cafes).map((c) => ({ value: c.id, label: c.name })) : undefined;
 
@@ -113,10 +117,12 @@ async function PlaysContent({ searchParams }: Pick<PageProps<"/plays">, "searchP
           />
         ) : (
           <>
+            {/* 데스크톱(md 이상): 쪽 번호로 넘깁니다. */}
             <div className="hidden flex-col gap-4 md:flex">
               <PlayHistoryTable plays={current.items} />
               <ListPagination page={page} pageCount={pageCount} path="/plays" params={listParams} />
             </div>
+            {/* 모바일: 무한 스크롤. 항상 첫 묶음부터 시작합니다. */}
             <div className="md:hidden">
               <PlayHistoryInfiniteList
                 key={listKey}

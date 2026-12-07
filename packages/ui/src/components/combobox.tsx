@@ -1,3 +1,5 @@
+// 입력하며 고르는 상자(shadcn/ui Combobox, Base UI 기반)입니다. 백오피스의 게임 고르기 등에 씁니다.
+// 아이콘만 있는 열기·지우기 버튼에 한국어 이름을 주고, 두 버튼은 Tab 순서에서 뺐습니다(키보드는 입력란에서 ↓로 엶).
 "use client";
 
 import * as React from "react";
@@ -8,12 +10,15 @@ import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react";
 
+// 뿌리는 Base UI 것을 그대로 씁니다.
 const Combobox = ComboboxPrimitive.Root;
 
+// 고른 값을 보여 주는 자리
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
 }
 
+// 목록을 여는 버튼(아래 화살표)
 function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Trigger.Props) {
   return (
     <ComboboxPrimitive.Trigger
@@ -27,12 +32,12 @@ function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Tr
   );
 }
 
+// 입력을 지우는 버튼. 아이콘만 있어 aria-label을 주고, Tab으로는 건너뜁니다.
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
-      // 아이콘만 있는 버튼이라 이름을 준다(KWCAG 5.1.1). 키보드는 입력란에서 지우므로 탭 순서에는 넣지 않는다.
       aria-label="지우기"
       tabIndex={-1}
       className={cn(className)}
@@ -43,6 +48,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   );
 }
 
+// 입력란 + 오른쪽 버튼들. showTrigger·showClear로 버튼을 고릅니다.
 function ComboboxInput({
   className,
   children,
@@ -56,6 +62,7 @@ function ComboboxInput({
 }) {
   return (
     <InputGroup className={cn("w-auto", className)}>
+      {/* 입력란은 InputGroupInput 모양으로 그립니다. */}
       <ComboboxPrimitive.Input render={<InputGroupInput disabled={disabled} />} {...props} />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
@@ -64,8 +71,6 @@ function ComboboxInput({
             variant="ghost"
             render={<ComboboxTrigger />}
             aria-label="목록 열기"
-            // WAI-ARIA APG 콤보박스처럼 버튼은 탭 순서에 넣지 않는다(키보드는 입력란에서 ↓·Alt+↓로 연다).
-            // 목록이 열린 동안 Base UI가 바깥을 화면 낭독기에서 숨길 때 이 버튼에 초점이 남지 않게 한다.
             tabIndex={-1}
             data-slot="input-group-button"
             className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
@@ -79,6 +84,7 @@ function ComboboxInput({
   );
 }
 
+// 펼쳐지는 목록 판. anchor를 주면 칩 묶음 등 다른 요소에 맞춰 붙습니다.
 function ComboboxContent({
   className,
   side = "bottom",
@@ -113,6 +119,7 @@ function ComboboxContent({
   );
 }
 
+// 목록 스크롤 영역
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   return (
     <ComboboxPrimitive.List
@@ -126,6 +133,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   );
 }
 
+// 선택지 하나. 고른 항목에는 체크 표시
 function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.Props) {
   return (
     <ComboboxPrimitive.Item
@@ -146,10 +154,12 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
   );
 }
 
+// 선택지 묶음
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
   return <ComboboxPrimitive.Group data-slot="combobox-group" className={cn(className)} {...props} />;
 }
 
+// 묶음 이름표
 function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
@@ -160,10 +170,12 @@ function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Pro
   );
 }
 
+// 묶음 안 선택지를 그리는 반복 도우미
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
   return <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />;
 }
 
+// 찾는 항목이 없을 때의 안내(목록이 비면 보임)
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
@@ -177,6 +189,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   );
 }
 
+// 구분선
 function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.Props) {
   return (
     <ComboboxPrimitive.Separator
@@ -187,6 +200,7 @@ function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.
   );
 }
 
+// 여러 개 고르기에서 고른 값을 칩으로 늘어놓는 상자
 function ComboboxChips({
   className,
   ...props
@@ -203,6 +217,7 @@ function ComboboxChips({
   );
 }
 
+// 칩 하나와 빼기 버튼
 function ComboboxChip({
   className,
   children,
@@ -234,6 +249,7 @@ function ComboboxChip({
   );
 }
 
+// 칩 상자 안의 입력란
 function ComboboxChipsInput({ className, ...props }: ComboboxPrimitive.Input.Props) {
   return (
     <ComboboxPrimitive.Input
@@ -244,6 +260,7 @@ function ComboboxChipsInput({ className, ...props }: ComboboxPrimitive.Input.Pro
   );
 }
 
+// 목록 판을 칩 상자에 붙이려고 쓰는 ref
 function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null);
 }

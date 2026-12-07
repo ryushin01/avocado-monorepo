@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatUpdatedAt } from "@/shared/lib/format";
 import type { InventoryEntry } from "@/entities/inventory";
 
+// 데스크톱 재고 표. 모바일은 InventoryInfiniteList가 같은 내용을 카드로 보여 줍니다.
 export function InventoryTable({ entries }: { entries: InventoryEntry[] }) {
   return (
     <div className="rounded-lg border">

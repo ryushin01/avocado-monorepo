@@ -8,7 +8,7 @@ import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } f
 import type { InventorySummary } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
 
-/** 최근 점검 중으로 바뀐 게임 */
+// 최근 점검 중으로 바뀐 게임 목록. 누르면 그 매장의 재고 목록에서 그 게임을 찾아 줍니다.
 export function MaintenanceList({
   entries,
   showCafe,
@@ -32,7 +32,7 @@ export function MaintenanceList({
 
   return (
     <ItemGroup className="gap-1" aria-label="점검 중인 게임">
-      {/* 항목이 링크라 역할을 바꾸지 않고 목록 항목으로 감싼다(ItemGroup은 role=list). */}
+      {/* 항목이 링크라 역할을 바꾸지 않고 목록 항목으로 감쌉니다(ItemGroup은 role=list). */}
       {entries.map((entry) => (
         <div key={`${entry.cafeId}:${entry.gameId}`} role="listitem">
           <Item

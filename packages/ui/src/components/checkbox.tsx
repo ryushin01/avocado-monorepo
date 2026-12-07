@@ -1,3 +1,4 @@
+// 체크박스(shadcn/ui, Base UI 기반)입니다. 보이는 role="checkbox" 요소와 폼에 값을 보내는 숨은 input이 따로 있습니다.
 "use client";
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
@@ -14,6 +15,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
       )}
       {...props}
     >
+      {/* 체크됐을 때만 안쪽 체크 표시를 그립니다. */}
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none [&>svg]:size-3.5"

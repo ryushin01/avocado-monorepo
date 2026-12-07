@@ -11,8 +11,10 @@ import { GAME_CATEGORIES, GAME_CATEGORY_LABELS } from "@/entities/game";
 import { INVENTORY_STATUSES, INVENTORY_STATUS_LABELS } from "@/entities/inventory";
 import { buildListHref } from "@/shared/lib/list";
 
+// '전체'를 뜻하는 선택 값. 주소에는 넣지 않습니다.
 const ALL = "all";
 
+// 선택지(값과 화면에 보일 이름).
 type Option = { value: string; label: string };
 
 const CATEGORY_ITEMS: Option[] = [
@@ -28,6 +30,7 @@ const STATUS_ITEMS: Option[] = [
   })),
 ];
 
+// 선택하면 바로 검색 폼을 제출하는 선택 상자.
 function FilterSelect({
   name,
   label,
@@ -57,10 +60,8 @@ function FilterSelect({
   );
 }
 
-/**
- * 목록 검색 폼. 제출하면 action 경로로 이동하며 조건이 URL에 남는다.
- * 빈 값과 '전체'는 URL에서 빼고, page는 보내지 않으므로 조건을 바꾸면 1페이지로 돌아간다.
- */
+// 목록 검색 폼. 제출하면 action 경로로 이동하며 조건이 URL에 남습니다.
+// 빈 값과 '전체'는 URL에서 빼고, page는 보내지 않으므로 조건을 바꾸면 1페이지로 돌아갑니다.
 export function ListToolbar({
   action,
   values,
@@ -72,7 +73,7 @@ export function ListToolbar({
   hidden,
   label,
 }: {
-  /** 검색 영역 이름. 한 화면에 검색 폼이 둘 이상이면 서로 다르게 준다. */
+  // 검색 영역 이름. 한 화면에 검색 폼이 둘 이상이면 서로 다르게 줍니다.
   label?: string;
   action: string;
   values: {
@@ -85,16 +86,16 @@ export function ListToolbar({
   showSearch?: boolean;
   showCategory?: boolean;
   showStatus?: boolean;
-  /** 날짜(YYYY-MM-DD) 하나로 거른다 */
+  // 날짜(YYYY-MM-DD) 하나로 거릅니다.
   showDate?: boolean;
-  /** 주면 매장 선택을 보여준다 (관리자) */
+  // 주면 매장 선택을 보여 줍니다(관리자).
   cafes?: Option[];
-  /** 화면에 보이지 않지만 함께 보낼 조건 (예: 다른 곳에서 고른 매장) */
+  // 화면에 보이지 않지만 함께 보낼 조건(예: 다른 곳에서 고른 매장).
   hidden?: Record<string, string | undefined>;
 }) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
-  // Select 값이 폼에 반영된 다음 제출되도록 한 틱 미룬다.
+  // Select 값이 폼에 반영된 다음 제출되도록 한 틱 미룹니다.
   const submit = () => setTimeout(() => formRef.current?.requestSubmit());
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -104,6 +105,7 @@ export function ListToolbar({
       const text = String(value).trim();
       params[key] = text && text !== ALL ? text : undefined;
     }
+    // 검색 조건을 주소에 반영해 목록을 다시 받습니다.
     router.replace(buildListHref(action, params));
   };
 

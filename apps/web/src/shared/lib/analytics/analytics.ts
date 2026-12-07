@@ -1,32 +1,33 @@
+// 방문 통계(PostHog) 조각입니다. 작은 slim 빌드를 첫 화면 뒤에 늦게 받아, 첫 화면의 자바스크립트를 늘리지 않습니다.
 import type { PostHog } from "posthog-js/dist/module.slim";
 
 import { analyticsEnabled, posthogKey, posthogOptions } from "@/shared/config";
 
+// 받아 둔 SDK(없으면 null), 받기를 포기했는지, 받기 전에 모아 둔 이벤트
 let client: PostHog | null = null;
 let stopped = false;
 const pending: Array<[string, Record<string, unknown>]> = [];
-// 불러오기가 늦어져도 쌓아 두는 양을 제한한다. Web Vitals는 화면마다 몇 건뿐이다.
+// 받기 전에 모아 둘 이벤트의 최대 수
 const MAX_PENDING = 50;
 
-/** 키가 있을 때만 PostHog를 나중에 내려받아, 첫 화면의 자바스크립트를 늘리지 않는다. */
+// 통계 시작. 꺼져 있거나 이미 시작했거나 포기했으면 아무것도 하지 않습니다.
 export async function initAnalytics() {
   if (!analyticsEnabled || client || stopped) return;
+  // 받지 못하면(오프라인·차단) 모은 이벤트를 버리고 다시 시도하지 않습니다.
   try {
-    // 쓰는 기능(직접 보내는 이벤트·페이지 이동 기록)만 든 slim 빌드를 받는다. 기본 빌드의 자동 수집·설문·실험 기능은 옵션으로
-    // 모두 끄고 있어 필요 없고, 이 조각이 사이트 전체 JS 예산(450 kB)의 큰 몫을 차지했다.
     const { default: posthog } = await import("posthog-js/dist/module.slim");
     posthog.init(posthogKey, posthogOptions);
     client = posthog;
   } catch {
-    // 광고 차단기나 네트워크 오류로 못 받으면 통계 없이 계속 쓴다.
     stopped = true;
     pending.length = 0;
     return;
   }
+  // 받는 동안 모인 이벤트를 보냅니다.
   for (const [event, properties] of pending.splice(0)) client.capture(event, properties);
 }
 
-/** 불러오기 전에 생긴 이벤트는 모아 두었다가 보낸다. */
+// 이벤트 하나를 보냅니다. SDK가 아직이면 상한까지 모아 둡니다.
 export function track(event: string, properties: Record<string, unknown>) {
   if (!analyticsEnabled || stopped) return;
   if (client) client.capture(event, properties);

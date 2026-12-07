@@ -3,10 +3,8 @@ import type { ReactNode } from "react";
 import { NAV_ICONS } from "../model/nav-icons";
 import type { NavIcon } from "../model/navigation";
 
-/**
- * 화면 제목. 레퍼런스의 첫 화면 제목처럼 검은 판 라벨(고정폭 대문자) 한 줄 아래에 크고 굵은 제목을 둔다.
- * 라벨은 꾸밈이라 화면 낭독기에서 숨기고, h1의 이름은 화면 이름 그대로다.
- */
+// 화면 제목. 레퍼런스의 첫 화면 제목처럼 검은 판 라벨(고정폭 대문자) 한 줄 아래에 크고 굵은 제목을 둡니다.
+// 라벨은 꾸밈이라 화면 낭독기에서 숨기고, h1의 이름은 화면 이름 그대로입니다.
 export function PageHeading({
   icon,
   title,

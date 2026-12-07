@@ -13,7 +13,7 @@ export const ALL_CAFES = "all";
 
 const PERIOD_ITEMS = STAT_PERIODS.map((p) => ({ value: String(p), label: `최근 ${p}일` }));
 
-/** 통계 화면 맨 위 한 줄: 기간(먼저) · 매장(관리자). 조건은 주소에 남는다. */
+// 통계 화면 맨 위 한 줄: 기간(먼저) · 매장(관리자). 조건은 주소에 남습니다.
 export function StatsFilters({
   period,
   cafe,
@@ -21,7 +21,7 @@ export function StatsFilters({
 }: {
   period: StatPeriod;
   cafe: string;
-  /** 주면 매장 선택을 보여준다 (관리자) */
+  // 주면 매장 선택을 보여 줍니다(관리자).
   cafes?: { value: string; label: string }[];
 }) {
   const router = useRouter();
@@ -30,6 +30,7 @@ export function StatsFilters({
   const go = (next: { period?: string; cafe?: string }) => {
     const p = next.period ?? String(period);
     const c = next.cafe ?? cafe;
+    // 조건을 주소에 반영합니다. 기본값은 주소에서 빼고 스크롤은 유지합니다.
     startTransition(() =>
       router.replace(
         buildListHref("/stats", {

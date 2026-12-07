@@ -29,6 +29,7 @@ import type { BoardGame } from "@/entities/game";
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 재고에 게임을 추가하는 버튼과 창. 이 매장에 아직 없는 게임을 골라 수량과 함께 추가합니다.
 export function AddInventoryDialog({ cafeId, cafeName }: { cafeId: string; cafeName: string }) {
   const [open, setOpen] = useState(false);
   const [games, setGames] = useState<BoardGame[] | null>(null);
@@ -39,11 +40,12 @@ export function AddInventoryDialog({ cafeId, cafeName }: { cafeId: string; cafeN
     onSuccess: () => setOpen(false),
   });
 
+  // 열 때마다 최신 후보(이 매장에 아직 없는 게임)를 불러옵니다.
   const onOpenChange = (next: boolean) => {
     setOpen(next);
     if (!next) return;
-    // 열 때마다 최신 후보(이 매장에 아직 없는 게임)를 불러온다.
     setGames(null);
+    // 열 때마다 이 매장에 없는 게임 후보를 새로 읽습니다.
     startLoading(async () => setGames(await searchAddableGamesAction(cafeId, "")));
   };
 
@@ -52,6 +54,7 @@ export function AddInventoryDialog({ cafeId, cafeName }: { cafeId: string; cafeN
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
+      {/* data-wheel-action: 명령 휠이 이 버튼을 '현재 화면의 작업'으로 가져갑니다. */}
       <DialogTrigger data-wheel-action render={<Button />}>
         <Plus />
         게임 추가
@@ -68,7 +71,7 @@ export function AddInventoryDialog({ cafeId, cafeName }: { cafeId: string; cafeN
 
           <FieldGroup className="py-4">
             <FormErrorAlert message={form.formError} />
-            {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
+            {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
             <Fragment key={form.formKey}>
               <Field data-invalid={form.invalid("gameId")}>
                 <FieldLabel htmlFor="inventory-game">게임</FieldLabel>

@@ -1,7 +1,7 @@
 import type { New } from "@/db/mappers";
 import type { Cafe } from "@/entities/cafe";
 
-// 가상의 프랜차이즈 매장. 주소·전화번호도 지어낸 값이다.
+// 가상의 프랜차이즈 매장. 주소·전화번호도 지어낸 값입니다.
 export const SEED_CAFES: New<Cafe>[] = [
   {
     id: "c_gangnam",

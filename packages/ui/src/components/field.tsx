@@ -1,3 +1,5 @@
+// 폼 칸 틀(shadcn/ui Field)입니다. 이름표·칸·도움말·오류를 한 묶음으로 배치합니다.
+// FieldError는 원본과 달리 오류가 없어도 빈 알림 영역을 그려 둡니다(아래 설명).
 "use client";
 
 import { useMemo } from "react";
@@ -7,6 +9,7 @@ import { cn } from "cn";
 import { Label } from "./label";
 import { Separator } from "./separator";
 
+// 관련 칸 묶음(fieldset). 라디오·체크박스 묶음에 씁니다.
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -20,6 +23,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   );
 }
 
+// fieldset의 제목(legend)
 function FieldLegend({
   className,
   variant = "legend",
@@ -35,6 +39,7 @@ function FieldLegend({
   );
 }
 
+// 칸 여러 개를 세로로 쌓는 묶음. 컨테이너 쿼리(@container)로 너비에 따라 배치를 바꿉니다.
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -48,6 +53,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 칸 하나의 배치: 세로(기본)·가로·너비에 따라 바뀜. 잘못된 칸(data-invalid)은 글자색이 붉어집니다.
 const fieldVariants = cva("group/field flex w-full gap-2 data-[invalid=true]:text-destructive", {
   variants: {
     orientation: {
@@ -63,6 +69,7 @@ const fieldVariants = cva("group/field flex w-full gap-2 data-[invalid=true]:tex
   },
 });
 
+// 칸 하나(이름표 + 입력 + 문구)
 function Field({
   className,
   orientation = "vertical",
@@ -79,6 +86,7 @@ function Field({
   );
 }
 
+// 가로 배치에서 글자 부분을 묶는 영역
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -89,6 +97,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 칸 이름표
 function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
   return (
     <Label
@@ -103,6 +112,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
   );
 }
 
+// label이 아닌 제목 글자(이름표처럼 보이지만 칸과 잇지 않음)
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -116,6 +126,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 도움말. 칸과 잇려면 id에 descriptionIdOf(칸 id)를 주고 칸에는 fieldA11y(…, { described: true })를 펼칩니다.
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -131,6 +142,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
+// 가운데 글자가 있는 구분선("또는" 등)
 function FieldSeparator({
   children,
   className,
@@ -158,14 +170,17 @@ function FieldSeparator({
   );
 }
 
+// 오류 문구 영역
 function FieldError({
   className,
   children,
   errors,
   ...props
 }: React.ComponentProps<"div"> & {
+  // 오류 목록(zod 이슈 모양을 그대로 받을 수 있게 message만 봄)
   errors?: Array<{ message?: string } | undefined>;
 }) {
+  // 보여 줄 내용: children이 있으면 그것, 아니면 errors에서 만든 문구
   const content = useMemo(() => {
     if (children) {
       return children;
@@ -175,8 +190,10 @@ function FieldError({
       return null;
     }
 
+    // 같은 문구가 여러 번 오면 Map의 키로 하나만 남깁니다.
     const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()];
 
+    // 하나면 글자만, 여럿이면 목록으로 보여 줍니다.
     if (uniqueErrors?.length == 1) {
       return uniqueErrors[0]?.message;
     }
@@ -188,8 +205,8 @@ function FieldError({
     );
   }, [children, errors]);
 
-  // 화면 낭독기는 처음부터 있는 알림 영역의 내용이 바뀔 때 읽으므로, 오류가 없을 때도 영역을 두고
-  // 자리는 차지하지 않게(sr-only) 숨긴다. 칸의 aria-describedby·aria-errormessage는 오류가 있을 때만 이 id를 잇는다.
+  // 오류가 없어도 role="alert" 영역은 늘 그려 두고(sr-only라 자리를 차지하지 않음) 내용만 바꿉니다.
+  // 화면 낭독기는 처음부터 있던 알림 영역의 "바뀐 내용"을 읽기 때문입니다(원본은 오류가 없으면 null).
   return (
     <div
       role="alert"

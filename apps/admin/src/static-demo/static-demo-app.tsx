@@ -35,7 +35,7 @@ const BACKOFFICE: Record<string, Page> = {
 };
 const STANDALONE: Record<string, Page> = { "/login": LoginPage, "/password": PasswordPage };
 
-/** 주소 → 평소 라우트(src/app)와 같은 레이아웃·화면 */
+// 주소 → 평소 라우트(src/app)와 같은 레이아웃·화면.
 const route: StaticDemoRoute = (path, query) => {
   const props: PageProps = { searchParams: Promise.resolve(query), params: Promise.resolve({}) };
   const Standalone = STANDALONE[path];

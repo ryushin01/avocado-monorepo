@@ -1,16 +1,11 @@
-// 정적 데모 빌드(NEXT_PUBLIC_STATIC_DEMO=1, Cloudflare Pages 공개 데모)의 Next.js 설정. 세 앱이 함께 쓴다.
-// 서버 없이 브라우저만으로 돈다.
-// - 라우트는 src/app의 *.demo.tsx·*.demo.ts만 쓴다. 메타데이터 파일(robots·sitemap·manifest)은 .demo 이름을 알아보지 못해
-//   같은 주소의 라우트 핸들러(robots.txt/route.demo.ts 등)로 평소 함수의 결과를 내보낸다.
-// - 화면·서버 액션·서버 코드는 그대로 브라우저 번들에 넣고(strip-server-directives.cjs가 "use server"·server-only를 지움),
-//   서버에만 있는 연결(next/cache·next/server·next/headers, 앱별로 DB·로그인)만 브라우저용 모듈로 바꿔 끼운다.
-// - 서버 컴포넌트는 브라우저에서 @avocado/ui/static-demo/router가 미리 풀어 그린다.
-// - 보안 헤더는 빌드 뒤 write-static-headers가 out/_headers로 쓴다(값은 운영과 같은 securityHeaders()).
+// 공개 정적 데모 빌드(`build:static`)에서 쓰는 Next.js 설정 바꾸기 도우미입니다.
+// 서버 없이 HTML·JS 파일만 만들도록(output: "export") 평소 설정을 덮어씁니다.
 import { createRequire } from "node:module";
 
+// 로더 파일의 절대 경로를 찾으려고 이 파일 기준의 require를 만듭니다.
 const require = createRequire(import.meta.url);
 
-/** 정적 데모 빌드인지 */
+// 정적 데모 빌드인지 환경 변수로 판단합니다. next.config.ts가 이 값으로 평소 설정과 데모 설정을 고릅니다.
 export const isStaticDemoBuild = () => process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
 
 /**
@@ -19,29 +14,40 @@ export const isStaticDemoBuild = () => process.env.NEXT_PUBLIC_STATIC_DEMO === "
  * @returns {import("next").NextConfig}
  */
 export function staticDemoConfig(config, { resolveAlias = {} } = {}) {
+  // 평소 설정을 펼친 뒤 정적 데모에 필요한 것만 덮어씁니다.
   return {
     ...config,
+    // next build가 서버 없이 out/ 폴더에 정적 파일만 씁니다.
     output: "export",
+    // 라우트 파일 중 *.demo.tsx만 페이지로 읽습니다(서버용 page.tsx와 나란히 둠).
     pageExtensions: ["demo.tsx", "demo.ts"],
-    // 브라우저에서 서버 컴포넌트를 미리 풀 때 훅이 없는 컴포넌트를 직접 부르므로 컴파일러의 메모 캐시를 넣지 않는다.
+    // 데모 번들은 화면을 한 번 그리고 끝나는 단순한 구조라 컴파일러와 캐시 기능을 끕니다.
     reactCompiler: false,
     cacheComponents: false,
+    // 정적 파일에는 서버가 없어 미리 받기(Partial Prefetching)·헤더·주소 바꾸기를 쓸 수 없습니다. 헤더는 _headers 파일로 따로 씁니다.
     partialPrefetching: false,
     headers: undefined,
     rewrites: undefined,
+    // 서버에서만 쓰던 외부 패키지 목록을 비웁니다. 데모에서는 모두 브라우저 번들에 들어갑니다.
     serverExternalPackages: [],
+    // 이미지 최적화 서버가 없으므로 원본 그대로 씁니다.
     images: { ...config.images, unoptimized: true },
+    // 오프라인 기능 실험 옵션은 정적 데모에서 끕니다.
     experimental: { ...config.experimental, useOffline: false },
-    // 라우트가 달라 생성되는 라우트 타입이 평소와 다르다. 타입은 평소 빌드·pnpm typecheck가 본다.
+    // 서버 전용 코드를 브라우저용으로 바꿔 끼운 탓에 생기는 타입 차이는 평소 빌드의 타입 검사가 이미 봤으므로 넘어갑니다.
     typescript: { ...config.typescript, ignoreBuildErrors: true },
+    // Turbopack(번들러) 설정: 파일 종류별 로더와 모듈 바꿔 끼우기입니다.
     turbopack: {
       ...config.turbopack,
       rules: {
         ...config.turbopack?.rules,
+        // 마이그레이션 .sql 파일은 글자 그대로 가져와 브라우저 PGlite에서 실행합니다.
         "*.sql": { type: "raw" },
+        // "use server"·server-only·next/cache 등을 쓰는 파일에서 서버 지시문을 걷어 내 브라우저 번들에 넣을 수 있게 합니다.
         "*.{ts,tsx}": {
           condition: {
             all: [
+              // node_modules 안의 파일(foreign)은 건드리지 않습니다.
               { not: "foreign" },
               { content: /["']use server["']|["']server-only["']|["']next\/(cache|server|headers)["']/ },
             ],
@@ -49,14 +55,18 @@ export function staticDemoConfig(config, { resolveAlias = {} } = {}) {
           loaders: [require.resolve("./strip-server-directives.cjs")],
         },
       },
+      // 서버 전용 모듈을 브라우저에서 돌아가는 대체 모듈로 바꿔 끼웁니다.
       resolveAlias: {
         ...config.turbopack?.resolveAlias,
-        // 브라우저 번들에서만 바꾼다(미리 그리기는 빈 자리만 그리므로 서버 쪽은 원래 모듈을 둔다).
+        // server-only는 빈 모듈로 바꿔, 서버 코드가 브라우저에서 불려도 오류가 나지 않게 합니다.
         "server-only": { browser: "@avocado/ui/static-demo/empty" },
+        // node:crypto는 브라우저의 Web Crypto로 흉내 낸 모듈로 바꿉니다.
         "node:crypto": { browser: "@avocado/ui/static-demo/node-crypto" },
+        // next/server·cache·headers를 브라우저용 흉내 모듈로 바꿉니다(앱의 next.config.ts가 이 별칭으로 연결).
         "static-demo/next-server": "@avocado/ui/static-demo/next-server",
         "static-demo/next-cache": "@avocado/ui/static-demo/next-cache",
         "static-demo/next-headers": "@avocado/ui/static-demo/next-headers",
+        // 앱마다 더 바꿔 끼울 모듈(예: 백오피스의 DB 연결)을 받아 덧붙입니다.
         ...resolveAlias,
       },
     },

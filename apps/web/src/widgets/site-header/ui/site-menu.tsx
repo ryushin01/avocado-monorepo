@@ -12,7 +12,7 @@ import { BRAND, SITE_LINKS } from "@/shared/config";
 
 import { useMenuCategories } from "./site-menu-provider";
 
-/** 위에서 내려오는 메뉴. 초점 가두기, Esc 닫기, 초점 복귀는 Sheet가 맡는다. */
+// 위에서 내려오는 메뉴. 초점 가두기, Esc 닫기, 초점 복귀는 Sheet가 맡습니다.
 export function SiteMenu() {
   const categories = useMenuCategories();
   const [open, setOpen] = useState(false);
@@ -54,7 +54,7 @@ export function SiteMenu() {
   );
 }
 
-/** 메뉴 판 안의 링크 묶음. 묶음마다 이름(aria-label)이 다른 nav 랜드마크다. */
+// 메뉴 판 안의 링크 묶음. 묶음마다 이름(aria-label)이 다른 nav 랜드마크입니다.
 function MenuLinks({
   label,
   links,

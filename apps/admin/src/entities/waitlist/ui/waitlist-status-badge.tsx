@@ -9,6 +9,7 @@ const WAITLIST_VARIANT = {
   left: "outline",
 } as const satisfies Record<WaitlistStatus, string>;
 
+// 현장 대기 상태 배지.
 export function WaitlistStatusBadge({ status }: { status: WaitlistStatus }) {
   return <Badge variant={WAITLIST_VARIANT[status]}>{WAITLIST_STATUS_LABELS[status]}</Badge>;
 }

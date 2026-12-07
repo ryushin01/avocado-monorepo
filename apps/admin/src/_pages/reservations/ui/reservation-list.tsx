@@ -13,6 +13,7 @@ import type { Reservation } from "@/entities/reservation";
 import { ReservationRowActions } from "./reservation-row-actions";
 import { ReservationStatusBadge } from "@/entities/reservation";
 
+// 도착을 알린 예약에 붙는 배지(아직 열려 있는 예약만).
 function Arrived({ reservation }: { reservation: Reservation }) {
   if (!reservation.arrivedAt || !["pending", "confirmed"].includes(reservation.status)) return null;
   return (
@@ -23,13 +24,13 @@ function Arrived({ reservation }: { reservation: Reservation }) {
   );
 }
 
-/** 손님이 홍보 사이트에서 한 예약 */
+// 손님이 홍보 사이트에서 한 예약 표시.
 function Online({ reservation }: { reservation: Reservation }) {
   if (reservation.source !== "online") return null;
   return <Badge variant="outline">온라인</Badge>;
 }
 
-/** 하루치 예약. 데스크톱은 표, 모바일은 카드. tables: 수정 창의 테이블 선택 */
+// 하루치 예약. 데스크톱은 표, 모바일은 카드입니다. tables는 수정 창의 테이블 선택에 씁니다.
 export function ReservationList({
   reservations,
   date,
@@ -56,6 +57,7 @@ export function ReservationList({
   }
   return (
     <>
+      {/* 데스크톱은 표로 보여 줍니다. */}
       <div className="hidden rounded-lg border md:block">
         <Table label="예약 목록">
           <TableHeader>
@@ -96,6 +98,7 @@ export function ReservationList({
           </TableBody>
         </Table>
       </div>
+      {/* 모바일은 카드 목록으로 보여 줍니다. */}
       <ItemGroup aria-label="예약 목록" className="gap-2 md:hidden">
         {reservations.map((r) => (
           <Item key={r.id} variant="outline" role="listitem">

@@ -1,3 +1,4 @@
+// 매장 데이터 접근 창구. 화면·서버 액션은 저장소 대신 이 함수들을 부릅니다.
 import "server-only";
 
 import { connection } from "next/server";
@@ -11,12 +12,13 @@ import type { CafeInput, CafeStatus, CafeTableInput } from "@/entities/cafe";
 const repository = async () => createCafeRepository(await getDb());
 const tables = async () => createCafeTableRepository(await getDb());
 
-/** 모든 매장 (폐점 포함). 화면에 보여줄 매장은 permissions의 visibleCafes로 거른다. */
+// 모든 매장(폐점 포함). 화면에 보여 줄 매장은 permissions의 visibleCafes로 거릅니다.
 export async function listCafes() {
   await connection();
   return (await repository()).list();
 }
 
+// 매장 관리 화면용: 매장과 보유 게임·스태프·이용 중 수를 함께 읽습니다.
 export async function listCafeOverview() {
   await connection();
   return (await repository()).overview();

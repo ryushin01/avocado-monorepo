@@ -4,6 +4,7 @@ import { formatDateTime, formatMinutes, formatTime } from "@/shared/lib/format";
 import { minutesBetween } from "@/shared/lib/kst-time";
 import type { PlayEntry } from "@/entities/play";
 
+// 데스크톱 지난 이용 기록 표. 모바일은 PlayHistoryInfiniteList가 같은 내용을 카드로 보여 줍니다.
 export function PlayHistoryTable({ plays }: { plays: PlayEntry[] }) {
   return (
     <div className="rounded-lg border">

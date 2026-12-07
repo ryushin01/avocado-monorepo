@@ -1,3 +1,4 @@
+// 입력 칸 앞뒤에 아이콘·글자·버튼을 붙이는 묶음(shadcn/ui InputGroup)입니다. 검색 칸 등에 씁니다.
 "use client";
 
 import * as React from "react";
@@ -8,6 +9,7 @@ import { Button } from "./button";
 import { Input } from "./input";
 import { Textarea } from "./textarea";
 
+// 묶음 전체. 안의 입력 칸에 초점이 오면 묶음 테두리가 강조됩니다.
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -22,6 +24,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 덧붙이는 칸의 위치: 앞·뒤(같은 줄), 위·아래(칸 위아래 줄)
 const inputGroupAddonVariants = cva(
   "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
   {
@@ -40,6 +43,7 @@ const inputGroupAddonVariants = cva(
   },
 );
 
+// 덧붙이는 칸. 그 칸을 눌러도(버튼이 아니면) 옆 입력 칸에 초점을 옮겨 줍니다.
 function InputGroupAddon({
   className,
   align = "inline-start",
@@ -51,6 +55,7 @@ function InputGroupAddon({
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
+      // 이벤트 대상(e.target)은 EventTarget 타입이라 closest를 쓰려고 HTMLElement로 알려 줍니다.
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("button")) {
           return;
@@ -62,6 +67,7 @@ function InputGroupAddon({
   );
 }
 
+// 묶음 안 버튼의 크기 모양
 const inputGroupButtonVariants = cva("flex items-center gap-2 text-sm shadow-none", {
   variants: {
     size: {
@@ -76,6 +82,7 @@ const inputGroupButtonVariants = cva("flex items-center gap-2 text-sm shadow-non
   },
 });
 
+// 묶음 안 버튼. 폼 안에서 실수로 제출하지 않게 type 기본값을 button으로 둡니다.
 function InputGroupButton({
   className,
   type = "button",
@@ -97,6 +104,7 @@ function InputGroupButton({
   );
 }
 
+// 덧붙이는 글자
 function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -109,6 +117,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
+// 묶음 안 한 줄 입력 칸. 테두리는 묶음이 그리므로 칸 자체의 테두리·초점 링은 지웁니다.
 function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
   return (
     <Input
@@ -122,6 +131,7 @@ function InputGroupInput({ className, ...props }: React.ComponentProps<"input">)
   );
 }
 
+// 묶음 안 여러 줄 입력 칸
 function InputGroupTextarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <Textarea

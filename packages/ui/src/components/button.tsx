@@ -1,11 +1,14 @@
+// 버튼(shadcn/ui Button, Base UI 기반)입니다. buttonVariants는 링크를 버튼처럼 꾸밀 때도 씁니다(<Link className={buttonVariants()}>).
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
+// 모든 버튼이 공유하는 기본 클래스(초점 외곽선, 비활성 모양 포함)와 변형·크기별 클래스입니다.
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
+      // 색 변형: 기본(채움), 외곽선, 보조, 투명, 위험, 링크 모양
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
@@ -18,6 +21,7 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
+      // 크기: 높이와 안쪽 여백. icon 계열은 아이콘만 있는 정사각형 버튼입니다(이름은 aria-label로 줍니다).
       size: {
         default: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
@@ -37,6 +41,7 @@ const buttonVariants = cva(
   },
 );
 
+// variant·size를 받아 클래스를 만들고, 나머지 속성은 Base UI 버튼에 그대로 넘깁니다.
 function Button({
   className,
   variant = "default",

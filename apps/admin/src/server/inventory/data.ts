@@ -15,7 +15,7 @@ export async function listInventory(cafeId: string, filter?: InventoryFilter, ra
   return (await repository()).list(cafeId, filter, range);
 }
 
-/** 매장에 아직 없는 게임 전체 (추가 창에서 골라 검색한다) */
+// 매장에 아직 없는 게임 전체(추가 창에서 골라 검색합니다).
 export async function listAddableGames(cafeId: string, q?: string) {
   return (await repository()).listAddable(cafeId, q, 1000);
 }

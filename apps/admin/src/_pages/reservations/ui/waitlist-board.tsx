@@ -18,7 +18,7 @@ import { ACTIVE_WAITLIST_STATUSES, WaitlistStatusBadge, type WaitlistEntry } fro
 
 import { WaitlistActions } from "./waitlist-actions";
 
-/** 지금 줄에 있는 팀(먼저 온 순)과, 오늘 이미 처리한 팀 수 */
+// 지금 줄에 있는 팀(먼저 온 순)과, 오늘 이미 처리한 팀 수를 보여 줍니다.
 export function WaitlistBoard({ entries, now }: { entries: WaitlistEntry[]; now: number }) {
   const active = entries.filter((e) => ACTIVE_WAITLIST_STATUSES.includes(e.status));
   const done = entries.length - active.length;

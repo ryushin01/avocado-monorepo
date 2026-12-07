@@ -5,12 +5,13 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import { BRAND } from "@/shared/config";
 
-/** 큰 사진(#hero)이 머리글 아래로 지나갔는지 본다. 머리글이 데스크톱 높이(80px)만큼 사진을 가리므로 그만큼 뺀다. */
+// 큰 사진(#hero)이 머리글 아래로 지나갔는지 봅니다. 머리글이 데스크톱 높이(80px)만큼 사진을 가리므로 그만큼 뺍니다.
 function usePastHero() {
   const [past, setPast] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("hero");
     if (!hero) return;
+    // 대문이 화면에서 벗어났는지 관찰합니다.
     const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting), {
       rootMargin: "-80px 0px 0px 0px",
     });
@@ -20,7 +21,7 @@ function usePastHero() {
   return past;
 }
 
-/** 홈 머리글: 왼쪽 사진 위의 로고와 오른쪽 흰 패널의 메뉴 버튼. 사진을 지나면 흰 바탕으로 바뀐다. */
+// 홈 머리글: 왼쪽 사진 위의 로고와 오른쪽 흰 패널의 메뉴 버튼. 사진을 지나면 흰 바탕으로 바뀝니다.
 export function MainHeader({ menu }: { menu: ReactNode }) {
   const past = usePastHero();
   return (
@@ -29,11 +30,11 @@ export function MainHeader({ menu }: { menu: ReactNode }) {
         past ? "bg-card text-card-foreground" : "bg-gradient-to-b from-black/60 to-transparent text-white lg:bg-none"
       }`}
     >
-      {/* 사진이 밀려 올라가면 로고가 밝은 부분에 놓이므로 데스크톱에서는 로고 칸에도 어둠을 깐다. */}
       <Link
         href="/"
         className={`flex items-center pl-5 text-xl tracking-[8px] lg:col-span-2 lg:pl-[60px] lg:text-3xl ${
           past ? "" : "lg:bg-gradient-to-b lg:from-black/80 lg:via-black/55 lg:to-transparent"
+          // 사진이 밀려 올라가면 로고가 밝은 부분에 놓이므로 데스크톱에서는 로고 칸에도 어둠을 깝니다.
         }`}
       >
         <span lang="en">{BRAND.wordmark}</span>

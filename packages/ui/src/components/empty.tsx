@@ -1,3 +1,4 @@
+// 비어 있음·오류 같은 안내 화면 틀(shadcn/ui Empty)입니다. 아이콘·제목·설명·동작을 가운데 쌓습니다.
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
@@ -14,12 +15,14 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 제목·설명을 묶는 머리말
 function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="empty-header" className={cn("flex max-w-sm flex-col items-center gap-2", className)} {...props} />
   );
 }
 
+// 아이콘 자리. variant="icon"이면 회색 네모 안에 아이콘을 둡니다.
 const emptyMediaVariants = cva(
   "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
@@ -50,6 +53,7 @@ function EmptyMedia({
   );
 }
 
+// 제목
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -60,6 +64,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 설명. 안의 링크에 밑줄을 줍니다.
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
@@ -73,6 +78,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
+// 버튼 등 동작을 두는 아래 영역
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

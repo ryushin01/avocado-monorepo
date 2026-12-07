@@ -15,7 +15,7 @@ import {
 import { formatMonthDay } from "@/shared/lib/format";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
-// 단일 계열이므로 잉크(#111110) 한 색만 쓴다. 흰 바탕 대비 18:1.
+// 단일 계열이므로 잉크(#111110) 한 색만 씁니다. 흰 바탕 대비 18:1.
 const chartConfig = {
   playCount: {
     label: "이용 횟수",
@@ -23,9 +23,10 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+// 축 이름이 이보다 길면 줄입니다.
 const NAME_MAX = 14;
 
-/** 축 이름표: "1. 게임 이름". 길면 줄이고, 전체 이름은 툴팁과 표에서 보여준다. */
+// 축 이름표: "1. 게임 이름". 길면 줄이고, 전체 이름은 툴팁과 표에서 보여 줍니다.
 function RankTick({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value: string } }) {
   const text = payload?.value ?? "";
   const short = text.length > NAME_MAX ? `${text.slice(0, NAME_MAX - 1)}…` : text;
@@ -37,6 +38,7 @@ function RankTick({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?:
   );
 }
 
+// 한 기간의 인기 순위 차트. 이용 기록이 없으면 안내를 보여 줍니다.
 function RankingChart({ ranking }: { ranking: PopularityRanking }) {
   const label = POPULARITY_PERIOD_LABELS[ranking.period];
   const rows = ranking.items.map((item) => ({
@@ -120,7 +122,7 @@ function RankingChart({ ranking }: { ranking: PopularityRanking }) {
         </BarChart>
       </ChartContainer>
 
-      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표. 축에서 잘린 게임 이름도 여기에는 모두 보인다. */}
+      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표입니다. 축에서 잘린 게임 이름도 여기에는 모두 보입니다. */}
       <ChartDataTable label={`${label} 인기 게임 순위 표`}>
         <table>
           <caption>{label} 인기 게임 순위</caption>
@@ -146,7 +148,7 @@ function RankingChart({ ranking }: { ranking: PopularityRanking }) {
   );
 }
 
-/** 주간·월간 인기 게임 1~10위 */
+// 주간·월간 인기 게임 1~10위를 탭으로 바꿔 봅니다.
 export function PopularGamesChart({
   rankings,
 }: {

@@ -8,7 +8,7 @@ import { GameFormDialog } from "./game-form-dialog";
 import { Button } from "@avocado/ui/components/button";
 import type { BoardGame } from "@/entities/game";
 
-/** 카탈로그 게임 수정 (관리자 전용 — 부모가 권한을 확인해 렌더링한다) */
+// 카탈로그 게임 수정(관리자 전용 — 부모가 권한을 확인해 렌더링합니다).
 export function CatalogRowActions({ game }: { game: BoardGame }) {
   const [open, setOpen] = useState(false);
 

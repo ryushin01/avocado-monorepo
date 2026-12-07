@@ -1,9 +1,11 @@
+// 둥근 프로필 그림(shadcn/ui Avatar, Base UI 기반)입니다. 그림을 못 불러오면 Fallback 글자를 보여 줍니다.
 "use client";
 
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cn } from "cn";
 
+// 그림 틀. size로 8·10·6 크기를 고르고, 얇은 테두리(after)를 겹쳐 그립니다.
 function Avatar({
   className,
   size = "default",
@@ -24,6 +26,7 @@ function Avatar({
   );
 }
 
+// 그림. 다 불러온 뒤에만 보입니다.
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
@@ -34,6 +37,7 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   );
 }
 
+// 그림이 없을 때의 글자(이름 첫 글자 등)
 function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {
   return (
     <AvatarPrimitive.Fallback
@@ -47,6 +51,7 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
   );
 }
 
+// 오른쪽 아래의 작은 점(상태 표시)
 function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -63,6 +68,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
+// 여러 그림을 겹쳐 늘어놓는 묶음
 function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -76,6 +82,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 묶음 끝의 "+3" 같은 남은 수
 function AvatarGroupCount({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

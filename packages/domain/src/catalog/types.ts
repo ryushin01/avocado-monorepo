@@ -1,5 +1,5 @@
-// 분류 체계와 이름은 avocado 프로젝트의 boardgameTypeData.json(BoardGameGeek 유형)을
-// 그대로 따른다. scripts/import-avocado.mjs가 원본과 일치하는지 검사한다.
+// 카탈로그의 타입과 화면 문구입니다. zod가 없어 브라우저·서버 어디서나 가볍게 가져다 씁니다.
+// 게임 유형 목록. as const로 두면 각 값이 문자열 리터럴 타입이 되어 아래 GameCategory를 뽑을 수 있습니다.
 export const GAME_CATEGORIES = [
   "strategy",
   "thematic",
@@ -10,8 +10,10 @@ export const GAME_CATEGORIES = [
   "customizable",
 ] as const;
 
+// 배열 원소의 타입을 모은 유니언 타입("strategy" | "thematic" | …)입니다.
 export type GameCategory = (typeof GAME_CATEGORIES)[number];
 
+// 유형 키 → 화면에 보이는 한국어 이름. Record로 두면 유형을 더할 때 이름을 빠뜨리면 타입 오류가 납니다.
 export const GAME_CATEGORY_LABELS: Record<GameCategory, string> = {
   strategy: "전략 게임",
   thematic: "테마 게임",
@@ -22,6 +24,7 @@ export const GAME_CATEGORY_LABELS: Record<GameCategory, string> = {
   customizable: "컬렉터블 게임",
 };
 
+// 난이도 3단계. BoardGameGeek의 무게(weight) 값을 이 단계로 나눠 보여 줍니다.
 export const GAME_DIFFICULTIES = ["easy", "normal", "hard"] as const;
 
 export type GameDifficulty = (typeof GAME_DIFFICULTIES)[number];
@@ -32,50 +35,46 @@ export const GAME_DIFFICULTY_LABELS: Record<GameDifficulty, string> = {
   hard: "어려움",
 };
 
-/** 유형 소개 (avocado 유형별 데이터의 설명) */
+// 유형 하나의 설명(홍보 사이트 유형 페이지 머리말)
 export type CategoryInfo = {
   key: GameCategory;
   label: string;
-  /** BoardGameGeek 유형 이름 (예: Strategy) */
+  // BoardGameGeek에서 이 유형에 해당하는 분류 이름
   bggType: string;
   description: string;
 };
 
-/**
- * 본사 카탈로그의 원본 게임 정보 (avocado 데이터 변환 결과).
- * 백오피스는 이 중 필요한 항목만 카탈로그 시드로 쓰고, 홍보 사이트는 전부 보여준다.
- */
+// 게임 한 개의 카탈로그 정보
 export type CatalogGame = {
+  // BoardGameGeek 게임 번호. 주소(/game/<번호>)와 이미지 파일 이름에 씁니다.
   bggId: number;
-  /** BoardGameGeek 순위 (avocado 데이터 기준) */
+  // BoardGameGeek 전체 순위
   rank: number;
   name: string;
   englishName: string;
-  /** 원본 이미지 (BoardGameGeek) */
+  // 표지 원본 주소(BoardGameGeek)와, 함께 배포하는 작은 썸네일(원본을 못 받을 때 대신 씀)
   imageUrl: string;
-  /** 로컬 썸네일 경로. 각 앱의 public/images/games 아래로 복사된다. */
   thumbnailUrl?: string;
   yearReleased: number;
   designers: string[];
   categories: GameCategory[];
-  /** 세부 분류 (예: 모험, 판타지) */
   tags: string[];
   minPlayers: number;
   maxPlayers: number;
-  /** 추천 인원 (예: "3", "3-4") */
+  // 가장 즐기기 좋은 인원(예: "3–4")
   bestPlayers: string;
   playTimeMin: number;
   playTimeMax: number;
   minAge: number;
-  /** BoardGameGeek 평균 평점 (10점 만점) */
   rating: number;
-  /** BoardGameGeek 평균 난이도 (5점 만점) */
+  // BoardGameGeek 무게(1~5, 클수록 어려움)
   weight: number;
   difficulty: GameDifficulty;
-  /** 한국어판 출시 여부 */
+  // 한국어판이 나와 있는지
   koreanEdition: boolean;
 };
 
+// catalog.json 파일 전체의 모양
 export type CatalogData = {
   categories: CategoryInfo[];
   games: CatalogGame[];

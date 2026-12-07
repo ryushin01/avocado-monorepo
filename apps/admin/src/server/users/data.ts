@@ -7,6 +7,7 @@ import { getDb } from "@/db/server";
 import { createUserRepository } from "./repository";
 import type { UserInput } from "@/entities/user";
 
+// 직원 데이터 접근 창구. 화면·서버 액션은 저장소 대신 이 함수들을 부릅니다.
 const repository = async () => createUserRepository(await getDb());
 
 export async function listUsers() {

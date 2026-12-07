@@ -1,6 +1,8 @@
+// 카드(shadcn/ui Card)와 그 안의 머리말·제목·설명·동작·내용·바닥 영역입니다.
 import * as React from "react";
 import { cn } from "cn";
 
+// 카드 상자. size="sm"이면 안쪽 간격(--card-spacing)이 줄어듭니다.
 function Card({ className, size = "default", ...props }: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
   return (
     <div
@@ -15,6 +17,7 @@ function Card({ className, size = "default", ...props }: React.ComponentProps<"d
   );
 }
 
+// 머리말. 오른쪽에 CardAction이 있으면 두 칸 격자가 됩니다.
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -28,6 +31,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 제목
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -38,10 +42,12 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 보조 설명
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-description" className={cn("text-sm text-muted-foreground", className)} {...props} />;
 }
 
+// 머리말 오른쪽 위의 동작 자리
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -52,10 +58,12 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+// 본문
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("px-(--card-spacing)", className)} {...props} />;
 }
 
+// 바닥 줄(버튼 모음 등). 위에 구분선이 있습니다.
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

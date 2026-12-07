@@ -4,7 +4,7 @@ import { guestName, guestPhone, partySize } from "@/entities/reservation/@x/wait
 
 import { WAITLIST_STATUSES } from "./types";
 
-/** 대기 등록 (키오스크·백오피스 공통) */
+// 대기 등록(키오스크·백오피스 공통).
 export const waitlistInputSchema = z.object({ name: guestName, phone: guestPhone, partySize });
 export type WaitlistInput = z.infer<typeof waitlistInputSchema>;
 

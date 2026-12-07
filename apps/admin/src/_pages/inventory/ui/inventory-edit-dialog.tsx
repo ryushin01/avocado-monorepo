@@ -13,11 +13,13 @@ import { INVENTORY_STATUSES, INVENTORY_STATUS_LABELS, type InventoryEntry } from
 import { DialogFormFooter } from "@/shared/ui/dialog-form-footer";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 상태 선택지(값과 화면에 보일 이름).
 const STATUS_ITEMS = INVENTORY_STATUSES.map((s) => ({
   value: s,
   label: INVENTORY_STATUS_LABELS[s],
 }));
 
+// 재고 수정 창(수량·상태). 열려 있는 동안만 안쪽 폼을 그립니다.
 export function InventoryEditDialog({
   entry,
   open,
@@ -30,16 +32,16 @@ export function InventoryEditDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
-        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작한다. */}
+        {/* 창을 열 때마다 새로 마운트되어 그때의 값·버전으로 시작합니다. */}
         <InventoryEditForm entry={entry} onSaved={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   );
 }
 
+// 폼 본체. 서버가 버전이 달라졌다고 하면 다른 직원이 먼저 고친 것이므로 덮어쓰지 않습니다.
 function InventoryEditForm({ entry: latest, onSaved }: { entry: InventoryEntry; onSaved: () => void }) {
-  // 창을 연 시점의 값. 열려 있는 동안 화면이 다시 받아져도 이 값과 버전을 쓰고,
-  // 그사이 다른 직원이 고쳤다면 저장할 때 서버가 버전으로 알아채 덮어쓰지 않는다.
+  // 창을 연 시점의 값. 열려 있는 동안 화면이 다시 받아져도 이 값과 버전을 씁니다.
   const [entry] = useState(latest);
   const form = useDialogForm(editInventoryAction.bind(null, entry.cafeId, entry.gameId), {
     defaults: { quantity: String(entry.quantity), status: entry.status },
@@ -56,7 +58,7 @@ function InventoryEditForm({ entry: latest, onSaved }: { entry: InventoryEntry; 
 
       <FieldGroup className="py-4">
         <FormErrorAlert message={form.formError} />
-        {/* 실패하면 입력 칸만 다시 그려 입력값을 되살린다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남는다. */}
+        {/* 실패하면 입력 칸만 다시 그려 입력값을 되살립니다. 폼 오류 영역과 버튼 줄은 그대로 두어 바뀐 오류가 읽히고 제출 버튼의 초점도 남습니다. */}
         <Fragment key={form.formKey}>
           <Field data-invalid={form.invalid("quantity")}>
             <FieldLabel htmlFor="inventory-quantity">보유 수량</FieldLabel>

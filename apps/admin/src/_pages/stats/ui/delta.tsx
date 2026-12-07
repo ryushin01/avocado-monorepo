@@ -6,10 +6,8 @@ import { changeRate } from "@/entities/stat";
 
 import { formatNumber } from "@/shared/lib/format";
 
-/**
- * 지난 기간 대비 증감. 화살표 아이콘과 부호로 방향을 보여주고, 색은 좋고 나쁨을 덧붙인다.
- * upIsGood가 없으면(평균 이용 시간처럼 좋고 나쁨이 없는 값) 중립 색으로 둔다.
- */
+// 지난 기간 대비 증감. 화살표 아이콘과 부호로 방향을 보여 주고, 색은 좋고 나쁨을 덧붙입니다.
+// upIsGood가 없으면(평균 이용 시간처럼 좋고 나쁨이 없는 값) 중립 색으로 둡니다.
 export function Delta({
   current,
   previous,

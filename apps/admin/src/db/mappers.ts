@@ -1,3 +1,4 @@
+// DB 행 ↔ 도메인 타입. 도메인은 시각을 ISO 문자열, 빈 값을 undefined로 다룹니다.
 import type { AuditEntry } from "@/entities/audit";
 import type { User } from "@/entities/user";
 import type { Cafe, CafeTable } from "@/entities/cafe";
@@ -11,17 +12,18 @@ import { omit } from "@/shared/lib/omit";
 
 import type { schema } from "./index";
 
-// DB 행 ↔ 도메인 타입. 도메인은 시각을 ISO 문자열, 빈 값을 undefined로 다룬다.
-
+// 표 하나에서 읽은 행의 타입.
 type Row<T extends { $inferSelect: unknown }> = T["$inferSelect"];
-/** 새로 넣는 행(시드·테스트). 버전(시퀀스)과 예약의 받은 곳(staff)은 DB 기본값을 쓴다. */
+// 새로 넣는 행(시드·테스트). 버전(시퀀스)과 예약의 받은 곳(staff)은 DB 기본값을 씁니다.
 export type New<T extends { version: number }> = Omit<T, "version" | "source"> & { version?: number } & (T extends {
     source: infer S;
   }
     ? { source?: S }
     : unknown);
+// 표 하나에 넣을 행의 타입.
 type Insert<T extends { $inferInsert: unknown }> = T["$inferInsert"];
 
+// Date ↔ ISO 문자열, null → undefined 변환 도우미.
 const iso = (d: Date | null) => (d ? d.toISOString() : undefined);
 const date = (s: string | undefined) => (s ? new Date(s) : null);
 const opt = <T>(v: T | null) => v ?? undefined;
@@ -109,7 +111,7 @@ export const toUser = (r: Row<typeof schema.users>): User => ({
   version: r.version,
 });
 
-/** tableLabel: 목록에서 함께 읽은 배정 테이블 이름 */
+// tableLabel: 목록에서 함께 읽은 배정 테이블 이름.
 export const toReservation = (r: Row<typeof schema.reservations>, tableLabel?: string | null): Reservation => ({
   id: r.id,
   cafeId: r.cafeId,
@@ -127,7 +129,7 @@ export const toReservation = (r: Row<typeof schema.reservations>, tableLabel?: s
   tableId: opt(r.tableId),
   tableLabel: opt(tableLabel ?? null),
 });
-/** 테이블 이름(tableLabel)은 목록에서 함께 읽는 값이라 저장하지 않는다. */
+// 테이블 이름(tableLabel)은 목록에서 함께 읽는 값이라 저장하지 않습니다.
 export const fromReservation = (r: New<Reservation>): Insert<typeof schema.reservations> => ({
   ...omit(r, "tableLabel"),
   tableId: r.tableId ?? null,

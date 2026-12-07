@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@avocado/ui/components/chart";
 import { ChartDataTable } from "@/shared/ui/chart-data-table";
 
-// 단일 계열이므로 잉크(#111110) 한 색만 쓴다. 흰 바탕 대비 18:1.
+// 단일 계열이므로 잉크(#111110) 한 색만 씁니다. 흰 바탕 대비 18:1.
 const chartConfig = {
   gameCount: {
     label: "게임",
@@ -13,18 +13,18 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+// 구간 이름과 그 구간의 게임 수.
 type Row = { label: string; gameCount: number };
 
-/** 구간별 게임 수 (세로 막대). 막대 위에 값을 적고, 호버하면 구간과 값을 보여준다. */
+// 구간별 게임 수(세로 막대). 막대 위에 값을 적고, 호버하면 구간과 값을 보여 줍니다.
+// caption은 낭독기용 표 제목, bucketHeader는 표의 구간 열 이름입니다.
 export function DistributionChart({
   data,
   caption,
   bucketHeader,
 }: {
   data: Row[];
-  /** 화면 낭독기용 표 제목 */
   caption: string;
-  /** 표의 구간 열 이름 */
   bucketHeader: string;
 }) {
   return (
@@ -65,7 +65,7 @@ export function DistributionChart({
         </BarChart>
       </ChartContainer>
 
-      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표 (초점을 받으면 차트 위에 보인다) */}
+      {/* 화면 낭독기와 키보드 사용자를 위한 같은 데이터의 표입니다(초점을 받으면 차트 위에 보임). */}
       <ChartDataTable label={`${caption} 표`}>
         <table>
           <caption>{caption}</caption>

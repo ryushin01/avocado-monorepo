@@ -1,3 +1,4 @@
+// 게임 둘러보기 화면(서버 컴포넌트). 주소 쿼리로 거르므로 새로고침·뒤로 가기에도 조건이 남습니다.
 import { Suspense } from "react";
 
 import { Skeleton } from "@avocado/ui/components/skeleton";
@@ -12,6 +13,7 @@ import { filterKioskGames, parseKioskFilter } from "../model/filter-games";
 import { FilterChips } from "./filter-chips";
 import { GameCard } from "./game-card";
 
+// 화면 틀(머리글·본문)은 바로 그리고, 데이터가 필요한 부분만 Suspense로 스트리밍합니다.
 export default function GamesPage({ searchParams }: PageProps<"/games">) {
   return (
     <>
@@ -25,6 +27,7 @@ export default function GamesPage({ searchParams }: PageProps<"/games">) {
         )}
       >
         <IdleReturn />
+        {/* 목록을 받는 동안 카드 자리를 보여 줍니다. */}
         <Suspense fallback={<GamesSkeleton />}>
           <GamesContent searchParams={searchParams} />
         </Suspense>
@@ -33,15 +36,17 @@ export default function GamesPage({ searchParams }: PageProps<"/games">) {
   );
 }
 
+// searchParams와 게임 목록을 함께 기다립니다(차례로 기다리지 않음). 백오피스에 닿지 못하면 저장해 둔 목록을 씁니다.
 async function GamesContent({ searchParams }: Pick<PageProps<"/games">, "searchParams">) {
+  // 필터와 게임 목록(연결 안 되면 오프라인 목록)을 동시에 읽습니다.
   const [params, result] = await Promise.all([searchParams, fetchCafeGamesOrSnapshot()]);
+  // 매장 설정이 없거나 거절되면 연결 오류 안내를 그립니다.
   if (!result.ok) return <ConnectionError reason={result.reason} />;
 
   const filter = parseKioskFilter(params);
   const games = filterKioskGames(result.data.games, filter);
   return (
     <>
-      {/* 세리프 매장 이름과 산세리프 '보유 게임'을 한 줄에 섞은 큰 제목, 오른쪽 위에 찾은 수 */}
       <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
         <h1 className="kiosk-rise text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.05] tracking-[-0.02em]">
           <span>
@@ -56,6 +61,7 @@ async function GamesContent({ searchParams }: Pick<PageProps<"/games">, "searchP
           <span className="text-2xl">{games.length}종</span>
         </p>
       </div>
+      {/* 오프라인 목록이면 안내를 보여 주고, 이용 상태는 모르므로 배지를 숨깁니다. */}
       {result.offline && <OfflineDataNotice />}
       <FilterChips filter={filter} />
       <KioskDivider />
@@ -76,6 +82,7 @@ async function GamesContent({ searchParams }: Pick<PageProps<"/games">, "searchP
   );
 }
 
+// 불러오는 동안의 카드 자리(6장)
 function GamesSkeleton() {
   return (
     <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">

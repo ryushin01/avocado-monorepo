@@ -8,13 +8,11 @@ import { errorIdOf, fieldA11y } from "@avocado/ui/lib/field-a11y";
 
 import { formatBookingDate, type BookingQuery } from "../model/booking-query";
 
-/** 손님 화면이라 선택 상자를 크게(높이 44px) 쓴다. */
+// 손님 화면이라 선택 상자를 크게(높이 44px) 씁니다.
 const SELECT = "w-full [&_select]:h-11 [&_select]:text-base";
 
-/**
- * 1단계: 매장·날짜·인원. 주소(GET)로 보내므로 JS 없이도 동작하고, 고른 값이 주소에 남아 뒤로 가기·공유가 된다.
- * 바꾸는 것만으로 화면이 바뀌지 않고 '빈 시간 보기'를 눌러야 찾는다(KWCAG 7.2.1).
- */
+// 1단계: 매장·날짜·인원. 주소(GET)로 보내므로 JS 없이도 동작하고, 고른 값이 주소에 남아 뒤로 가기·공유가 됩니다.
+// 바꾸는 것만으로 화면이 바뀌지 않고 '빈 시간 보기'를 눌러야 찾습니다(KWCAG 7.2.1).
 export function BookingSearch({
   options,
   query,
@@ -30,8 +28,8 @@ export function BookingSearch({
       <h2 id="booking-step-1" className="text-xl font-bold">
         1. 매장·날짜·인원
       </h2>
+      {/* 선택 상자는 처음 값(defaultValue)만 받으므로, 주소의 값이 바뀌면(뒤로 가기 등) 새로 그려 그 값으로 맞춥니다. */}
       <Form
-        // 선택 상자는 처음 값(defaultValue)만 받으므로, 주소의 값이 바뀌면(뒤로 가기 등) 새로 그려 그 값으로 맞춘다.
         key={`${query.cafe?.id ?? ""}:${query.date ?? ""}:${query.partySize ?? ""}`}
         action="/reservation"
         className="grid gap-4 md:grid-cols-[2fr_2fr_1fr] md:items-start"

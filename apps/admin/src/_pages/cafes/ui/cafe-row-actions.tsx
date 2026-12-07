@@ -29,6 +29,7 @@ import {
 import type { CafeOverview } from "@/entities/cafe";
 import type { ActionResult } from "@/shared/lib/form";
 
+// 매장 한 줄의 작업 메뉴(수정·키오스크 토큰·테이블·폐점/재개)와 각 작업의 창을 묶습니다.
 export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
   const [editOpen, setEditOpen] = useState(false);
   const [closeOpen, setCloseOpen] = useState(false);
@@ -36,10 +37,13 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
   const [tablesOpen, setTablesOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
+  // 서버 액션을 실행하고 결과를 알림(토스트)으로 보여 줍니다. 성공하면 onDone을 부릅니다.
   const run = (action: () => Promise<ActionResult>, onDone?: () => void) =>
+    // 서버 액션을 부르는 동안 버튼을 막고, 결과를 알림으로 보여 줍니다.
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
+        // 성공하면 알림을 띄우고 뒤처리(창 닫기)를 합니다.
         toast.success(result.message);
         onDone?.();
       } else {
@@ -93,8 +97,8 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
         onOpenChange={setEditOpen}
       />
 
+      {/* 열 때마다 새로 그려, 발급 직후 보여 준 토큰을 다음에 열 때 남기지 않습니다. */}
       <KioskDevicesDialog
-        // 열 때마다 새로 그려, 발급 직후 보여준 토큰을 다음에 열 때 남기지 않는다.
         key={kioskOpen ? "open" : "closed"}
         cafeId={cafe.id}
         cafeName={cafe.name}
@@ -102,6 +106,7 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
         onOpenChange={setKioskOpen}
       />
 
+      {/* 열 때마다 새로 그려 목록과 입력 칸을 처음 상태로 시작합니다. */}
       <CafeTablesDialog
         key={tablesOpen ? "tables-open" : "tables-closed"}
         cafeId={cafe.id}
@@ -110,6 +115,7 @@ export function CafeRowActions({ cafe }: { cafe: CafeOverview }) {
         onOpenChange={setTablesOpen}
       />
 
+      {/* 폐점은 되돌릴 수는 있지만 영향이 커서 한 번 더 확인합니다. */}
       <AlertDialog open={closeOpen} onOpenChange={setCloseOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

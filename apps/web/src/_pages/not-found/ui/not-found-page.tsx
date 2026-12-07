@@ -13,6 +13,7 @@ import {
 
 import { PageHeader } from "@/widgets/site-header";
 
+// 없는 주소의 안내 화면입니다. 홈으로 돌아가는 링크를 둡니다.
 export function NotFoundPage() {
   return (
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-8">
@@ -27,8 +28,8 @@ export function NotFoundPage() {
             <EmptyMedia variant="icon">
               <FileQuestion />
             </EmptyMedia>
-            {/* 화면 낭독기가 제목으로 바로 알 수 있게 안내 문구를 이 화면의 제목(h1)으로 둔다. */}
             <EmptyTitle>
+              {/* 화면 낭독기가 제목으로 바로 알 수 있게 안내 문구를 이 화면의 제목(h1)으로 둡니다. */}
               <h1>페이지를 찾을 수 없습니다</h1>
             </EmptyTitle>
             <EmptyDescription>주소가 바뀌었거나 없는 페이지입니다.</EmptyDescription>

@@ -1,7 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
-
 import { fetchInventoryAction } from "../api/actions";
 import { InventoryRowActions } from "./inventory-row-actions";
 import { formatGameMeta, GameCategoryBadges, GameThumbnail } from "@/entities/game";
@@ -10,7 +8,7 @@ import { InfiniteList } from "@/shared/ui/infinite-list";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@avocado/ui/components/item";
 import type { InventoryEntry, InventoryFilter } from "@/entities/inventory";
 
-/** 모바일 재고 목록 */
+// 모바일 재고 목록. 아래로 스크롤하면 다음 묶음을 서버에서 받아 이어 붙입니다.
 export function InventoryInfiniteList({
   cafeId,
   filter,
@@ -22,10 +20,7 @@ export function InventoryInfiniteList({
   firstPage: InventoryEntry[];
   total: number;
 }) {
-  const fetchMore = useCallback(
-    (offset: number, limit: number) => fetchInventoryAction(cafeId, filter, offset, limit),
-    [cafeId, filter],
-  );
+  const fetchMore = (offset: number, limit: number) => fetchInventoryAction(cafeId, filter, offset, limit);
 
   return (
     <InfiniteList

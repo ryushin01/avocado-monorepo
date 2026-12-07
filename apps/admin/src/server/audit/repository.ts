@@ -7,10 +7,10 @@ import { auditLogs, cafes } from "@/db/schema";
 import type { AuditEntry, AuditInput } from "@/entities/audit";
 import type { ListRange, ListResult } from "@/shared/lib/list";
 
-/** 기록은 추가만 한다. 고치거나 지우는 방법을 일부러 두지 않는다. */
+// 기록은 추가만 합니다. 고치거나 지우는 방법을 일부러 두지 않습니다.
 export interface AuditRepository {
   record(actor: { id: string; name: string }, input: AuditInput, now: Date): Promise<void>;
-  /** 최근 작업부터 */
+  // 최근 작업부터 돌려줍니다.
   list(range: ListRange): Promise<ListResult<AuditEntry>>;
 }
 

@@ -13,10 +13,14 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@avocado/ui/components/empty";
+import { captureException } from "@/shared/lib/monitoring";
 
+// 오류 화면. 로그와 Sentry에 보내고 다시 시도·홈 버튼을 줍니다. 오류가 바뀔 때마다 한 번만 보고합니다.
 export function ErrorNotice({ error, retry }: { error: unknown; retry: () => void }) {
+  // 오류가 바뀔 때마다 로그와 Sentry에 한 번 보냅니다.
   useEffect(() => {
     console.error(error);
+    captureException(error);
   }, [error]);
 
   return (

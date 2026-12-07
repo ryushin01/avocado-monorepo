@@ -1,14 +1,12 @@
 import { DEMO_RESET_MINUTES, demoKioskUrl, isDemoMode, isStaticDemo } from "@/shared/config";
 
-/**
- * 공개 데모에서만 보이는 안내 띠. 데이터가 가상이고 곧 처음 상태로 돌아간다는 것을 알린다.
- * offline: 공유 데모 DB에 닿지 않아 이 서버의 임시 데이터(개발용 시드)로 대신 보여 주는 중(role="status"로 알림)
- */
+// 공개 데모에서만 보이는 안내 띠. 데이터가 가상이고 곧 처음 상태로 돌아간다는 것을 알립니다.
+// offline: 공유 데모 DB에 닿지 않아 이 서버의 임시 데이터(개발용 시드)로 대신 보여 주는 중(role="status"로 알림).
 export function DemoNotice({ offline = false }: { offline?: boolean }) {
   if (!isDemoMode()) return null;
   const kioskUrl = demoKioskUrl();
+  // 정적 데모는 데이터가 이 브라우저에만 있어 키오스크 데모와 이어지지 않습니다.
   if (isStaticDemo()) {
-    // 정적 데모는 데이터가 이 브라우저에만 있어 키오스크 데모와 이어지지 않는다.
     return (
       <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-950 md:px-6 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-50">
         <p>

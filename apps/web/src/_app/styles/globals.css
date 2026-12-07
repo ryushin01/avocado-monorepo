@@ -200,3 +200,17 @@
     }
   }
 }
+
+/* 목록 표지 → 상세 표지 화면 전환(React <ViewTransition share="game-cover">). 움직임 줄이기를 켜면 바로 바뀐다. */
+::view-transition-group(.game-cover) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

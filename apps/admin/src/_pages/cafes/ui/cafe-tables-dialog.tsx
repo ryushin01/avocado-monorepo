@@ -15,13 +15,12 @@ import { addCafeTableAction, listCafeTablesAction, setCafeTableActiveAction } fr
 import { TABLE_SEATS_MAX, type CafeTable } from "@/entities/cafe";
 import { errorIdOf, fieldA11y } from "@/shared/lib/field-a11y";
 
+// 칸마다 고유한 id(레이블·오류 연결용).
 const LABEL_ID = "cafe-table-label";
 const SEATS_ID = "cafe-table-seats";
 
-/**
- * 매장 테이블. 예약은 테이블 하나를 2시간 쓰고, 자동 배정(온라인 예약·직원 등록)은 일행이 앉을 가장 작은 빈 테이블을 고른다.
- * 쓰지 않게 된 테이블은 지우지 않고 끈다(지난 예약이 그 테이블을 가리킬 수 있음).
- */
+// 매장 테이블 관리 창. 예약은 테이블 하나를 2시간 쓰고, 자동 배정(온라인 예약·직원 등록)은 일행이 앉을 가장 작은 빈 테이블을 고릅니다.
+// 쓰지 않게 된 테이블은 지우지 않고 끕니다(지난 예약이 그 테이블을 가리킬 수 있음).
 export function CafeTablesDialog({
   cafeId,
   cafeName,
@@ -38,24 +37,30 @@ export function CafeTablesDialog({
   const [seats, setSeats] = useState("4");
   const [error, setError] = useState<{ field: "label" | "seats"; message: string } | null>(null);
   const [pending, startTransition] = useTransition();
+  // 오류가 난 칸으로 초점을 옮기려고 입력 칸을 가리킵니다.
   const labelRef = useRef<HTMLInputElement>(null);
   const seatsRef = useRef<HTMLInputElement>(null);
 
+  // 창이 열릴 때(또는 매장이 바뀔 때) 목록을 읽습니다.
   useEffect(() => {
+    // 창이 열리면 테이블 목록을 서버에서 읽어 옵니다.
     if (open) startTransition(async () => setTables(await listCafeTablesAction(cafeId)));
   }, [open, cafeId]);
 
+  // 테이블 추가. 서버가 거절한 칸이 있으면 그 칸에 오류를 붙이고 초점을 옮깁니다.
   const add = (event: React.FormEvent) => {
     event.preventDefault();
     startTransition(async () => {
+      // 서버가 거절하면 알림 또는 칸 오류로 알립니다.
       const result = await addCafeTableAction(cafeId, { label, seats });
       if (!result.ok) {
         if (!result.field) return void toast.error(result.message);
         setError({ field: result.field, message: result.message });
-        // 고칠 칸으로 초점을 옮긴다(KWCAG 7.3.1).
+        // 고칠 칸으로 초점을 옮깁니다(KWCAG 7.3.1).
         (result.field === "seats" ? seatsRef : labelRef).current?.focus();
         return;
       }
+      // 추가에 성공하면 이름 칸을 비우고 목록을 새로 읽습니다.
       toast.success(result.message);
       setError(null);
       setLabel("");
@@ -64,8 +69,10 @@ export function CafeTablesDialog({
     });
   };
 
+  // 사용 여부를 바꿉니다. 결과와 관계없이 목록을 다시 읽어 서버 상태에 맞춥니다.
   const toggle = (table: CafeTable) =>
     startTransition(async () => {
+      // 사용 여부를 바꾼 뒤 결과를 알리고 서버 상태로 목록을 맞춥니다.
       const result = await setCafeTableActiveAction(cafeId, table.id, !table.active);
       if (result.ok) toast.success(result.message);
       else toast.error(result.message);
@@ -157,7 +164,7 @@ export function CafeTablesDialog({
                       variant="ghost"
                       disabled={pending}
                       onClick={() => toggle(t)}
-                      // 접근 이름은 보이는 글자로 시작한다(음성 제어로 '쓰지 않기'라고 불러도 찾게).
+                      // 접근 이름은 보이는 글자로 시작합니다(음성 제어로 '쓰지 않기'라고 불러도 찾게).
                       aria-label={t.active ? `쓰지 않기: ${t.label} 테이블` : `다시 쓰기: ${t.label} 테이블`}
                     >
                       {t.active ? "쓰지 않기" : "다시 쓰기"}

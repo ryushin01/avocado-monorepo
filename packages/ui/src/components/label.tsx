@@ -1,3 +1,4 @@
+// 입력 칸 이름표(shadcn/ui Label)입니다. htmlFor로 칸과 이어야 눌렀을 때 칸에 초점이 갑니다.
 "use client";
 
 import * as React from "react";

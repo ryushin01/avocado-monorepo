@@ -1,3 +1,4 @@
+// 없는 화면 안내. 손님이 그대로 두고 떠나도 30초 뒤 처음 화면으로 돌아갈지 묻습니다.
 import { FileQuestion, House } from "lucide-react";
 import Link from "next/link";
 
@@ -29,6 +30,7 @@ export function NotFoundPage() {
           <EmptyDescription className="text-base">처음 화면에서 다시 골라주세요.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
+          {/* 링크를 버튼처럼 보이게 할 때는 buttonVariants를 씁니다(링크로 읽히게). */}
           <Link href="/" className={buttonVariants({ className: `${kioskSolidButton} h-16 px-7 text-base` })}>
             <House />
             처음 화면으로

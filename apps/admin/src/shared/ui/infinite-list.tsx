@@ -96,10 +96,10 @@ export function InfiniteList<T>({
   const loadedCount = state.firstPage.length + state.more.length;
   const hasMore = loadedCount < state.total;
 
-  const listRef = useRef<HTMLDivElement>(null);
   // 목록 위쪽 요소의 위치(스크롤 기준점 계산용).
-  const focusedIndex = useRef<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   // 키보드 초점이 있는 항목의 번호.
+  const focusedIndex = useRef<number | null>(null);
   const [scrollMargin, setScrollMargin] = useState(0);
   // 위쪽 영역의 높이는 데이터와 함께 바뀔 수 있어 불러올 때마다 다시 잽니다.
   useLayoutEffect(() => {

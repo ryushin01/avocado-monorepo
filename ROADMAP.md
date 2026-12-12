@@ -17,7 +17,7 @@
 
 [docs/design.md](docs/design.md#지금-범위에-넣지-않은-것)에 "지금 범위에 넣지 않은 것"으로 적어 둔 항목입니다. 일정은 정하지 않았습니다.
 
-- 실제 운영 배포(관리형 PostgreSQL·비밀값·도메인). 확인할 것은 [docs/deployment.md](docs/deployment.md)에 있습니다.
+- 실제 운영 배포(관리형 PostgreSQL·비밀값·도메인). 확인할 것은 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)에 있습니다.
 - 예약: 문자 알림(대기 호출, 예약 확인), 온라인 예약의 변경·취소, 예약금
 - ESLint 10 올리기: eslint-config-next가 쓰는 플러그인이 아직 9까지만 지원합니다.
 - 홍보 사이트 JS 예산(450 kB)의 여유 확보: main 기준 446 kB로 의존성을 올리면 넘을 수 있습니다.

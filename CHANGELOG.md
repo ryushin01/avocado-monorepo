@@ -58,9 +58,9 @@ Vercel 팀이 무료 사용량 초과로 2027-01-05까지 일시 중지되어(�
 
 ### 바뀜
 
-- 공개 데모 주소: https://avocado-web-ryushin01.pages.dev/ · https://avocado-admin-ryushin01.pages.dev/ · https://avocado-kiosk-ryushin01.pages.dev/ (README·AGENTS.md·`docs/demo.md`·`docs/RUNBOOK.md`·`docs/deployment.md`).
+- 공개 데모 주소: https://avocado-web-ryushin01.pages.dev/ · https://avocado-admin-ryushin01.pages.dev/ · https://avocado-kiosk-ryushin01.pages.dev/ (README·AGENTS.md·`docs/demo.md`·`docs/RUNBOOK.md`·`docs/DEPLOYMENT.md`).
 - 데모 안내: 정적 데모에서는 데이터가 이 브라우저에만 저장되고 세 데모가 서로 이어지지 않는다고 알린다. 홍보 사이트 정적 데모는 이미지 최적화 서버가 없어 게임 표지를 처음부터 함께 배포한 썸네일로 보여 준다.
-- 문서: `docs/deployment.md`에 Cloudflare Pages 배포와 Vercel로 되돌리는 방법(마지막 Vercel 판 `v1.3.3`)을 적었다.
+- 문서: `docs/DEPLOYMENT.md`에 Cloudflare Pages 배포와 Vercel로 되돌리는 방법(마지막 Vercel 판 `v1.3.3`)을 적었다.
 
 ### 고침
 

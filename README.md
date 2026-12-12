@@ -91,7 +91,7 @@
 | 성능 예산     | size-limit(세 앱), Lighthouse CI(홍보 사이트)                                                                         | 번들 크기와 Lighthouse 점수가 기준 아래로 떨어지면 PR을 막습니다                                                                                                                               |
 | 시각 회귀     | Playwright `toHaveScreenshot`                                                                                         | 세 앱 주요 화면(데스크톱·모바일·키오스크)과 모든 스토리를 리눅스 기준 이미지와 비교합니다                                                                                                      |
 | 커버리지 기준 | Vitest + `scripts/coverage-report.mjs`                                                                                | 로직 계층 80%, 전체는 기준선 아래로 못 내려갑니다                                                                                                                                              |
-| 배포          | Cloudflare Pages(세 앱 공개 데모, 정적 데모 빌드)                                                                     | `main` 병합 때 Deploy 워크플로가 앱마다 `build:static` 뒤 `deploy:static`으로 올립니다. 설정과 Vercel로 되돌리는 법은 [docs/deployment.md](docs/deployment.md#공개-데모-배포-cloudflare-pages) |
+| 배포          | Cloudflare Pages(세 앱 공개 데모, 정적 데모 빌드)                                                                     | `main` 병합 때 Deploy 워크플로가 앱마다 `build:static` 뒤 `deploy:static`으로 올립니다. 설정과 Vercel로 되돌리는 법은 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#공개-데모-배포-cloudflare-pages) |
 | 모니터링      | Sentry(세 앱)                                                                                                         | 브라우저와 서버 오류, 키오스크의 백오피스 연결 실패 같은 운영 오류를 모읍니다. 개인정보는 모으지 않고, DSN이 없으면 동작하지 않습니다                                                          |
 | 분석          | PostHog, Web Vitals(홍보 사이트)                                                                                      | 실제 방문자의 LCP·INP·CLS와 페이지 이동을 모읍니다. 쿠키 없이 사람을 식별하지 않고, 키가 없으면 동작하지 않습니다                                                                              |
 
@@ -142,9 +142,9 @@ packages/
 └─ config/       tsconfig, ESLint
 docs/
 ├─ design.md       설계와 한계
-├─ development.md  개발 가이드
+├─ DEVELOPMENT.md  개발 가이드
 ├─ conventions.md  모든 앱 공통 작성 규칙
-├─ deployment.md   배포한다면 확인할 것
+├─ DEPLOYMENT.md   배포한다면 확인할 것
 └─ images/         README 화면 캡처
 ```
 
@@ -153,9 +153,9 @@ docs/
 | 문서                                                               | 내용                                                                  |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | [설계와 한계](docs/design.md)                                      | 아키텍처, 설계 판단, 알려진 한계, 범위 밖의 일                        |
-| [개발 가이드](docs/development.md)                                 | pnpm, 런처 설정, 스크립트 전체, 데이터 가져오기                       |
+| [개발 가이드](docs/DEVELOPMENT.md)                                 | pnpm, 런처 설정, 스크립트 전체, 데이터 가져오기                       |
 | [코드 규칙](docs/conventions.md)                                   | FSD, UI, 폼, 테스트 규칙과 알려진 함정                                |
-| [배포](docs/deployment.md)                                         | 환경 변수, 첫 관리자 만들기, 마이그레이션, 보안                       |
+| [배포](docs/DEPLOYMENT.md)                                         | 환경 변수, 첫 관리자 만들기, 마이그레이션, 보안                       |
 | [실기기 QA 체크리스트](docs/qa-checklist.md)                       | 매장 태블릿·화면 낭독기·휴대전화로 확인할 것 (릴리스 태그 전)         |
 | [백오피스](apps/admin/README.md)                                   | 기능, 개발용 계정                                                     |
 | [백오피스 구조](apps/admin/docs/architecture.md)                   | 도메인 모델, 권한, 키오스크·온라인 예약 API, 테이블 배정, 렌더링 규칙 |

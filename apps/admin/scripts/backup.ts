@@ -1,5 +1,5 @@
 /**
- * DB 백업을 일반 SQL 파일(pg_dump 형식)로 만든다. 복원 방법은 docs/deployment.md의 "백업과 복원"에 있다.
+ * DB 백업을 일반 SQL 파일(pg_dump 형식)로 만든다. 복원 방법은 docs/DEPLOYMENT.md의 "백업과 복원"에 있다.
  *
  *   pnpm --filter @avocado/admin db:backup [파일]          # 기본: backups/avocado-<시각>.sql
  *

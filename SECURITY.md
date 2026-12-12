@@ -12,7 +12,7 @@ avocado-monorepo는 가상 데이터를 쓰는 포트폴리오 프로젝트입�
 ## 비밀값
 
 - 비밀값과 `.env*`의 실제 값은 커밋하지 않고 `NEXT_PUBLIC_*` 변수에도 넣지 않습니다(클라이언트 번들에 들어갑니다).
-- 이름만 적습니다. 백오피스 `DATABASE_URL`, `NEXTAUTH_SECRET`, `CRON_SECRET`, `BOOKING_API_TOKEN` / 런처 `KIOSK_API_TOKEN` / 공통 `SENTRY_AUTH_TOKEN`. 전체 목록과 설명은 [docs/deployment.md](docs/deployment.md)에 있습니다.
+- 이름만 적습니다. 백오피스 `DATABASE_URL`, `NEXTAUTH_SECRET`, `CRON_SECRET`, `BOOKING_API_TOKEN` / 런처 `KIOSK_API_TOKEN` / 공통 `SENTRY_AUTH_TOKEN`. 전체 목록과 설명은 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)에 있습니다.
 - `.env.development`의 개발용 값(`NEXTAUTH_SECRET`, 개발 키오스크 토큰 `kio_dev_<매장 id>`)과 공개된 개발 계정 비밀번호(`avocado1234`)를 운영·데모 설정에 쓰지 않습니다. 운영 DB는 `SEED_DEMO=1`로 계정을 만들지 않고 `create-admin`으로 첫 관리자만 만듭니다.
 - 공개 데모에 실제 DB나 유료 키를 넣지 않습니다. 데모는 전용 Neon 무료 DB와 데모 전용으로 새로 만든 값만 씁니다([docs/demo.md](docs/demo.md)).
 
@@ -35,7 +35,7 @@ avocado-monorepo는 가상 데이터를 쓰는 포트폴리오 프로젝트입�
 ## 개인정보와 보관
 
 - 손님 예약·현장 대기는 90일, 변경 이력은 2년, 로그인 실패·요청 제한 횟수는 하루 뒤 지웁니다(`/api/cron/retention`, `CRON_SECRET`).
-- 백업에는 손님 이름·휴대전화가 들어 있으므로 `backups/`는 git에서 제외하고 접근을 제한한 곳에 암호화해 보관합니다([docs/deployment.md](docs/deployment.md#백업과-복원)).
+- 백업에는 손님 이름·휴대전화가 들어 있으므로 `backups/`는 git에서 제외하고 접근을 제한한 곳에 암호화해 보관합니다([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#백업과-복원)).
 - Sentry는 쿠키·요청 헤더·본문·쿼리·사용자 정보·방문 기록을 보내지 않습니다(`packages/monitoring`).
 
 ## 의존성

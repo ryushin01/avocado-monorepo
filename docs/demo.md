@@ -27,7 +27,7 @@ Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 �
 
 ## 서버 모드 데모 (Vercel, 되돌릴 때)
 
-아래는 1.3.x까지 Vercel에서 돌던 서버 모드 데모입니다. 코드는 그대로 있고, Vercel로 되돌리면 다시 이렇게 동작합니다([docs/deployment.md](deployment.md#vercel로-되돌리는-방법)).
+아래는 1.3.x까지 Vercel에서 돌던 서버 모드 데모입니다. 코드는 그대로 있고, Vercel로 되돌리면 다시 이렇게 동작합니다([docs/DEPLOYMENT.md](DEPLOYMENT.md#vercel로-되돌리는-방법)).
 
 ### 키오스크와 백오피스를 함께 보기
 

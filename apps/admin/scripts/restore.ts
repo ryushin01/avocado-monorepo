@@ -1,5 +1,5 @@
 /**
- * 백업 SQL(pg_dump 형식)로 개발용 PGlite DB를 새로 만든다. 복원 시험에 쓴다(docs/deployment.md의 "백업과 복원").
+ * 백업 SQL(pg_dump 형식)로 개발용 PGlite DB를 새로 만든다. 복원 시험에 쓴다(docs/DEPLOYMENT.md의 "백업과 복원").
  *
  *   pnpm --filter @avocado/admin db:restore <백업 파일> [새 DB 폴더]   # 기본: .data/pglite-restored
  *   PGLITE_DATA_DIR=.data/pglite-restored pnpm --filter @avocado/admin dev   # 복원한 DB로 띄워 확인

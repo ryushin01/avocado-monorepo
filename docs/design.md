@@ -28,7 +28,7 @@ flowchart LR
   apps -.-> packages
 ```
 
-- **세 앱을 각각 배포하고, 백오피스의 화면과 백엔드는 나누지 않습니다.** 판단 근거는 [docs/deployment.md](deployment.md#배포-단위)에 있습니다.
+- **세 앱을 각각 배포하고, 백오피스의 화면과 백엔드는 나누지 않습니다.** 판단 근거는 [docs/DEPLOYMENT.md](DEPLOYMENT.md#배포-단위)에 있습니다.
 - **런처와 홍보 사이트는 DB에 직접 접근하지 않습니다.** 백오피스 주소와 토큰은 각 앱의 서버에만 두고, 손님 화면은 서버 액션을 거쳐 키오스크 API·온라인 예약 API를 부릅니다. 브라우저는 백오피스 주소를 모르고 CORS도 열지 않습니다.
 - **화면 코드는 Feature-Sliced Design으로 나눕니다.** `_app → _pages → widgets → features → entities → shared` 순서로만 가져오며, 어기면 `pnpm lint`(ESLint·Steiger)가 실패합니다. 한 화면에서만 쓰는 코드는 그 화면 슬라이스에 둡니다. 서버 코드는 FSD 밖 `src/server`, `src/db`에 둡니다.
 
@@ -61,7 +61,7 @@ flowchart LR
 
 ## 지금 범위에 넣지 않은 것
 
-- 실제 운영 배포: 세 앱이 Cloudflare Pages에 서버 없는 공개 데모로 떠 있지만([docs/demo.md](demo.md), 데이터는 방문자 브라우저에 두고 30분마다 초기화), 관리형 PostgreSQL·비밀 값·도메인을 갖춘 운영 배포는 하지 않았습니다. 확인할 것은 `docs/deployment.md`에 있습니다
+- 실제 운영 배포: 세 앱이 Cloudflare Pages에 서버 없는 공개 데모로 떠 있지만([docs/demo.md](demo.md), 데이터는 방문자 브라우저에 두고 30분마다 초기화), 관리형 PostgreSQL·비밀 값·도메인을 갖춘 운영 배포는 하지 않았습니다. 확인할 것은 `docs/DEPLOYMENT.md`에 있습니다
 - 예약: 문자 알림(대기 호출, 예약 확인), 온라인 예약의 변경·취소, 예약금
 - ESLint 10: eslint-config-next가 쓰는 React·import·접근성 플러그인이 아직 9까지만 지원해서 9에 머물러 있습니다
 

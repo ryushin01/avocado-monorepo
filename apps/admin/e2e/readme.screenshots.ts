@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { applyPalette, GIFEncoder, quantize } from "gifenc";
 
 import { LAUNCHER_URL, waitForMobileList, WEB_URL } from "./helpers";
@@ -23,6 +23,14 @@ const shoot = async (page: Page, name: string) => {
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${OUT}/${name}.jpg`, type: "jpeg", quality: 82 });
 };
+
+/** 두 요소의 화면 위 사각형이 겹치지 않는지 확인합니다(떠 있는 버튼·안내 창이 내용을 가리지 않게). */
+async function expectNoOverlap(cover: Locator, content: Locator) {
+  const [a, b] = await Promise.all([cover.boundingBox(), content.boundingBox()]);
+  if (!a || !b) throw new Error("겹침을 잴 요소가 화면에 없습니다.");
+  const overlaps = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  expect(overlaps, `${JSON.stringify(a)}가 ${JSON.stringify(b)}를 가립니다.`).toBe(false);
+}
 
 /** 텍스트가 있는 요소가 화면 위쪽(viewport 높이의 ratio)에 오도록 스크롤합니다. */
 async function scrollToText(page: Page, text: string, ratio = 0.1) {
@@ -58,6 +66,11 @@ test.describe("백오피스", () => {
     test("예약·재고·변경 이력", async ({ page }) => {
       await page.goto("/reservations?cafe=c_seomyeon");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // 오른쪽 아래 휠 버튼이 예약 표 마지막 줄의 더보기(…) 버튼을 가리지 않아야 합니다.
+      // 맨 위에서는 표 끝이 화면 아래에 걸쳐 버튼에 가리므로, 휠 버튼 몫으로 비워 둔 아래 여백까지 끝까지 내려 찍습니다.
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      const lastRow = page.getByRole("row").last();
+      await expectNoOverlap(page.getByRole("button", { name: /휠 메뉴 열기/ }), lastRow.getByRole("button").last());
       await shoot(page, "admin-reservations");
       await page.goto("/inventory?cafe=c_seomyeon");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

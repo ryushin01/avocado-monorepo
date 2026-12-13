@@ -273,6 +273,26 @@ test.describe("키오스크 흐름 GIF", () => {
 
     await page.getByRole("button", { name: `대기 ${number}번 호출` }).click();
     await expect(entry).toContainText("호출함");
+    // 호출 안내 창(위 가운데)이 "현장 대기 N팀" 제목을 가리지 않아야 합니다.
+    const toast = page.locator("[data-sonner-toast]").filter({ hasText: "호출함" });
+    await expect(toast).toBeVisible();
+    // 안내 창은 위에서 미끄러져 내려오므로, 자리가 두 번 연달아 같을 때까지 기다려 최종 위치를 잽니다.
+    let toastBottom = Number.NaN;
+    await expect
+      .poll(async () => {
+        const box = await toast.boundingBox();
+        const bottom = box ? box.y + box.height : Number.NaN;
+        const settled = bottom === toastBottom;
+        toastBottom = bottom;
+        return settled;
+      })
+      .toBe(true);
+    // 제목이 안내 창 바로 아래에 오도록 내려(올려) 호출된 대기 카드와 함께 보이게 합니다.
+    const waitHeading = page.getByRole("heading", { name: /^현장 대기 \d+팀$/ });
+    await waitHeading.evaluate((element, below) => {
+      window.scrollBy({ top: element.getBoundingClientRect().top - below, behavior: "instant" });
+    }, toastBottom + 12);
+    await expectNoOverlap(toast, waitHeading);
     await frame(page, "5. 직원: 차례가 되면 호출합니다", 2300);
 
     await kiosk.goto(`${LAUNCHER_URL}/waitlist`);

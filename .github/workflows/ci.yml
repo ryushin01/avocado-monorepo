@@ -21,7 +21,7 @@ env:
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-  # 경로 필터: 문서만 바뀐 PR은 무거운 작업을 건너뛴다(필수 검사 `check`는 그대로 통과로 남는다).
+  # 경로 필터: 문서만 바뀐 PR은 무거운 작업을 건너뛰고 서식 검사(format)만 돈다(필수 검사 `check`는 그대로 통과로 남는다).
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -71,6 +71,19 @@ jobs:
             packages/*/coverage/
           if-no-files-found: ignore
           retention-days: 7
+
+  # 문서만 바뀐 PR도 서식(Prettier)은 검사한다. 코드가 바뀌면 static 작업이 같은 검사를 돌므로 건너뛴다.
+  format:
+    needs: changes
+    if: needs.changes.outputs.code == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          turbo-key: static
+      - run: pnpm format:check
 
   # 세 앱 빌드와 번들 예산. 빌드 결과는 Turborepo 캐시로 저장해 E2E·Lighthouse·시각 회귀가 다시 쓴다.
   build:
@@ -177,10 +190,10 @@ jobs:
             apps/admin/e2e/__screenshots__/
           retention-days: 7
 
-  # main 보호 규칙의 필수 검사. 앞 작업이 모두 성공했거나(문서만 바뀌어) 건너뛰었으면 통과한다.
+  # main 보호 규칙의 필수 검사. 앞 작업이 모두 성공했거나(문서만 바뀌어) 건너뛰었으면 통과한다. 문서 서식이 어긋나면 format이 실패해 막는다.
   check:
     if: always()
-    needs: [changes, static, build, e2e, lighthouse, stories, visual]
+    needs: [changes, format, static, build, e2e, lighthouse, stories, visual]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -190,4 +203,5 @@ jobs:
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
           if echo "$RESULTS" | jq -e 'to_entries | any(.value.result == "failure" or .value.result == "cancelled")' > /dev/null; then exit 1; fi
-          if [ "$CODE" = "true" ] && echo "$RESULTS" | jq -e 'to_entries | any(.value.result == "skipped")' > /dev/null; then exit 1; fi
+          # format 작업은 문서만 바뀌었을 때만 돌므로, 코드가 바뀐 실행에서 건너뛴 것은 정상이다.
+          if [ "$CODE" = "true" ] && echo "$RESULTS" | jq -e 'to_entries | any(.key != "format" and .value.result == "skipped")' > /dev/null; then exit 1; fi

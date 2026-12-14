@@ -61,7 +61,9 @@ describe("resolveServerTree", () => {
     );
     render(<>{tree}</>);
     expect(screen.getByText("안녕하세요, 이스태프님")).toBeInTheDocument();
+    // 경고는 그릴 때(render) 나오므로 그린 뒤에 확인합니다.
     expect(errors).not.toHaveBeenCalled();
+    // 다른 테스트가 진짜 console.error를 쓰도록 되돌립니다.
     errors.mockRestore();
   });
 

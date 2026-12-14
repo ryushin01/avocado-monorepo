@@ -111,7 +111,7 @@ const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
 // SidebarProvider 안에서만 쓸 수 있는 훅
 function useSidebar() {
-  const context = React.useContext(SidebarContext);
+  const context = React.use(SidebarContext);
   if (!context) {
     throw new Error("useSidebar must be used within a SidebarProvider.");
   }
@@ -205,7 +205,7 @@ function SidebarProvider({
   );
 
   return (
-    <SidebarContext.Provider value={contextValue}>
+    <SidebarContext value={contextValue}>
       <div
         data-slot="sidebar-wrapper"
         // 끄는 동안에는 너비 전환 효과를 꺼서 손을 바로 따라오게 합니다.
@@ -223,7 +223,7 @@ function SidebarProvider({
       >
         {children}
       </div>
-    </SidebarContext.Provider>
+    </SidebarContext>
   );
 }
 

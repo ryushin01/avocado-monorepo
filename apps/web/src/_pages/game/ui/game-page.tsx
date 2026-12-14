@@ -25,7 +25,10 @@ import { Skeleton } from "@avocado/ui/components/skeleton";
 
 import { PageHeader } from "@/widgets/site-header";
 import { gameCoverTransition, GameImage } from "@/entities/game";
+import { siteUrl } from "@/shared/config";
 import { pageMetadata } from "@/shared/lib/page-metadata";
+
+import { gameStructuredData, jsonLdText } from "../model/structured-data";
 
 // 빌드할 때 모든 게임의 상세 화면을 미리 만듭니다.
 export function generateStaticParams() {
@@ -135,6 +138,11 @@ async function GameContent({ params }: Pick<PageProps<"/game/[bggId]">, "params"
   return (
     // article은 이 게임 한 가지를 다루는 독립된 내용 영역입니다.
     <article className={PANEL}>
+      {/* 검색 엔진용 구조화 데이터(게임 정보·이동 경로). 실행되는 스크립트가 아니라 데이터라 화면과 CSP에 영향이 없습니다. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdText(gameStructuredData(game, mainCategory, siteUrl())) }}
+      />
       {/* 홈 > 대표 유형 > 게임 이름 경로. 마지막은 현재 위치(aria-current)입니다. */}
       <Breadcrumb>
         <BreadcrumbList>

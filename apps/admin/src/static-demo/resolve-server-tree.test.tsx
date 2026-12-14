@@ -3,7 +3,7 @@ import { createHash as nodeCreateHash, createHmac as nodeCreateHmac } from "node
 import { render, screen } from "@testing-library/react";
 import { notFound, redirect } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "@avocado/ui/static-demo/node-crypto";
 import { isHookCallError, resolveServerTree } from "@avocado/ui/static-demo/resolve-server-tree";
@@ -47,6 +47,24 @@ describe("resolveServerTree", () => {
     expect(screen.getByText("안녕하세요, 김관리님")).toBeInTheDocument();
     expect(screen.getByText("안녕하세요, 이스태프님")).toBeInTheDocument();
     expect(screen.getByText("안녕하세요, 박대표님").parentElement).toHaveTextContent("안녕하세요, 박대표님 · 3");
+  });
+
+  it("자식이 여럿인 요소를 풀어도 React가 key 경고를 내지 않는다", async () => {
+    // React는 key 없는 배열 자식을 그릴 때 console.error로 경고합니다. 풀어낸 트리는 원래 JSX처럼 정적 자식이어야 합니다.
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    // (React는 같은 경고를 요소 종류마다 한 번만 내므로, 다른 테스트가 쓰지 않는 article로 확인합니다.)
+    const tree = await resolveServerTree(
+      <article>
+        <Greeting name={Promise.resolve("이스태프")} />
+        <Counter label="방문" />
+      </article>,
+    );
+    render(<>{tree}</>);
+    expect(screen.getByText("안녕하세요, 이스태프님")).toBeInTheDocument();
+    // 경고는 그릴 때(render) 나오므로 그린 뒤에 확인합니다.
+    expect(errors).not.toHaveBeenCalled();
+    // 다른 테스트가 진짜 console.error를 쓰도록 되돌립니다.
+    errors.mockRestore();
   });
 
   it("서버 코드가 던진 오류는 그대로 올린다", async () => {

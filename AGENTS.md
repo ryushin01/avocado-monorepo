@@ -37,7 +37,7 @@
 - 타입 검사는 TypeScript 7(`tsc7`), 도구는 TypeScript 6입니다. 각 패키지의 `typescript`는 `~6.0.3`으로 고정하고 7로 올리지 않습니다(lint가 실패). 편집기와 결과가 다르면 `pnpm typecheck`를 기준으로 삼습니다.
 - E2E(`apps/admin/e2e/`)는 세 앱을 프로덕션 빌드로 띄워 병렬로 돕니다. 데이터를 바꾸는 테스트는 서로 다른 매장을 씁니다(배정은 `docs/conventions.md`).
 - 오프라인 검사: `offline.spec.ts`가 localhost 밖 브라우저 요청을 모두 끊은 채 세 앱의 모든 라우트·주요 상태가 내용과 함께 뜨고 axe 위반 0건인지, `kiosk-offline.spec.ts`가 키오스크 오프라인 동작을, `deployed-offline.spec.ts`가 데모 설정 서버에서 공유 DB·백오피스 API·이미지 최적화가 끊긴 배포본을 봅니다. 3100번대 포트를 다른 프로젝트가 쓰면 `E2E_PORT_BASE=4700 pnpm e2e`. 외부 의존(데모 Neon DB, 키오스크 API, BoardGameGeek 표지, Google Fonts)을 새로 늘리면 대체 방식을 함께 둡니다(`docs/demo.md`의 오프라인 동작).
-- CI·배포·릴리스 상태는 명령 결과(`gh pr checks`, `gh run list`, Vercel 배포 READY, 주소 200)로 확인한 뒤에만 말합니다.
+- CI·배포·릴리스 상태는 명령 결과(`gh pr checks`, `gh run list -w deploy.yml`, Cloudflare Pages 배포 목록, 주소 200)로 확인한 뒤에만 말합니다.
 - 품질 예산: 홍보 사이트 JS 450 kB·CSS 70 kB(gzip, `apps/web/.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`apps/web/lighthouserc.json`). 백오피스 JS 716 kB·CSS 22 kB, 키오스크 JS 352 kB·CSS 21 kB(`apps/{admin,launcher}/.size-limit.json`, 1.2.5 측정값). 예산을 올리지 말고 줄일 곳을 먼저 찾습니다.
 - 백엔드 API 부하는 로컬 서버에서만 잽니다: `pnpm load:api http://localhost:<포트>`(운영·데모 주소 금지).
 - 테스트 원칙(Testing Library): 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. 단위는 Vitest(백오피스 컴포넌트는 Vitest + Testing Library), 화면 흐름은 Playwright E2E(프로덕션 빌드), 접근성은 axe(`@axe-core/playwright`, Storybook 스토리 `test:stories`)로 검사합니다. 파일 이름은 `*.test.ts`(백오피스 컴포넌트는 `*.test.tsx`)이고 Jest는 쓰지 않습니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
@@ -93,6 +93,11 @@
 - 답변·커밋·PR·문서는 한국어로 씁니다.
 - 허락을 묻지 않고 끝까지 진행한 뒤 결과를 한 번에 보고합니다(비용·새 비밀값·디자인 결정·되돌리기 어려운 일·다른 조직 저장소 공개 글은 진행 전에 보고하고 결정을 받음).
 - 사용자의 진행 중인 작업을 보호합니다. 로컬에 커밋하지 않은 변경이 있으면 `git worktree add`로 따로 작업하고 끝나면 지웁니다.
+- 기여자는 ryushin01만 남깁니다(커밋 작성자·`Co-Authored-By`·Actions·Dependabot 규칙은 6절).
+- 배포는 지금 Cloudflare Pages(정적 데모)입니다. 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다(병합하면 배포됨).
+- 공개 데모에 실제 DB 접속 정보·유료 API 키·로컬 `.env` 값을 넣지 않고, 데모 모드가 꺼지면 원래 동작이 그대로여야 합니다.
+- 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다. 문서만 바뀐 병합은 버전·릴리스를 생략합니다(2026-12-13 사용자 결정).
+- 코드 주석(2026-12-08 사용자 결정): 로직·화면 코드는 의미 있는 줄에만 한국어 주석을 달고 뻔한 줄은 생략합니다. 데이터·생성 파일은 맨 위 설명만 둡니다. 기존 주석은 그대로 두고 새로 쓰거나 고치는 코드에만 적용합니다.
 - 다른 세션에 보내는 공지는 ryushin01 그룹 세션에만 보냅니다.
 
 ## 10. 결정·WBS

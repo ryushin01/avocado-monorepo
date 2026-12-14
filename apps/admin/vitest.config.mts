@@ -17,6 +17,8 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     // 저장소 테스트는 테스트마다 새 PGlite에 마이그레이션을 적용해 CI처럼 느린 컴퓨터에서는 5초를 넘긴다.
     testTimeout: 30_000,
+    // 테스트 DB(PGlite)는 beforeEach에서 만듭니다. 기기가 바쁠 때 훅의 기본 제한(10초)에 걸리지 않게 본문과 같은 제한을 줍니다.
+    hookTimeout: 30_000,
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "lcov", "json-summary"],

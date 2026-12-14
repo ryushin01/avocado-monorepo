@@ -43,7 +43,11 @@ async function resolveProps(node: ReactElement<Record<string, unknown>>): Promis
         [name, hasElements(value) ? await resolveServerTree(value as ReactNode) : value] as const,
     ),
   );
-  return cloneElement(node, Object.fromEntries(entries));
+  const { children, ...rest } = Object.fromEntries(entries);
+  // 자식이 여럿이면 배열 prop이 아니라 가변 인자로 넘깁니다. 배열 prop으로 넘기면 React가 원래 JSX의 정적 자식을
+  // 동적 목록으로 보고 "key가 필요하다"는 경고를 냅니다(원래 key가 있던 목록의 key는 요소에 그대로 남습니다).
+  if (Array.isArray(children)) return cloneElement(node, rest, ...(children as ReactNode[]));
+  return cloneElement(node, children === undefined ? rest : { ...rest, children });
 }
 
 // 값 안에 React 요소가 있는지 봅니다(배열이면 원소 중 하나라도).

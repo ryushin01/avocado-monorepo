@@ -4,14 +4,25 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-14
+
+### 추가
+
+- 홍보 사이트 게임 상세에 구조화 데이터(JSON-LD): 게임 이름·영문 이름·디자이너·출시년도·장르·인원·권장 나이·플레이 시간을 schema.org `Game`으로, 화면의 이동 경로(홈 > 대표 유형 > 게임)를 `BreadcrumbList`로 냄. 화면은 그대로이고 정적 데모에도 같은 HTML로 들어감(`apps/web/src/_pages/game/model/structured-data.ts`)
+
 ### 변경
 
 - 소스 주석을 한국어 "~합니다" 어체로 통일: 파일·함수 머리 설명, 이유가 있는 곳의 설명, 로직·화면 코드의 의미 있는 줄 설명을 달고 JSDoc은 `//` 한 형식으로 맞춤(시드·데이터 파일은 맨 위 설명만)
 - 같은 작업(#122)에 섞인 리팩터링(화면 동작은 그대로): 백오피스 목록 화면(감사 기록·게임·재고·플레이 기록)의 다음 쪽 불러오기를 `shared/lib/list.ts`의 `loadPage`로 공통화(테스트 `list.test.ts`), 무한 목록 세 곳의 `useCallback` 제거, 무한 목록·키오스크 기기 대화상자·런처 키패드에 `useEffectEvent`, 비밀번호 바꾸기 폼·런처 대기 등록에 `useActionState`, 게임·플레이 기록·예약 화면과 데모 DB 연결부의 서로 기다릴 필요 없는 조회를 `Promise.all`로 병렬화
 - CI: 문서만 바뀐 PR도 서식 검사(`pnpm format:check`)는 돌게 `format` 작업을 더함(필수 검사 `check`는 문서만 바뀌어도 그대로 성공으로 끝남)
 
+- 공용 UI의 캐러셀·차트·사이드바 컨텍스트를 React 19 방식으로 바꿈(`<Context.Provider>` → `<Context value>`, `useContext` → `use`). 동작은 그대로
+- 문서: AGENTS.md의 배포 확인 표현을 Cloudflare Pages 기준으로 고치고 공통 규칙 요약(기여자·배포·데모·코드 주석·문서 병합의 릴리스 생략)을 보강
+
 ### 수정
 
+- 정적 데모가 서버 트리를 풀 때(`@avocado/ui/static-demo/resolve-server-tree`) 자식이 둘 이상인 요소를 배열 prop으로 다시 만들어 React가 "Each child in a list should have a unique key" 경고를 내던 것을 고침. 자식을 가변 인자로 넘겨 원래 JSX처럼 정적 자식으로 다룸(경고가 없는지 보는 테스트 추가)
+- 백오피스 단위 테스트의 훅 시간 제한을 본문과 같은 30초로 맞춤. 테스트 DB(PGlite)를 `beforeEach`에서 만드는데 훅만 기본 10초라, 기기가 바쁠 때 `demo-proxy.test.ts`가 "Hook timed out in 10000ms"로 실패함
 - 백오피스 무한 목록(`shared/ui/infinite-list.tsx`)의 주석 두 줄이 설명하는 줄의 아래에 붙어 있던 것을 위로 옮김
 - README 촬영(`apps/admin/e2e/readme.screenshots.ts`): 1440×900 예약 화면에서 오른쪽 아래 휠 버튼이 표 마지막 줄 더보기(…) 버튼을 가리던 장면을 끝까지 내려 찍게 하고, 키오스크 흐름 GIF 5번째 장면에서 "호출함" 안내 창이 "현장 대기 N팀" 제목을 가리던 것을 제목을 안내 창 아래로 옮겨 찍게 함. 두 장면에 겹침 검사를 더하고 `admin-reservations.jpg`·`kiosk-flow.gif`를 다시 찍음
 
@@ -338,7 +349,8 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.4...v1.5.0
 [1.4.4]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.1...v1.4.2

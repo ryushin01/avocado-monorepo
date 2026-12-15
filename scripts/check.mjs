@@ -45,8 +45,13 @@ const PHASES = {
     for (const app of ["@avocado/web", "@avocado/admin", "@avocado/launcher"]) run("pnpm", ["--filter", app, "size"]);
   },
   lhci() {
-    // 로컬에서는 공개 임시 저장소로 올리지 않는다.
-    run("pnpm", ["--filter", "@avocado/web", "lhci", ...(ci ? [] : ["--upload.target=filesystem"])]);
+    // 로컬에서는 공개 임시 저장소로 올리지 않는다. outputDir를 주지 않으면 apps/web 바로 아래에 보고서가 흩어지므로 .lighthouseci(git 제외)에 둔다.
+    run("pnpm", [
+      "--filter",
+      "@avocado/web",
+      "lhci",
+      ...(ci ? [] : ["--upload.target=filesystem", "--upload.outputDir=.lighthouseci"]),
+    ]);
   },
   e2e() {
     run("pnpm", ["--filter", "@avocado/admin", "exec", "playwright", "test", "--project=chromium", ...rest]);

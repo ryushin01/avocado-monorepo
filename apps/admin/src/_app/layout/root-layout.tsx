@@ -7,8 +7,18 @@ import { Toaster } from "@avocado/ui/components/sonner";
 // 글꼴은 패키지(Fontsource, OFL)에 든 파일을 함께 배포해 빌드·실행 모두 외부 글꼴 서버 없이 동작합니다.
 // 영문·숫자 본문·제목은 DM Sans, 한글은 Gothic A1 서브셋(styles/globals.css), 라벨·경로 칩은 IBM Plex Mono(글꼴 이름은 globals.css의 --font-*)입니다.
 import "@fontsource-variable/dm-sans/wght.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
+// IBM Plex Mono는 굵기별 묶음(400.css) 대신 부분집합을 직접 불러온다. 5.3.2부터 묶음에 상자 그리기 문자(symbols2)가 붙어
+// CSS 예산(22.2 kB)을 넘기므로, 쓰지 않는 symbols2만 빼고 이전과 같은 부분집합·순서를 유지한다.
+import "@fontsource/ibm-plex-mono/cyrillic-ext-400.css";
+import "@fontsource/ibm-plex-mono/cyrillic-400.css";
+import "@fontsource/ibm-plex-mono/vietnamese-400.css";
+import "@fontsource/ibm-plex-mono/latin-ext-400.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/cyrillic-ext-500.css";
+import "@fontsource/ibm-plex-mono/cyrillic-500.css";
+import "@fontsource/ibm-plex-mono/vietnamese-500.css";
+import "@fontsource/ibm-plex-mono/latin-ext-500.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../styles/globals.css";
 
 // 화면 제목(<title>)의 기본값. 화면마다 자기 제목으로 덮어씁니다.

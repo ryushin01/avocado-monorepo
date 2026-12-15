@@ -1,6 +1,6 @@
 {
   "name": "@avocado/ui",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -23,7 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.79.0",
+    "lucide-react": "^1.90.0",
     "react-is": "19.3.1",
     "recharts": "^3.11.1",
     "sonner": "^2.0.8",
@@ -37,21 +37,21 @@
   },
   "devDependencies": {
     "@avocado/config": "workspace:*",
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.1",
-    "@storybook/addon-a11y": "10.6.8",
-    "@storybook/addon-docs": "10.6.8",
-    "@storybook/nextjs-vite": "10.6.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/nextjs-vite": "11.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "next": "16.4.6",
-    "shadcn": "^4.23.0",
-    "storybook": "10.6.8",
+    "eslint-config-next": "16.5.1",
+    "next": "16.5.1",
+    "shadcn": "^4.24.1",
+    "storybook": "11.0.5",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.2"
   }
 }

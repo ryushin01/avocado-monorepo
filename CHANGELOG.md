@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-15
+
+### 변경
+
+- 의존성: Dependabot 마이너·패치 묶음 29건(#131)을 ryushin01 커밋으로 다시 만들어 넣음. next·eslint-config-next 16.5.1, @sentry/nextjs 11.26.0 이상, @playwright/test 1.66.0, vite 8.4.2, vitest 5.1.2, @electric-sql/pglite 0.6.3, posthog-js 1.458.8, shadcn 4.24.1 등
+- Storybook 10.6.8 → 11.0.5: storybook, @storybook/nextjs-vite, @storybook/addon-a11y, @storybook/addon-docs를 함께 올림(#118~#121. 봇 PR은 한 패키지씩 올려 판이 섞여 실패). 공식 마이그레이션 안내 기준 바꿀 설정 없음
+- CI: 시각 회귀 이미지를 Playwright 1.66.0으로 맞춤
+
+### 수정
+
+- 백오피스 CSS 예산: @fontsource/ibm-plex-mono 5.3.2가 굵기별 묶음에 상자 그리기 문자(symbols2) 부분집합을 더해 22.22 kB로 예산 22.2 kB를 넘던 것을 이전과 같은 부분집합만 직접 불러와 21.97 kB로 줄임(#131 실패 원인)
+- 단위 테스트: 잠금 파일에 남은 @types/node 24.19.2 때문에 next가 두 갈래로 깔려 `useAutoRefresh` 테스트의 `next/navigation` 대체가 듣지 않던 것을 #131과 같은 판으로 모아 고침. jsdom은 #131과 같은 31.2.0으로 맞춤(31.3.0은 Vitest 5.1.2와 Blob 처리가 맞지 않음)
+
 ## [1.5.0] - 2026-12-14
 
 ### 추가

@@ -14,6 +14,7 @@ avocado-monorepo는 가상 데이터를 쓰는 포트폴리오 프로젝트입�
 - 비밀값과 `.env*`의 실제 값은 커밋하지 않고 `NEXT_PUBLIC_*` 변수에도 넣지 않습니다(클라이언트 번들에 들어갑니다).
 - 이름만 적습니다. 백오피스 `DATABASE_URL`, `NEXTAUTH_SECRET`, `CRON_SECRET`, `BOOKING_API_TOKEN` / 런처 `KIOSK_API_TOKEN` / 공통 `SENTRY_AUTH_TOKEN`. 전체 목록과 설명은 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)에 있습니다.
 - `.env.development`의 개발용 값(`NEXTAUTH_SECRET`, 개발 키오스크 토큰 `kio_dev_<매장 id>`)과 공개된 개발 계정 비밀번호(`avocado1234`)를 운영·데모 설정에 쓰지 않습니다. 운영 DB는 `SEED_DEMO=1`로 계정을 만들지 않고 `create-admin`으로 첫 관리자만 만듭니다.
+- `apps/admin/.env.development`는 `.gitignore`의 예외(`!.env.development`)로 일부러 커밋합니다. `next dev`가 설정 없이 바로 뜨도록 `NEXTAUTH_URL`과 개발용 자리값 `NEXTAUTH_SECRET`만 두며, 운영 값과 다르고 비밀이 아닙니다. 운영에 필요한 칸은 값 없는 `.env.example`이 기준이고, 실제 값은 배포 환경에만 넣습니다.
 - 공개 데모에 실제 DB나 유료 키를 넣지 않습니다. 데모는 전용 Neon 무료 DB와 데모 전용으로 새로 만든 값만 씁니다([docs/demo.md](docs/demo.md)).
 
 ## 인증·권한

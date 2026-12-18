@@ -43,6 +43,7 @@ test.use({
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async () => {
+  // 스토리 빌드 결과(storybook-static)가 없는 환경에서는 비교할 화면이 없어 건너뛴다(CI는 먼저 빌드함).
   test.skip(stories.length === 0, "storybook-static이 없습니다. pnpm build-storybook을 먼저 실행하세요.");
   server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)).replace(

@@ -195,6 +195,7 @@ test("키오스크 결과 화면은 30초 동안 만지지 않으면 경고하�
 });
 
 test("다른 날짜의 예약을 보고 있어도 오늘 손님의 키오스크 도착을 알린다", async ({ page, browser }) => {
+  // 오늘 남은 시각에만 예약할 수 있어서, 밤 11시(KST) 이후에는 건너뛴다.
   test.skip(kstHour() >= 23, "오늘 남은 예약 시각이 없음");
   const name = `도착${Date.now() % 100000}`;
   const { phone, last4 } = uniquePhone();

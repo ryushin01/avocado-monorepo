@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
+import { withoutKnownA11yIssues } from "@avocado/config/a11y-known-issues";
 import { expect, test } from "@playwright/test";
 
+import { describeViolation } from "./checks";
 import { LAUNCHER_URL, uniquePhone } from "./helpers";
 
 // 키오스크 태블릿의 인터넷이 끊긴 경우. 런처는 프로덕션 빌드라 서비스 워커(public/sw.js)가 등록된다.
@@ -26,12 +28,14 @@ test("키오스크: 인터넷이 끊기면 알리고, 새로 열어도 안내 �
   // 끊긴 채 새로 열면(자동 복귀·재시작) 브라우저 오류 화면 대신 안내 화면을 보여 준다.
   await kiosk.reload();
   await expect(kiosk.getByRole("heading", { name: "인터넷 연결이 끊겼습니다" })).toBeVisible();
-  const { violations } = await new AxeBuilder({ page: kiosk })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-    // 키오스크 개편 화면만 색 대비를 보지 않는다(사용자 지시로 글자 대비 무시). 다른 규칙은 그대로 검사한다.
-    .disableRules(["color-contrast"])
-    .analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
+  const violations = withoutKnownA11yIssues(
+    (
+      await new AxeBuilder({ page: kiosk })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze()
+    ).violations,
+  );
+  expect(violations.map(describeViolation)).toEqual([]);
 
   // '다시 연결해 보기'는 아직 끊겨 있으면 그렇다고 알린다.
   await kiosk.getByRole("button", { name: "다시 연결해 보기" }).click();

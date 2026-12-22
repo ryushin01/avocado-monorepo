@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { withoutKnownA11yIssues } from "@avocado/config/a11y-known-issues";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 
@@ -77,11 +78,10 @@ try {
     );
     // portal(body 아래)로 그리는 팝업도 보도록 문서 전체를 검사한다. 부품 하나만 놓인 화면이라
     // 페이지 단위 규칙(랜드마크, h1, 본문 바로가기)은 끈다(앱 화면은 E2E의 axe가 본다).
-    // 백오피스·키오스크 스토리는 개편 화면이라 사용자 지시로 글자 대비(color-contrast)를 검사하지 않는다. 다른 규칙은 그대로 본다.
+    // 글자 대비는 모든 스토리에서 보고, 사용자 결정으로 예외로 둔 색 조합(KNOWN_A11Y_ISSUES)만 아래에서 뺀다.
     const skipped = ["region", "landmark-one-main", "page-has-heading-one", "bypass"];
-    if (story.title.startsWith("백오피스/") || story.title.startsWith("키오스크/")) skipped.push("color-contrast");
     // a11y 애드온이 같은 창에서 돌리는 axe와 겹치면 끝날 때까지 기다렸다 다시 검사한다(analyze-when-idle.mjs).
-    const { violations } = await analyzeWhenIdle(() =>
+    const { violations: found } = await analyzeWhenIdle(() =>
       new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         .disableRules(skipped)
@@ -89,10 +89,11 @@ try {
         .exclude("[data-base-ui-focus-guard]")
         .analyze(),
     );
+    const violations = withoutKnownA11yIssues(found);
     for (const v of violations) {
       for (const node of v.nodes)
         failures.push(
-          `${story.title} › ${story.name}: ${v.id} ${node.target.join(" ")} — ${node.failureSummary?.replace(/\s+/g, " ")}`,
+          `${story.title} › ${story.name}: ${v.id} ${node.target.join(" ")} ${colors(node)}— ${node.failureSummary?.replace(/\s+/g, " ")}`,
         );
     }
   }
@@ -104,3 +105,9 @@ try {
 console.log(`스토리 ${stories.length}개 검사, 위반 ${failures.length}건`);
 for (const failure of failures) console.error(failure);
 process.exit(failures.length > 0 ? 1 : 0);
+
+/** 대비 위반이면 axe가 계산한 글자색·바탕색을 보여 준다(예외 목록에 더할지 판단할 때 씀). */
+function colors(node) {
+  const data = node.any?.[0]?.data;
+  return data && typeof data === "object" && "fgColor" in data ? `[${data.fgColor} / ${data.bgColor}] ` : "";
+}

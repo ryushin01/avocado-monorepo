@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-23
+
+### 변경
+
+- 접근성 검사: 백오피스·키오스크 화면에서 끄던 글자 대비(`color-contrast`) 규칙을 다시 켜고, 사용자 결정(2026-12-23)으로 둔 공식 예외만 `packages/config/a11y-known-issues.mjs`(`KNOWN_A11Y_ISSUES`)에 색 조합으로 적어 뺌. 예외는 키오스크 회색 글자 `#6b6b6c`/`#161616`(약 3.4:1, 레퍼런스 색) 하나이고, 다른 색의 대비 위반은 E2E·Storybook 검사에서 그대로 실패함. 실패 메시지에 axe가 계산한 글자색·바탕색·대비를 함께 보임
+- E2E의 axe 검사는 진행 중인 애니메이션이 끝난 모습을 검사함(메뉴·화면이 투명도 전환으로 나타나는 도중의 옅은 중간 색을 대비 위반으로 재지 않게)
+
+### 수정
+
+- 백오피스 알림(토스트, sonner `richColors`)의 글자 대비: 성공 `#008a2e`(4.25:1)·오류·경고·안내 글자가 옅은 바탕에서 4.5:1에 못 미쳐, 바탕·테두리는 그대로 두고 글자만 같은 계열의 진한 색(성공 `#006b2b`, 오류 `#b00000`, 경고 `#8a4a00`, 안내 `#005bb5`, 모두 6:1 이상)으로 바꿈. 대비 검사를 켜자 `offline.spec.ts`의 예약 등록 알림에서 드러남
+
 ## [1.6.1] - 2026-12-23
 
 ### 변경
@@ -387,7 +398,8 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.0...v1.5.1

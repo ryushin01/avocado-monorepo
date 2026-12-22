@@ -42,5 +42,5 @@
 ## 접근성 기준(WCAG 2.2·KWCAG 2.2)
 
 - 네이티브 요소 먼저, 모든 기능 키보드 가능, `:focus-visible` 외곽선 유지(백오피스는 모든 조작 요소에 3px 잉크 외곽선), 조작 크기 24px 이상(권장 44), 입력칸 레이블과 오류 연결(`@avocado/ui/lib/field-a11y`), 바뀌는 안내는 `role="status"`, 페이지별 `<title>`과 본문 바로가기(`skip-link`).
-- 글자 대비: 홍보 사이트와 공통 부품은 4.5:1을 지킵니다. 백오피스·키오스크는 레퍼런스 색을 그대로 쓰기로 한 사용자 결정에 따라 회색 글자 일부가 4.5:1에 못 미치며(키오스크 `#6b6b6c`는 약 3.4:1), 이 두 앱의 axe 검사에서만 `color-contrast` 규칙을 끕니다(CHANGELOG 키오스크·백오피스 디자인 개편 절).
+- 글자 대비: 모든 화면을 4.5:1로 검사합니다. **공식 예외(2026-12-23 유신 결정)**: 키오스크 개편 화면의 회색 글자 `#6b6b6c`(바탕 `#161616`, 약 3.4:1)는 레퍼런스 색 그대로 둡니다. 이 색 조합만 `packages/config/a11y-known-issues.mjs`의 `KNOWN_A11Y_ISSUES`에 적어 E2E(`apps/admin/e2e/checks.ts`, 키오스크 spec)와 Storybook 검사(`packages/ui/scripts/check-stories-a11y.mjs`)가 빼고, `color-contrast` 규칙 자체와 다른 색의 대비 위반은 그대로 실패합니다. 점검 때 이 항목은 고치지도 묻지도 않습니다. 새 예외는 사용자 결정이 있을 때만 더합니다.
 - 자동 검사: `eslint-plugin-jsx-a11y`(recommended 전부), Playwright E2E의 axe, Storybook 스토리 axe.

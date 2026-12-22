@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
+import { withoutKnownA11yIssues } from "@avocado/config/a11y-known-issues";
 import { expect, type Page, test } from "@playwright/test";
 
+import { describeViolation } from "./checks";
 import { kstDate, kstHour, LAUNCHER_URL, uniquePhone } from "./helpers";
 
 // 런처는 둔산점 키오스크로 떠 있다(playwright.config.ts). 키오스크 화면은 로그인이 필요 없다.
@@ -103,12 +105,14 @@ test("키오스크의 없는 주소는 안내 화면에서 처음 화면으로 �
   const response = await page.goto(`${LAUNCHER_URL}/없는-화면`);
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1, name: "화면을 찾을 수 없습니다" })).toBeVisible();
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-    // 키오스크 개편 화면만 색 대비를 보지 않는다(사용자 지시). 다른 규칙은 그대로 검사한다.
-    .disableRules(["color-contrast"])
-    .analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
+  const violations = withoutKnownA11yIssues(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze()
+    ).violations,
+  );
+  expect(violations.map(describeViolation)).toEqual([]);
   await page.getByRole("link", { name: "처음 화면으로" }).click();
   await expect(page).toHaveURL(`${LAUNCHER_URL}/`);
 });
@@ -262,12 +266,14 @@ test("키오스크 게임 둘러보기: 당기면 서버 데이터를 다시 받
   await expect(kiosk).toHaveURL(/players=8/);
   await expect(kiosk.getByTestId("kiosk-game")).toHaveCount(count);
 
-  const { violations } = await new AxeBuilder({ page: kiosk })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-    // 키오스크 개편 화면만 색 대비를 보지 않는다(사용자 지시). 다른 규칙은 그대로 검사한다.
-    .disableRules(["color-contrast"])
-    .analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
+  const violations = withoutKnownA11yIssues(
+    (
+      await new AxeBuilder({ page: kiosk })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze()
+    ).violations,
+  );
+  expect(violations.map(describeViolation)).toEqual([]);
   await context.close();
 });
 

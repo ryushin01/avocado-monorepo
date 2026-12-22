@@ -94,7 +94,7 @@ test.describe("테이블 (관리자)", () => {
     const dialog = page.getByRole("dialog", { name: `테이블 · ${CAFE.name}` });
     await expect(dialog.getByTestId("cafe-table").first()).toBeVisible();
     // 알림(토스트)이 떠 있지 않은 안정된 상태에서 검사한다.
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await dialog.getByLabel("새 테이블 이름").fill(label);
     await dialog.getByLabel("좌석").fill("8");

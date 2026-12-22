@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { withoutKnownA11yIssues } from "@avocado/config/a11y-known-issues";
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 
 /**
@@ -22,16 +23,13 @@ export async function blockExternal(context: BrowserContext) {
 
 /**
  * axe로 WCAG 2.2 A·AA와 권장 규칙을 검사한다. 실패하면 규칙 id와 걸린 요소를 보여 준다.
- * `ignoreContrast`: 백오피스·키오스크 개편 화면은 사용자 지시로 글자 대비(color-contrast)를 검사하지 않는다. 다른 규칙은 그대로 본다.
+ * 글자 대비(color-contrast)는 모든 화면에서 검사하고, 사용자 결정으로 예외로 둔 색 조합(KNOWN_A11Y_ISSUES,
+ * `@avocado/config/a11y-known-issues`)만 뺀다. 그 밖의 대비 위반은 그대로 실패한다.
  * `include`·`disableRules`: 화면 일부(열린 팝업 등)만 볼 때 쓴다. 뺀 규칙은 부르는 쪽에 이유를 적는다.
  */
 export async function expectNoViolations(
   page: Page,
-  {
-    ignoreContrast = false,
-    include,
-    disableRules = [],
-  }: { ignoreContrast?: boolean; include?: string; disableRules?: string[] } = {},
+  { include, disableRules = [] }: { include?: string; disableRules?: string[] } = {},
 ) {
   const axe = new AxeBuilder({ page }).withTags([
     "wcag2a",
@@ -42,10 +40,40 @@ export async function expectNoViolations(
     "best-practice",
   ]);
   if (include) axe.include(include);
-  const disabled = ignoreContrast ? ["color-contrast", ...disableRules] : disableRules;
-  if (disabled.length > 0) axe.disableRules(disabled);
-  const { violations } = await axe.analyze();
-  expect(
-    violations.map((v) => ({ rule: v.id, impact: v.impact, targets: v.nodes.map((n) => n.html.slice(0, 160)) })),
-  ).toEqual([]);
+  // 메뉴·화면이 투명도 전환으로 나타나는 도중에 재면 글자가 옅은 중간 색으로 계산된다. 대비 검사를 켜 두었으므로
+  // 진행 중인 애니메이션이 끝나기를(최대 3초) 기다린 모습을 검사한다(무한 반복 애니메이션은 기다리지 않음).
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+          .map((animation) => animation.finished.catch(() => undefined)),
+      ),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]),
+  );
+  if (disableRules.length > 0) axe.disableRules(disableRules);
+  const violations = withoutKnownA11yIssues((await axe.analyze()).violations);
+  expect(violations.map(describeViolation)).toEqual([]);
+}
+
+/** 실패 메시지: 규칙·심각도와 걸린 요소. 대비 위반은 axe가 계산한 글자색·바탕색·대비도 함께 보여 준다. */
+export function describeViolation(v: {
+  id: string;
+  impact?: string | null;
+  nodes: { html: string; any?: { data?: unknown }[] }[];
+}) {
+  return {
+    rule: v.id,
+    impact: v.impact,
+    targets: v.nodes.map((n) => {
+      const data = n.any?.[0]?.data;
+      const colors =
+        typeof data === "object" && data !== null && "fgColor" in data && "bgColor" in data
+          ? ` [${String(data.fgColor)} / ${String(data.bgColor)}${"contrastRatio" in data ? ` ${String(data.contrastRatio)}:1` : ""}]`
+          : "";
+      return n.html.slice(0, 160) + colors;
+    }),
+  };
 }

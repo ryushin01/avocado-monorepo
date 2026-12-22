@@ -139,26 +139,36 @@ packages/
 ├─ domain/       카탈로그 데이터·썸네일, 공통 타입, avocado 변환 스크립트
 ├─ logger/       서버 오류 로그
 ├─ monitoring/   Sentry 설정(개인정보 제외 규칙, 지연 로딩)
-└─ config/       tsconfig, ESLint
+└─ config/       tsconfig, ESLint, 정적 데모 빌드 도구
 docs/
-├─ design.md       설계와 한계
-├─ DEVELOPMENT.md  개발 가이드
-├─ conventions.md  모든 앱 공통 작성 규칙
-├─ DEPLOYMENT.md   배포한다면 확인할 것
-└─ images/         README 화면 캡처
+├─ ARCHITECTURE.md      저장소 구성과 앱 사이 경계
+├─ DESIGN_SYSTEM.md     토큰·글꼴·컴포넌트·접근성 기준
+├─ design.md            설계 판단과 한계
+├─ DEVELOPMENT.md       개발 가이드
+├─ conventions.md       모든 앱 공통 작성 규칙
+├─ sequence-diagrams.md 주요 흐름 시퀀스 다이어그램
+├─ demo.md              공개 데모 둘러보는 법
+├─ DEPLOYMENT.md        배포(공개 데모와 서버 운영)
+├─ RUNBOOK.md           운영·되돌리기
+├─ qa-checklist.md      실기기 QA
+├─ adr/ · wbs/ · DECISIONS.md  결정 기록·작업 분해
+└─ images/              README 화면 캡처
 ```
 
 ## 문서
 
 | 문서                                                               | 내용                                                                  |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| [아키텍처](docs/ARCHITECTURE.md)                                   | 세 앱·패키지 구성, 앱 사이 경계, 실행 모드, 품질 게이트               |
+| [디자인 시스템](docs/DESIGN_SYSTEM.md)                             | 앱별 토큰·글꼴, 공통 컴포넌트, Storybook, 움직임, 접근성 기준         |
 | [개발 가이드](docs/DEVELOPMENT.md)                                 | pnpm, 런처 설정, 스크립트 전체, 데이터 가져오기                       |
 | [코드 규칙](docs/conventions.md)                                   | FSD, UI, 폼, 테스트 규칙과 알려진 함정                                |
-| [설계와 한계](docs/design.md)                                      | 아키텍처, 설계 판단, 알려진 한계, 범위 밖의 일                        |
+| [설계와 한계](docs/design.md)                                      | 설계 판단, 알려진 한계, 범위 밖의 일                                  |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md)                     | 키오스크 예약 확인·도착 알림, 현장 대기 등록, 대여와 반납             |
 | [백오피스](apps/admin/README.md)                                   | 기능, 개발용 계정                                                     |
 | [백오피스 구조](apps/admin/docs/architecture.md)                   | 도메인 모델, 권한, 키오스크·온라인 예약 API, 테이블 배정, 렌더링 규칙 |
 | [런처](apps/launcher/README.md), [홍보 사이트](apps/web/README.md) | 앱별 안내                                                             |
+| [공개 데모](docs/demo.md)                                          | 둘러보는 법, 정적 데모 구조, 오프라인 동작                            |
 | [배포](docs/DEPLOYMENT.md)                                         | 환경 변수, 첫 관리자 만들기, 마이그레이션, 보안                       |
 | [운영 런북](docs/RUNBOOK.md)                                       | 확인할 곳, 되돌리기, 데모 DB·이미지 한도 같은 문제별 조치             |
 | [보안 정책](SECURITY.md)                                           | 제보 방법, 비밀값, 인증·헤더, 개인정보 보관                           |

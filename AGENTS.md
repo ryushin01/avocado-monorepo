@@ -1,6 +1,6 @@
 # avocado-monorepo — 에이전트 작업 안내
 
-`next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/conventions.md`, `docs/DEVELOPMENT.md`, `docs/demo.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
+`next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/conventions.md`, `docs/DEVELOPMENT.md`, `docs/demo.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/sequence-diagrams.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -38,7 +38,7 @@
 - E2E(`apps/admin/e2e/`)는 세 앱을 프로덕션 빌드로 띄워 병렬로 돕니다. 데이터를 바꾸는 테스트는 서로 다른 매장을 씁니다(배정은 `docs/conventions.md`).
 - 오프라인 검사: `offline.spec.ts`가 localhost 밖 브라우저 요청을 모두 끊은 채 세 앱의 모든 라우트·주요 상태가 내용과 함께 뜨고 axe 위반 0건인지, `kiosk-offline.spec.ts`가 키오스크 오프라인 동작을, `deployed-offline.spec.ts`가 데모 설정 서버에서 공유 DB·백오피스 API·이미지 최적화가 끊긴 배포본을 봅니다. 3100번대 포트를 다른 프로젝트가 쓰면 `E2E_PORT_BASE=4700 pnpm e2e`. 외부 의존(데모 Neon DB, 키오스크 API, BoardGameGeek 표지, Google Fonts)을 새로 늘리면 대체 방식을 함께 둡니다(`docs/demo.md`의 오프라인 동작).
 - CI·배포·릴리스 상태는 명령 결과(`gh pr checks`, `gh run list -w deploy.yml`, Cloudflare Pages 배포 목록, 주소 200)로 확인한 뒤에만 말합니다.
-- 품질 예산: 홍보 사이트 JS 450 kB·CSS 70 kB(gzip, `apps/web/.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`apps/web/lighthouserc.json`). 백오피스 JS 716 kB·CSS 22 kB, 키오스크 JS 352 kB·CSS 21 kB(`apps/{admin,launcher}/.size-limit.json`, 1.2.5 측정값). 예산을 올리지 말고 줄일 곳을 먼저 찾습니다.
+- 품질 예산: 홍보 사이트 JS 450 kB·CSS 70 kB(gzip, `apps/web/.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`apps/web/lighthouserc.json`). 백오피스 JS 716 kB·CSS 22.2 kB, 키오스크 JS 352 kB·CSS 21 kB(`apps/{admin,launcher}/.size-limit.json`, 1.2.5 측정값). 예산을 올리지 말고 줄일 곳을 먼저 찾습니다.
 - 백엔드 API 부하는 로컬 서버에서만 잽니다: `pnpm load:api http://localhost:<포트>`(운영·데모 주소 금지).
 - 테스트 원칙(Testing Library): 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. 단위는 Vitest(백오피스 컴포넌트는 Vitest + Testing Library), 화면 흐름은 Playwright E2E(프로덕션 빌드), 접근성은 axe(`@axe-core/playwright`, Storybook 스토리 `test:stories`)로 검사합니다. 파일 이름은 `*.test.ts`(백오피스 컴포넌트는 `*.test.tsx`)이고 Jest는 쓰지 않습니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
 

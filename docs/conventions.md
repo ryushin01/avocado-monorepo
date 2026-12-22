@@ -57,7 +57,7 @@
   - 다른 요소로 렌더링할 때는 `asChild` 대신 `render` prop을 씁니다. 예: `<DialogTrigger render={<Button />}>`
   - **링크를 버튼처럼 보이게 할 때**는 `<Link className={buttonVariants()}>`를 씁니다.
     - `<Button nativeButton={false} render={<Link/>}>`로 만들면 링크에 `role="button"`이 붙어 화면 낭독기가 버튼으로 읽습니다.
-    - 같은 이유로 `ui/pagination.tsx`의 `PaginationLink`도 Next.js `Link` + `buttonVariants`로 고쳐 두었습니다.
+    - 같은 이유로 `packages/ui/src/components/pagination.tsx`의 `PaginationLink`도 Next.js `Link` + `buttonVariants`로 고쳐 두었습니다.
   - **메뉴의 라디오 항목**(`DropdownMenuRadioItem`)은 기본으로 클릭해도 메뉴가 닫히지 않으므로 `closeOnClick`을 줍니다.
   - **하위 메뉴(`DropdownMenuSub`)는 쓰지 않습니다.**
     - 마우스를 올리면 열렸다가 클릭하면 다시 닫히고, 모바일에서는 펼칠 공간이 부족합니다.

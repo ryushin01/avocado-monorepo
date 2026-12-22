@@ -21,3 +21,6 @@ overrides:
   "cross-spawn@<7.1.0": ^7.1.0
   # Storybook 등이 끌어오는 ws 8.x의 pong 응답 메모리 고갈 DoS(GHSA-37g9-w4hg-h9qr, high, 8.23.0에서 고침).
   "ws@>=8.0.0 <8.23.0": ^8.23.0
+  # Babel(6.x)·shadcn CLI(conf → 7.8.5)가 끌어오는 node-semver의 범위 파싱 ReDoS(medium, 6.3.2·7.8.6에서 고침). 개발 도구에서만 쓰인다.
+  "semver@>=6.0.0 <6.3.2": ^6.3.2
+  "semver@>=7.0.0 <7.8.6": ^7.8.6

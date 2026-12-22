@@ -45,8 +45,12 @@
     serif;
 }
 
-/* 키오스크: 길게 눌러도 글자 선택·메뉴가 뜨지 않게 한다. */
+/* 키오스크: 길게 눌러도 글자 선택·메뉴가 뜨지 않게 하고, 브라우저 기본 당김 새로 고침(입력이 사라짐)을 끈다. */
 @layer base {
+  html {
+    overscroll-behavior-y: contain;
+  }
+
   body {
     user-select: none;
     -webkit-touch-callout: none;

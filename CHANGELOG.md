@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-23
+
+### 변경
+
+- 의존성: Dependabot 마이너·패치 묶음 20건(#140)을 ryushin01 커밋으로 다시 만들어 넣음. next·eslint-config-next 16.5.3, @sentry/nextjs 11.28.0, storybook·@storybook/\* 11.0.7, @playwright/test 1.66.1, vite 8.4.4, @base-ui/react 1.10.0, @lhci/cli 0.18.0, posthog-js 1.467.2, lucide-react 1.94.0, turbo 2.11.17 등
+- CI: 시각 회귀 이미지를 Playwright 1.66.1로 맞춤
+
+### 수정
+
+- 보안 경고(medium 2건) node-semver 범위 파싱 ReDoS: Babel이 끌어오는 6.3.1과 shadcn CLI(conf)가 끌어오는 7.8.5를 `pnpm-workspace.yaml` overrides로 6.3.2·7.8.6에 올림(개발 도구에서만 쓰임)
+
 ## [1.6.0] - 2026-12-22
 
 ### 추가
@@ -376,7 +387,10 @@ v1.0.0 런칭을 가정하고 다시 점검해 나온 문제를 고쳤습니다.
 
 첫 릴리스: 백오피스, 가맹점 런처(키오스크), 홍보 사이트. 자세한 내용은 [릴리스 노트](https://github.com/ryushin01/avocado-monorepo/releases/tag/v0.1.0)에 있습니다.
 
-[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/ryushin01/avocado-monorepo/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.4...v1.5.0
 [1.4.4]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/ryushin01/avocado-monorepo/compare/v1.4.2...v1.4.3

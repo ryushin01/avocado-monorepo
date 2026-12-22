@@ -221,3 +221,95 @@ test("다른 날짜의 예약을 보고 있어도 오늘 손님의 키오스크 
 
   await expect(page.getByTestId("live-updates")).toContainText(`${name}님이 도착을 알렸습니다.`, { timeout: 25_000 });
 });
+
+// 맨 위에서 아래로 끌어내린다(브라우저의 터치 입력 경로 그대로).
+async function pullDown(kiosk: Page, distance = 360) {
+  const cdp = await kiosk.context().newCDPSession(kiosk);
+  const x = 640;
+  const from = 300;
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: from }] });
+  for (let step = 1; step <= 8; step += 1) {
+    const y = from + (distance * step) / 8;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
+
+const REFRESHED = "최신 정보로 새로 고쳤습니다.";
+
+test("키오스크 게임 둘러보기: 당기면 서버 데이터를 다시 받고 진행·완료를 알리며, 고른 조건은 남는다", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+  const kiosk = await context.newPage();
+  await kiosk.goto(`${LAUNCHER_URL}/games?players=8`);
+  await expect(kiosk.getByRole("heading", { name: "대전 둔산점 보유 게임" })).toBeVisible();
+  const count = await kiosk.getByTestId("kiosk-game").count();
+
+  // 조금만 당기면 새로 고치지 않는다.
+  await pullDown(kiosk, 60);
+  await expect(kiosk.getByRole("status").filter({ hasText: REFRESHED })).toHaveCount(0);
+
+  // router.refresh()가 서버 컴포넌트(RSC)를 다시 요청한다.
+  const refetch = kiosk.waitForRequest((request) => request.headers()["rsc"] === "1" && /\/games/.test(request.url()));
+  await pullDown(kiosk);
+  await expect(kiosk.locator("[data-pull-indicator='refreshing']")).toBeVisible();
+  await refetch;
+  await expect(kiosk.getByRole("status").filter({ hasText: REFRESHED })).toHaveCount(1);
+  // 끝나면 진행 표시가 사라진다.
+  await expect(kiosk.locator("[data-pull-indicator]")).toHaveCount(0);
+  await expect(kiosk).toHaveURL(/players=8/);
+  await expect(kiosk.getByTestId("kiosk-game")).toHaveCount(count);
+
+  const { violations } = await new AxeBuilder({ page: kiosk })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    // 키오스크 개편 화면만 색 대비를 보지 않는다(사용자 지시). 다른 규칙은 그대로 검사한다.
+    .disableRules(["color-contrast"])
+    .analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await context.close();
+});
+
+test("키오스크 처음 화면: 키보드로 '새로 고침' 버튼을 눌러도 다시 받고, 끊겨 있으면 그렇다고 알린다", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const kiosk = await context.newPage();
+  await kiosk.goto(LAUNCHER_URL);
+  await expect(kiosk.getByRole("heading", { name: "무엇을 도와드릴까요?" })).toBeVisible();
+  const button = kiosk.getByRole("button", { name: "새로 고침" });
+  const box = await button.boundingBox();
+  expect(Math.min(box?.width ?? 0, box?.height ?? 0)).toBeGreaterThanOrEqual(44);
+
+  const refetch = kiosk.waitForRequest((request) => request.headers()["rsc"] === "1");
+  await button.focus();
+  await kiosk.keyboard.press("Enter");
+  await refetch;
+  await expect(kiosk.getByRole("status").filter({ hasText: REFRESHED })).toHaveCount(1);
+
+  await context.setOffline(true);
+  await button.click();
+  await expect(kiosk.getByRole("status").filter({ hasText: "연결되지 않아 새로 고치지 못했습니다" })).toHaveCount(1);
+  await context.close();
+});
+
+test("키오스크 입력 화면(예약 확인·대기 등록)에는 당겨서 새로 고침이 없어 넣던 값이 남는다", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+  const kiosk = await context.newPage();
+
+  await kiosk.goto(`${LAUNCHER_URL}/waitlist`);
+  await kiosk.getByRole("button", { name: "대기 등록하기" }).click();
+  await kiosk.getByLabel("이름").fill("김당김");
+  await pullDown(kiosk);
+  await expect(kiosk.getByRole("button", { name: "새로 고침" })).toHaveCount(0);
+  await expect(kiosk.locator("[data-pull-indicator]")).toHaveCount(0);
+  await expect(kiosk.getByLabel("이름")).toHaveValue("김당김");
+
+  await kiosk.goto(`${LAUNCHER_URL}/reservation`);
+  await expect(kiosk.getByRole("heading", { level: 1 })).toBeVisible();
+  await pullDown(kiosk);
+  await expect(kiosk.getByRole("button", { name: "새로 고침" })).toHaveCount(0);
+  await expect(kiosk.locator("[data-pull-indicator]")).toHaveCount(0);
+  await context.close();
+});

@@ -1,6 +1,6 @@
 {
   "name": "@avocado/launcher",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "scripts": {
     "dev": "copy-catalog-assets public && next dev --port 3001",

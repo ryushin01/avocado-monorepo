@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@avocado/ui/lib/utils";
 
+import { PullToRefresh } from "./pull-to-refresh";
+
 // 지금 화면이 어디인지
 export type KioskSection = "home" | "games" | "reservation" | "waitlist";
 
@@ -35,7 +37,19 @@ export const kioskOutlineButton =
 export const kioskSolidButton = "rounded-[5px] font-normal transition-colors duration-300";
 
 // 머리글. 홈에서는 메뉴 없이 장식 글자만, 다른 화면에서는 이동 링크를 보여 줍니다.
+// 데이터를 보여 주는 화면(처음 화면·게임 둘러보기)에만 당겨서 새로 고침과 "새로 고침" 버튼을 둡니다.
+// 예약 확인·대기 등록은 입력하는 화면이라 두지 않습니다(당김으로 입력 흐름이 흔들리지 않게).
+// 화면마다 따로 넣지 않고 머리글이 고르는 까닭: 모든 화면이 같은 클라이언트 묶음을 써야 번들이 화면별로 갈라져 커지지 않습니다.
+const REFRESHABLE: KioskSection[] = ["home", "games"];
+
 export function KioskHeader({ current }: { current: KioskSection }) {
+  // 버튼(44px) 안의 아이콘이 화면 여백 끝에 맞고 앞 항목에 바로 붙게(아이콘 둘레 12px가 간격) 바깥 여백을 줄입니다.
+  // 줄 간격(rightRow의 gap)을 그대로 두면 오른쪽 칸이 넓어져 가운데 로고가 밀립니다.
+  const action = REFRESHABLE.includes(current) ? (
+    <span style={{ display: "flex", marginInline: "calc(-1 * clamp(0.5rem, 2.75vw, 4.5rem)) -12px" }}>
+      <PullToRefresh />
+    </span>
+  ) : null;
   const isHome = current === "home";
   // 로고 줄: 가는 선과 서체 글자
   const brand = (
@@ -67,6 +81,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
               03
             </sup>
           </span>
+          {action}
         </div>
       ) : (
         // 이름 있는 이동 영역. 지금 화면은 aria-current="page"로 알립니다.
@@ -90,6 +105,7 @@ export function KioskHeader({ current }: { current: KioskSection }) {
           <Link href="/waitlist" aria-current={current === "waitlist" ? "page" : undefined} className={outlineAction}>
             대기 등록
           </Link>
+          {action}
         </nav>
       )}
     </header>

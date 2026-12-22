@@ -23,11 +23,11 @@ test.describe("배포본 · 공유 데모 DB가 끊긴 백오피스", () => {
     const blocked = await blockExternal(context);
     await page.goto(`${DEPLOYED_ADMIN_URL}/login`);
     await expect(page.getByRole("button", { name: /본사 관리자로 둘러보기/ })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     await enterDemo(page);
     await expect(page.getByRole("status").filter({ hasText: "오프라인 데이터로 표시 중" })).toBeVisible();
     await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     expect(blocked).toEqual([]);
   });
 
@@ -50,7 +50,7 @@ test.describe("배포본 · 공유 데모 DB가 끊긴 백오피스", () => {
         await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
       else if (path === "/stats") await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
       else await expect(page.locator("tbody tr").first()).toBeVisible();
-      await expectNoViolations(page, { ignoreContrast: true });
+      await expectNoViolations(page);
       expect(blocked).toEqual([]);
     });
   }
@@ -70,7 +70,7 @@ test.describe("배포본 · 백오피스에 닿지 않는 키오스크", () => {
     await page.goto(DEPLOYED_LAUNCHER_URL);
     await expect(page.getByRole("heading", { name: "무엇을 도와드릴까요?" })).toBeVisible();
     await expect(page.getByText(/보유 게임 \d+종/).filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${DEPLOYED_LAUNCHER_URL}/games`);
     await expect(page.getByRole("heading", { level: 1, name: /보유 게임$/ })).toBeVisible();
@@ -87,19 +87,19 @@ test.describe("배포본 · 백오피스에 닿지 않는 키오스크", () => {
           .evaluate((img: HTMLImageElement) => img.naturalWidth),
       )
       .toBeGreaterThan(0);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${DEPLOYED_LAUNCHER_URL}/waitlist`);
     await expect(page.getByText("매장 시스템에 연결할 수 없습니다").filter({ visible: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "대기 등록하기" })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${DEPLOYED_LAUNCHER_URL}/reservation`);
     for (const d of "1234") await page.getByRole("button", { name: d, exact: true }).click();
     await expect(
       page.getByText("예약을 불러오지 못했습니다. 직원에게 문의해주세요.").filter({ visible: true }),
     ).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     expect(blocked).toEqual([]);
   });

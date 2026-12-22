@@ -26,7 +26,7 @@ test.describe("백오피스 (관리자)", () => {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
       if (path === "/" || path === "/stats") await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
-      await expectNoViolations(page, { ignoreContrast: true });
+      await expectNoViolations(page);
     });
   }
 
@@ -34,13 +34,13 @@ test.describe("백오피스 (관리자)", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/inventory");
     await waitForMobileList(page);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/reservations?cafe=c_hongdae");
     await page.getByRole("button", { name: "예약 등록" }).click();
     await expect(page.getByRole("dialog", { name: "예약 등록" })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
   });
 });
 
@@ -50,7 +50,7 @@ test.describe("로그인 전", () => {
   test("로그인 화면", async ({ page }) => {
     await page.goto("/login");
     await expect(page.getByRole("button", { name: "로그인" })).toBeEnabled();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
   });
 });
 
@@ -60,23 +60,23 @@ test.describe("키오스크", () => {
   test("시작·게임 둘러보기 화면", async ({ page }) => {
     await page.goto(LAUNCHER_URL);
     await expect(page.getByRole("heading", { name: "무엇을 도와드릴까요?" })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${LAUNCHER_URL}/games`);
     await expect(page.getByRole("heading", { name: /보유 게임$/ })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
   });
 
   test("예약 확인·대기 등록 화면", async ({ page }) => {
     await page.goto(`${LAUNCHER_URL}/reservation`);
     await expect(page.getByRole("button", { name: "1", exact: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${LAUNCHER_URL}/waitlist`);
     await expect(page.getByText(/팀이 기다리고 있습니다/)).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     await page.getByRole("button", { name: "대기 등록하기" }).click();
     await expect(page.getByLabel("휴대전화")).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
   });
 });

@@ -49,6 +49,7 @@
 - UI는 shadcn/ui만 씁니다. 없으면 `packages/ui`에서 `pnpm dlx shadcn@latest add <이름>`으로 추가하고, 다른 UI 라이브러리를 들이지 않습니다. Base UI의 `render` prop, 아이콘은 lucide-react. 폼 패턴·차트·오류 처리·변경 이력(`recordAudit`) 규칙과 알려진 함정은 `docs/conventions.md`를 따릅니다.
 - 컴포넌트마다 옆에 `<이름>.stories.tsx`를 둡니다. 앱의 표시용 컴포넌트 스토리 제목은 `백오피스/`, `키오스크/`, `홈페이지/`로 시작하고 같은 Storybook에 나옵니다.
 - 접근성(WCAG 2.2·KWCAG 2.2): 네이티브 요소 먼저, 텍스트 대비 4.5:1(destructive는 red-700), 모든 기능 키보드 가능·`:focus-visible` 유지, 조작 크기 24px 이상(권장 44), 입력칸 레이블과 오류의 `aria-invalid`·`aria-describedby` 연결(`@avocado/ui/lib/field-a11y`), 바뀌는 안내는 `role="status"`, 페이지별 `<title>`과 본문 바로가기. 자동 검사는 `eslint-plugin-jsx-a11y`(recommended 전부)와 axe(Storybook·Playwright)입니다.
+- 알려진 접근성 예외(2026-12-23 유신 결정): 키오스크 회색 글자 `#6b6b6c`/`#161616`(약 3.4:1)은 레퍼런스 색 그대로 두는 공식 예외이며 `packages/config/a11y-known-issues.mjs`(`KNOWN_A11Y_ISSUES`)에만 적습니다. 점검 때 이 항목은 고치지도 묻지도 않습니다. 대비 검사는 끄지 않고, 다른 색의 위반은 고칩니다.
 - TypeScript strict(`packages/config/tsconfig.base.json`의 `"strict": true`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다. 외부 입력(폼, URL, 키오스크 API 응답)은 zod로 검증합니다.
 
 ## 6. Git·PR

@@ -26,6 +26,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--border)",
           "--border-radius": "var(--radius)",
+          // richColors(백오피스) 글자색: sonner 기본 밝은 색은 옅은 바탕 위에서 4.5:1에 못 미친다(성공 #008a2e 4.25:1 등).
+          // 바탕·테두리는 그대로 두고 글자만 같은 색 계열에서 진하게 해 모두 6:1 이상으로 맞춘다.
+          "--success-text": "#006b2b",
+          "--error-text": "#b00000",
+          "--warning-text": "#8a4a00",
+          "--info-text": "#005bb5",
         } as React.CSSProperties
       }
       toastOptions={{

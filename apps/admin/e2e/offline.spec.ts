@@ -151,7 +151,7 @@ test.describe("오프라인 · 백오피스", () => {
     await expect(page.getByLabel("이메일")).toBeVisible();
     await expectImagesLoaded(page);
     await expectFontsLoaded(page);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     expect(blocked).toEqual([]);
     await context.close();
   });
@@ -180,7 +180,7 @@ test.describe("오프라인 · 백오피스", () => {
         await expect(page.getByRole("heading", { name: /^현장 대기 \d+팀$/ })).toBeVisible();
       if (path === "/password") await expect(page.getByLabel("지금 비밀번호")).toBeVisible();
       await expectImagesLoaded(page);
-      await expectNoViolations(page, { ignoreContrast: true });
+      await expectNoViolations(page);
       expect(blocked).toEqual([]);
     });
   }
@@ -194,7 +194,7 @@ test.describe("오프라인 · 백오피스", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/games");
     await expect(page.getByTestId("list-item").first()).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.setViewportSize({ width: 1280, height: 900 });
     const date = kstDate(5);
@@ -210,12 +210,12 @@ test.describe("오프라인 · 백오피스", () => {
     await dialog.getByRole("combobox", { name: "테이블" }).click();
     await expect(page.getByRole("option", { name: "C1 · 6석" })).toBeVisible();
     // 열린 선택 목록은 body 끝(랜드마크 밖)에 그려지는 팝업이라 region 규칙만 빼고 목록 자체를 검사한다.
-    await expectNoViolations(page, { ignoreContrast: true, include: '[role="listbox"]', disableRules: ["region"] });
+    await expectNoViolations(page, { include: '[role="listbox"]', disableRules: ["region"] });
     await page.getByRole("option", { name: "C1 · 6석" }).click();
     await dialog.getByRole("button", { name: "등록" }).click();
     await expect(page.getByText(`'${name}' 예약을 등록했습니다.`)).toBeVisible();
     await expect(page.getByTestId("reservation-row").filter({ hasText: name })).toContainText("C1");
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     expect(blocked).toEqual([]);
   });
@@ -246,7 +246,7 @@ test.describe("오프라인 · 백오피스", () => {
     // 15초마다 다시 받으므로 그 안에 나타나고, 화면 낭독기에도 알린다.
     await expect(page.getByTestId("waitlist-entry").filter({ hasText: name })).toBeVisible({ timeout: 25_000 });
     await expect(page.getByTestId("live-updates")).toContainText(`${name}님이 등록했습니다.`);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     expect([...blocked, ...kioskBlocked]).toEqual([]);
     await kioskContext.close();
@@ -265,23 +265,23 @@ test.describe("오프라인 · 키오스크", () => {
     await expect(page.getByText(/보유 게임 \d+종/).filter({ visible: true })).toBeVisible();
     await expectImagesLoaded(page);
     await expectFontsLoaded(page);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${LAUNCHER_URL}/games`);
     await expect(page.getByRole("heading", { level: 1, name: /보유 게임$/ })).toBeVisible();
     await expect(page.getByTestId("kiosk-game").first()).toBeVisible();
     await expectImagesLoaded(page);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.getByRole("link", { name: "지금 이용 가능한 게임만" }).click();
     await expect(page).toHaveURL(/available=1/);
     await expect(page.getByTestId("kiosk-game").first()).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     const response = await page.goto(`${LAUNCHER_URL}/없는-화면`);
     expect(response?.status()).toBe(404);
     await expect(page.getByText("화면을 찾을 수 없습니다").filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     expect(blocked).toEqual([]);
   });
@@ -293,13 +293,13 @@ test.describe("오프라인 · 키오스크", () => {
 
     await page.goto(`${LAUNCHER_URL}/waitlist`);
     await expect(page.getByText(/팀이 기다리고 있습니다/).filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.getByRole("button", { name: "대기 등록하기" }).click();
     // 비워 두고 누르면 칸에 오류를 잇는다.
     await page.getByRole("button", { name: "대기 등록", exact: true }).click();
     await expect(page.getByLabel("이름")).toHaveAttribute("aria-invalid", "true");
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.getByLabel("이름").fill(name);
     await page.getByLabel("휴대전화").fill(phone);
@@ -311,15 +311,15 @@ test.describe("오프라인 · 키오스크", () => {
         .filter({ visible: true })
         .textContent()) ?? "";
     expect(ticket).toMatch(/^\d+번$/);
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await page.goto(`${LAUNCHER_URL}/waitlist`);
     await page.getByRole("button", { name: "내 순서 확인" }).click();
     await expect(page.getByRole("button", { name: "1", exact: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     await pressDigits(page, last4);
     await expect(page.getByText(ticket, { exact: true }).filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     expect(blocked).toEqual([]);
   });
@@ -347,14 +347,14 @@ test.describe("오프라인 · 키오스크", () => {
 
     await page.goto(`${LAUNCHER_URL}/reservation`);
     await expect(page.getByRole("button", { name: "1", exact: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await pressDigits(page, last4);
     await expect(page.getByText(`뒷자리 ${last4}로 찾은 오늘 예약 1건`).filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
     await page.getByRole("button", { name: "도착했어요" }).click();
     await expect(page.getByText("도착을 알렸습니다").filter({ visible: true })).toBeVisible();
-    await expectNoViolations(page, { ignoreContrast: true });
+    await expectNoViolations(page);
 
     await admin.reload();
     await expect(admin.getByTestId("reservation-row").filter({ hasText: name })).toContainText("도착");

@@ -56,7 +56,16 @@ pnpm 12는 공개된 지 하루가 안 된 패키지 버전을 설치하지 않�
 | `pnpm import:avocado`                                                    | avocado 데이터로 카탈로그 다시 생성 (`packages/domain/data/catalog.json`)                                                                                                                                                                    |
 | `pnpm import:avocado-media`                                              | avocado 사진·10위권 배지를 홍보 사이트용으로 다시 생성 (`apps/web/public/images`). 파비콘·앱 아이콘(아보카도 로고)은 건드리지 않음                                                                                                           |
 
+`next dev`가 `AGENTS.md`에 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었고, 그 내용은 `AGENTS.md` 맨 위에 한국어로 적었습니다.
+
+## CI
+
 `main` 푸시와 PR마다 GitHub Actions가 `pnpm check`의 단계를 작업으로 나눠 병렬로 실행하고, 마지막 `check` 작업이 결과를 모읍니다(`.github/workflows/ci.yml`). 실패한 작업만 리포트·차이 이미지를 7일간 올리고, 커버리지 표는 작업 요약에 씁니다. PR 리뷰는 CodeRabbit이 합니다(`.coderabbit.yaml`, GitHub에 앱 설치 필요).
+
+- 작업 순서: `changes`(문서만 바뀌면 건너뜀) → `static`(감사·서식·CSS 린트·타입·린트·커버리지, PR은 `--affected`) · `build`(빌드·번들 예산) → `e2e`(2개로 샤딩) · `lighthouse` · `visual`(Playwright 공식 이미지 안) · `stories` → `check`(모두 모아 판정, main 보호의 필수 검사 이름).
+- 캐시: pnpm, `.turbo/cache`(빌드 결과를 E2E·Lighthouse·시각 회귀가 다시 씀), `.next/cache`, Playwright 브라우저. 원격 캐시는 쓰지 않습니다.
+
+## 데이터 가져오기
 
 avocado 데이터가 바뀌면 `import:avocado-images` → `import:avocado` 순서로 실행합니다. 둘 다 기본으로 이 저장소 옆의 `../avocado-master`를 읽고, 다른 위치라면 경로를 인자로 넘기세요.
 

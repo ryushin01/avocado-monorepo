@@ -1,6 +1,6 @@
 # avocado-monorepo — 에이전트 작업 안내
 
-`next dev`가 넣던 영어 안내 블록은 각 앱의 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/conventions.md`, `docs/DEVELOPMENT.md`, `docs/demo.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/sequence-diagrams.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
+이 파일은 손으로 관리합니다(`next dev`의 자동 안내는 각 앱 `next.config.ts`의 `agentRules: false`로 끔). 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 앱 폴더의 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 앱 폴더마다 `AGENTS.md`가 따로 있으니 그 앱을 고칠 때 함께 읽습니다. 자세한 내용은 `README.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/conventions.md`, `docs/DEVELOPMENT.md`, `docs/demo.md`, `docs/DEPLOYMENT.md`, `docs/RUNBOOK.md`, `docs/sequence-diagrams.md`, `docs/adr/`, `SECURITY.md`, `ROADMAP.md`에 있습니다.
 
 ## 1. 프로젝트 개요
 
@@ -25,18 +25,18 @@
 - `pnpm install` → `pnpm dev`(세 앱, DB 설치 불필요) / `pnpm dev:admin` / `pnpm dev:launcher`(런처와 백오피스) / `pnpm dev:web`
 - `pnpm preview`: 세 앱을 빌드한 뒤 `.env` 없이 프로덕션 모드로 띄웁니다(앱별 `preview` 스크립트, 메모리 PGlite + 개발 시드).
 - E2E·스토리 검사 전에 `pnpm exec playwright install chromium`
-- 환경 변수(이름만): 백오피스 `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `SEED_DEMO`, `CRON_SECRET`, `BOOKING_API_TOKEN`, `PGLITE_DATA_DIR` / 런처 `BACKOFFICE_URL`, `LAUNCHER_CAFE_ID`, `KIOSK_API_TOKEN` / 홍보 사이트 `BACKOFFICE_URL`, `BOOKING_API_TOKEN`, `SITE_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` / 공통 `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` / 데모 `NEXT_PUBLIC_DEMO_MODE`, `NEXT_PUBLIC_STATIC_DEMO`(정적 데모 빌드), `NEXT_PUBLIC_DEMO_KIOSK_URL`, `NEXT_PUBLIC_DEMO_BACKOFFICE_URL`
+- 환경 변수의 이름과 뜻은 [배포의 앱별 환경 변수](docs/DEPLOYMENT.md#앱별-환경-변수)와 [데모](docs/demo.md)에 있습니다. `.env` 없이도 개발·검사·정적 데모가 됩니다.
 - 데이터 가져오기: `pnpm import:avocado-images` → `pnpm import:avocado`, 홍보 사이트 사진은 `pnpm import:avocado-media`(기본으로 옆 폴더 `../avocado-master`를 읽음)
 
 ## 4. 검사·테스트 명령
 
 - 완료 기준: 루트에서 `pnpm check`(CI와 같은 검사, `scripts/check.mjs`)가 통과해야 합니다. 한 단계만은 `pnpm check static|build|lhci|e2e|stories|visual`.
-- CI(`.github/workflows/ci.yml`)는 같은 단계를 작업으로 나눠 부릅니다: `changes`(문서만 바뀌면 건너뜀) → `static`(감사·서식·CSS 린트·타입·린트·커버리지, PR은 `--affected`) · `build`(빌드·번들 예산) → `e2e`(2개로 샤딩) · `lighthouse` · `visual`(Playwright 공식 이미지 안) · `stories` → `check`(모두 모아 판정, main 보호의 필수 검사 이름). 캐시: pnpm, `.turbo/cache`(빌드 결과를 E2E·Lighthouse·시각 회귀가 다시 씀), `.next/cache`, Playwright 브라우저. 원격 캐시는 쓰지 않습니다.
+- CI(`.github/workflows/ci.yml`)는 같은 단계를 작업으로 나눠 부르고, 마지막 `check`가 모아 판정합니다(main 보호의 필수 검사 이름, 문서만 바뀌면 건너뛴 채 통과). 작업 구성과 캐시는 [개발 가이드](docs/DEVELOPMENT.md#ci).
 - 커버리지: 전체는 `coverage-baseline.json` 아래로, 로직 계층(서버·저장소·model·lib·api·설정, 기준은 `scripts/coverage-report.mjs`)은 80% 아래로 내려가면 실패합니다. 표는 CI 작업 요약에 나옵니다.
-- 시각 회귀: `e2e/visual.spec.ts`(세 앱 주요 화면, 데스크톱·모바일·키오스크)와 `visual-stories.spec.ts`(모든 스토리). 기준 이미지 `e2e/__screenshots__`는 리눅스 결과물이라 macOS에서는 `pnpm check visual`이 Docker(tmpfs) 안에서 돕니다. 화면을 바꿨으면 `pnpm check visual --update-snapshots=all`로 다시 만들거나 CI `visual` 실패 결과물의 `__screenshots__`를 받아 커밋합니다. CI 이미지 버전(`mcr.microsoft.com/playwright:v…`)은 `@playwright/test`와 같게 둡니다.
+- 시각 회귀: `e2e/visual.spec.ts`(세 앱 주요 화면)와 `visual-stories.spec.ts`(모든 스토리). 기준 이미지 `e2e/__screenshots__`는 리눅스 결과물이라 macOS에서는 `pnpm check visual`이 Docker 안에서 돕니다. 화면을 바꿨으면 `pnpm check visual --update-snapshots=all`로 다시 만들거나 CI `visual` 실패 결과물의 `__screenshots__`를 받아 커밋합니다. CI 이미지 버전(`mcr.microsoft.com/playwright:v…`)은 `@playwright/test`와 같게 둡니다.
 - 타입 검사는 TypeScript 7(`tsc7`), 도구는 TypeScript 6입니다. 각 패키지의 `typescript`는 `~6.0.3`으로 고정하고 7로 올리지 않습니다(lint가 실패). 편집기와 결과가 다르면 `pnpm typecheck`를 기준으로 삼습니다.
 - E2E(`apps/admin/e2e/`)는 세 앱을 프로덕션 빌드로 띄워 병렬로 돕니다. 데이터를 바꾸는 테스트는 서로 다른 매장을 씁니다(배정은 `docs/conventions.md`).
-- 오프라인 검사: `offline.spec.ts`가 localhost 밖 브라우저 요청을 모두 끊은 채 세 앱의 모든 라우트·주요 상태가 내용과 함께 뜨고 axe 위반 0건인지, `kiosk-offline.spec.ts`가 키오스크 오프라인 동작을, `deployed-offline.spec.ts`가 데모 설정 서버에서 공유 DB·백오피스 API·이미지 최적화가 끊긴 배포본을 봅니다. 3100번대 포트를 다른 프로젝트가 쓰면 `E2E_PORT_BASE=4700 pnpm e2e`. 외부 의존(데모 Neon DB, 키오스크 API, BoardGameGeek 표지, Google Fonts)을 새로 늘리면 대체 방식을 함께 둡니다(`docs/demo.md`의 오프라인 동작).
+- 오프라인 검사(`offline.spec.ts`·`kiosk-offline.spec.ts`·`deployed-offline.spec.ts`)는 외부 요청이 끊겨도 세 앱의 모든 화면이 내용과 함께 뜨고 axe 위반이 없는지 봅니다. 3100번대 포트를 다른 프로젝트가 쓰면 `E2E_PORT_BASE=4700 pnpm e2e`. 외부 의존을 새로 늘리면 대체 방식을 함께 둡니다([오프라인 동작](docs/demo.md#오프라인-동작)).
 - CI·배포·릴리스 상태는 명령 결과(`gh pr checks`, `gh run list -w deploy.yml`, Cloudflare Pages 배포 목록, 주소 200)로 확인한 뒤에만 말합니다.
 - 품질 예산: 홍보 사이트 JS 450 kB·CSS 70 kB(gzip, `apps/web/.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`apps/web/lighthouserc.json`). 백오피스 JS 716 kB·CSS 22.2 kB, 키오스크 JS 352 kB·CSS 21 kB(`apps/{admin,launcher}/.size-limit.json`, 1.2.5 측정값). 예산을 올리지 말고 줄일 곳을 먼저 찾습니다.
 - 백엔드 API 부하는 로컬 서버에서만 잽니다: `pnpm load:api http://localhost:<포트>`(운영·데모 주소 금지).
@@ -69,7 +69,8 @@
 
 ## 7. 배포·릴리스
 
-- 공개 데모는 Cloudflare Pages 프로젝트 `avocado-web-ryushin01`(`apps/web`), `avocado-admin-ryushin01`(`apps/admin`), `avocado-kiosk-ryushin01`(`apps/launcher`)입니다(2026-12-06 Vercel 팀 일시 중지로 옮김). `main`에 병합되면 `.github/workflows/deploy.yml`이 세 앱을 `build:static`·`deploy:static`으로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뛰고 "배포하지 않음" 경고. 수동 실행도 `main`만 배포하고 올린 뒤 세 주소를 확인). 이 Mac에서도 `pnpm --filter <앱> build:static && pnpm --filter <앱> deploy:static`으로 올릴 수 있습니다(wrangler OAuth). 보안 헤더는 빌드가 `out/_headers`로 씁니다.
+- **서버·DB(drizzle 스키마 `apps/admin/src/db`, app/api 서버 라우트 `apps/admin/src/app/api`, 마이그레이션 `apps/admin/src/db/migrations`)를 바꾸는 PR은 배포 전 대표(유신) 승인 대상입니다.** 병합이 곧 배포라 승인 전에는 병합하지 않습니다([승인과 마이그레이션 절차](docs/DEPLOYMENT.md#db-변경-승인과-마이그레이션)).
+- 공개 데모는 Cloudflare Pages 프로젝트 `avocado-web-ryushin01`(`apps/web`), `avocado-admin-ryushin01`(`apps/admin`), `avocado-kiosk-ryushin01`(`apps/launcher`)입니다. `main`에 병합되면 `.github/workflows/deploy.yml`이 세 앱을 `build:static`·`deploy:static`으로 올립니다(수동 실행도 `main`만). 시크릿, 손 배포, 확인 방법은 [배포](docs/DEPLOYMENT.md#공개-데모-배포-cloudflare-pages), 문제가 생기면 [되돌리기](docs/RUNBOOK.md#되돌리기).
 - 정적 데모 빌드(`build:static`, `NEXT_PUBLIC_STATIC_DEMO=1`): 라우트는 `src/app`의 `*.demo.tsx`만 쓰고, 화면·서버 액션·저장소 코드는 그대로 브라우저 번들에 넣은 뒤 서버 연결만 브라우저용으로 바꿉니다(`packages/config/static-demo`, `@avocado/ui/static-demo`). 백오피스는 브라우저 PGlite(IndexedDB)+같은 마이그레이션·시드와 브라우저 저장소 로그인(`apps/admin/src/static-demo`), 키오스크·홍보 사이트 예약은 브라우저 안 가짜 백오피스(`shared/api/static-demo-*.ts`)를 씁니다. 세 데모는 서로 이어지지 않습니다. 자세한 내용은 `docs/demo.md`.
 - 서버 모드 데모(Vercel, 되돌릴 때): `NEXT_PUBLIC_DEMO_MODE=1`만 켜고 평소 빌드. 백오피스는 데모 전용 Neon DB(`DATABASE_URL`)를 쓰고 없으면 메모리 PGlite로 대신합니다. 데모 모드가 꺼지면 원래대로 동작해야 합니다. 되돌리는 법은 `docs/DEPLOYMENT.md`.
 - 보관 기간 정리(`/api/cron/retention`, `CRON_SECRET`)는 서버 배포에서 하루 한 번 부릅니다(Vercel Cron 설정은 1.4.0에서 `vercel.json`과 함께 지웠고, 되돌릴 때 다시 넣음).
@@ -94,10 +95,9 @@
 - 답변·커밋·PR·문서는 한국어로 씁니다.
 - 허락을 묻지 않고 끝까지 진행한 뒤 결과를 한 번에 보고합니다(비용·새 비밀값·디자인 결정·되돌리기 어려운 일·다른 조직 저장소 공개 글은 진행 전에 보고하고 결정을 받음).
 - 사용자의 진행 중인 작업을 보호합니다. 로컬에 커밋하지 않은 변경이 있으면 `git worktree add`로 따로 작업하고 끝나면 지웁니다.
-- 기여자는 ryushin01만 남깁니다(커밋 작성자·`Co-Authored-By`·Actions·Dependabot 규칙은 6절).
-- 배포는 지금 Cloudflare Pages(정적 데모)입니다. 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다(병합하면 배포됨).
+- 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다(병합하면 배포됨).
 - 공개 데모에 실제 DB 접속 정보·유료 API 키·로컬 `.env` 값을 넣지 않고, 데모 모드가 꺼지면 원래 동작이 그대로여야 합니다.
-- 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다. 문서만 바뀐 병합은 버전·릴리스를 생략합니다(2026-12-13 사용자 결정).
+- 문서만 바뀐 병합은 버전·릴리스를 생략합니다(2026-12-13 사용자 결정).
 - 코드 주석(2026-12-08 사용자 결정): 로직·화면 코드는 의미 있는 줄에만 한국어 주석을 달고 뻔한 줄은 생략합니다. 데이터·생성 파일은 맨 위 설명만 둡니다. 기존 주석은 그대로 두고 새로 쓰거나 고치는 코드에만 적용합니다.
 - 다른 세션에 보내는 공지는 ryushin01 그룹 세션에만 보냅니다.
 

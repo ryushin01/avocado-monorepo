@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [1.6.4] - 2026-12-25
+
+### 변경
+
+- 배포 워크플로(`deploy.yml`): `main` 배포 작업에서 Cloudflare 시크릿(`CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`)이 없으면 경고만 하고 초록색으로 끝나던 것을, 없는 이름을 알리며 실패하게 함
+- GitHub `production` 환경을 `main` 브랜치에서만 쓸 수 있게 함(저장소 설정)
+
 ## [1.6.3] - 2026-12-25
 
 ### 수정

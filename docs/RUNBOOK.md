@@ -29,10 +29,10 @@
 
 ## 되돌리기
 
-1. Cloudflare 대시보드(Workers & Pages → 프로젝트 → Deployments)에서 직전 정상 배포를 Rollback 합니다.
-2. 코드로 되돌릴 때는 문제 커밋을 `git revert`한 PR을 만들어 병합합니다. Deploy 워크플로가 세 앱을 다시 올립니다.
+1. Cloudflare 대시보드(Workers & Pages → 프로젝트 → Deployments)의 **All deployments** 목록에서 직전 정상 운영 배포의 점 세 개 메뉴 → **Rollback to this deployment**를 누릅니다. 앱마다 프로젝트가 따로라 문제가 있는 앱만 돌립니다. 미리보기 배포로는 돌아갈 수 없습니다.
+2. 코드로 되돌릴 때는 문제 커밋을 `git revert`한 PR을 만들어 병합합니다. Deploy 워크플로가 세 앱을 다시 올립니다. 이 PR을 미루면 다음 병합 때 문제 코드가 다시 배포됩니다.
 3. Vercel(서버 모드 데모)로 돌아가는 법은 [docs/DEPLOYMENT.md](DEPLOYMENT.md#vercel로-되돌리는-방법)에 있습니다.
-4. DB 스키마를 바꾼 마이그레이션이 들어 있으면 코드만 되돌리지 않고 마이그레이션 영향을 먼저 확인합니다.
+4. DB 스키마를 바꾼 마이그레이션이 들어 있으면 코드만 되돌리지 않고 마이그레이션 영향을 먼저 확인합니다([마이그레이션 되돌리기](DEPLOYMENT.md#마이그레이션-되돌리기)).
 
 ## 자주 생기는 문제
 

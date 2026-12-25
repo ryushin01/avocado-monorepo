@@ -182,7 +182,7 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 | 백오피스(`apps/admin`)    | `avocado-admin-ryushin01` | https://avocado-admin-ryushin01.pages.dev/ |
 | 키오스크(`apps/launcher`) | `avocado-kiosk-ryushin01` | https://avocado-kiosk-ryushin01.pages.dev/ |
 
-- **배포:** `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 세 앱을 차례로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뛰고 실행에 "배포하지 않음" 경고를 남김). 올린 뒤 세 데모 주소가 응답하지 않으면 실패합니다. 손으로 올릴 때는 Deploy를 `main`에서 수동 실행하거나(다른 브랜치를 고르면 배포하지 않음), 이 Mac에서 `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(이 Mac에서는 OAuth 로그인 필요)로 올립니다.
+- **배포:** `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 세 앱을 차례로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`, 없으면 무엇이 없는지 알리고 실패. GitHub `production` 환경은 `main`에서만 쓸 수 있음). 올린 뒤 세 데모 주소가 응답하지 않으면 실패합니다. 손으로 올릴 때는 Deploy를 `main`에서 수동 실행하거나(다른 브랜치를 고르면 배포하지 않음), 이 Mac에서 `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(이 Mac에서는 OAuth 로그인 필요)로 올립니다.
 - **환경 변수·비밀값:** 필요 없습니다. 홍보 사이트의 공유 정보·`sitemap.xml` 주소는 `build:static`이 `SITE_URL`로 넣습니다.
 - **Pages 프로젝트 만들기(처음 한 번):** Cloudflare API `POST /accounts/<계정>/pages/projects`(`{"name":"<프로젝트>","production_branch":"main"}`). `wrangler pages project create`는 쓰지 않습니다.
 - **확인:** 세 주소의 주요 화면이 200이고 보안 헤더(`content-security-policy` 등)가 붙는지 `curl -I`로 봅니다. 화면은 브라우저에서 데이터를 불러오므로 실제 동작은 브라우저로 봅니다.

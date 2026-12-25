@@ -131,7 +131,7 @@
 
 - **단위 테스트(Vitest):** `src/**/*.test.ts`에 둡니다. repository·schema·권한·목록 계산처럼 화면과 무관한 규칙을 검증합니다. Jest는 쓰지 않습니다. Vitest가 같은 API에 ESM·TypeScript를 설정 없이 지원하고, 두 러너를 함께 두면 설정만 늘어납니다.
 - **컴포넌트 테스트(Vitest + Testing Library):** 백오피스에서 `*.test.tsx`로 대상 옆에 둡니다. 서버 컴포넌트와 화면 흐름은 E2E로 확인하고, 여기서는 조건에 따라 달라지는 표시 조각만 봅니다.
-- **커버리지:** `pnpm test:coverage`. CI가 결과를 7일간 보관합니다. 기준선은 아직 정하지 않았습니다.
+- **커버리지:** `pnpm test:coverage`. 전체는 기준선(`coverage-baseline.json`) 아래로, 로직 계층은 80% 아래로 내려가면 `pnpm check static`과 CI가 실패합니다(`scripts/coverage-report.mjs`). CI는 실패할 때만 결과를 7일간 보관합니다.
   - 백오피스 저장소 테스트는 `createTestDb({...})`로 테스트마다 새 메모리 PGlite를 만듭니다. 외래 키가 있으므로 기록이 가리키는 매장·게임도 함께 넣고, 날짜는 빈 문자열 대신 실제 날짜를 씁니다.
 - **E2E(Playwright):** `apps/admin/e2e/`에 있습니다. 백오피스(3100), 키오스크 테스트용 런처(3101, 둔산점·개발용 기기 토큰), 홈페이지(3102)와 배포본 흉내 서버(3110~3112, 데모 설정·끊긴 외부)를 함께 띄웁니다. 포트가 겹치면 `E2E_PORT_BASE`로 시작 번호를 옮깁니다. 모두 **프로덕션 빌드**(`next build` → `next start`)로 띄우므로 E2E 시작 전에 빌드가 돕니다. CI에서는 앞 단계의 빌드를 재사용합니다. 런처의 매장·토큰은 서버를 켤 때 읽으므로 다시 빌드하지 않습니다. 화면 대기 시간은 10초입니다.
   - 테스트는 병렬로 돕니다. **데이터를 바꾸는 테스트는 서로 다른 매장을 씁니다.**
@@ -146,9 +146,9 @@
   - 모바일 목록은 `waitForMobileList()`로 목록이 실제로 보일 때까지 기다린 뒤 다룹니다. Suspense 스트리밍 중에는 숨은 영역에 먼저 그려졌다가 옮겨지기 때문입니다.
   - **접근성:** `e2e/a11y.spec.ts`가 백오피스 모든 메뉴·로그인과 키오스크 화면을 axe(WCAG 2.2 A·AA)로 검사합니다. 새 화면을 만들면 여기에 더합니다. axe를 통과해도 KWCAG 준수는 아니므로 키보드·화면 낭독기로 직접도 확인합니다. 홍보 사이트는 Lighthouse(접근성 100점)가 검사합니다.
 - **의존성:** Dependabot이 매주 업데이트 PR을 올립니다(`.github/dependabot.yml`). CI는 운영 의존성의 높음 이상 취약점이 있으면 실패합니다(`pnpm audit --prod --audit-level high`).
-- **CI:** `main` 푸시와 PR마다 GitHub Actions(`.github/workflows/ci.yml`)가 다섯 가지를 모두 실행합니다(단위 테스트는 커버리지와 함께). E2E가 실패하면 Playwright 기록을 7일간 보관합니다.
+- **CI:** `main` 푸시와 PR마다 GitHub Actions(`.github/workflows/ci.yml`)가 `pnpm check`의 단계(static·build·e2e·lighthouse·visual·stories)를 작업으로 나눠 실행하고 `check` 작업이 모아 판정합니다(문서만 바뀌면 건너뛴 채 통과). E2E가 실패하면 Playwright 기록을 7일간 보관합니다.
   - Turborepo는 환경 변수를 작업에 넘기지 않으므로, 작업이 읽어야 하는 변수는 `turbo.json`에 적습니다(E2E의 `CI` 등).
-- **작업을 마치면** 저장소 루트에서 `pnpm typecheck && pnpm lint && pnpm test && pnpm e2e && pnpm build`를 모두 통과시킵니다. Turborepo가 모든 앱·패키지에서 같은 이름의 스크립트를 실행합니다. `cacheComponents` 규칙 위반은 `build`에서만 드러나는 경우가 있습니다.
+- **작업을 마치면** 저장소 루트에서 `pnpm check`(CI와 같은 검사, 한 단계만은 `pnpm check static|build|lhci|e2e|stories|visual`)를 통과시킵니다. Turborepo가 모든 앱·패키지에서 같은 이름의 스크립트를 실행합니다. `cacheComponents` 규칙 위반은 `build`에서만 드러나는 경우가 있습니다.
 
 ## 오류 처리와 로그
 

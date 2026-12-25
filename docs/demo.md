@@ -10,7 +10,7 @@
 
 ## 정적 데모 (Cloudflare Pages, 2026-12-06부터)
 
-Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 세 앱을 Cloudflare Pages로 옮겼습니다. Workers 무료 요금제는 요청당 CPU 10ms라 서버에서 PGlite를 여는 백오피스(처음 열 때 CPU 약 2.6초)를 돌릴 수 없어, 서버 없이 **브라우저만으로 도는 정적 데모**로 바꿨습니다. 앱 코드는 그대로이고, 정적 데모 빌드(`build:static`, `NEXT_PUBLIC_STATIC_DEMO=1`)만 서버 연결을 브라우저용으로 바꿔 끼웁니다.
+Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 세 앱을 Cloudflare Pages로 옮겼습니다. Workers 무료 요금제는 요청당 CPU 10ms라 서버에서 PGlite를 여는 백오피스(처음 열 때 CPU 약 2.6초)를 돌릴 수 없고, 공유 DB(Neon)를 쓰려면 DB 주소·`NEXTAUTH_SECRET` 같은 비밀값을 Cloudflare에 넣어야 해서, 서버 없이 **브라우저만으로 도는 정적 데모**로 바꿨습니다. 앱 코드는 그대로이고, 정적 데모 빌드(`build:static`, `NEXT_PUBLIC_STATIC_DEMO=1`)만 서버 연결을 브라우저용으로 바꿔 끼웁니다.
 
 - **화면:** 라우트는 `src/app`의 `*.demo.tsx`만 씁니다. 서버 컴포넌트 화면을 그대로 브라우저 번들에 넣고, 주소가 바뀌거나 서버 액션이 데이터를 바꾸면(`revalidatePath`) 브라우저에서 async 컴포넌트를 미리 풀어 그립니다(`@avocado/ui/static-demo/router`). `redirect()`·`forbidden()`·`notFound()`는 이동·안내 화면으로 바뀝니다.
 - **서버 코드:** 빌드 로더가 `"use server"`·`server-only`를 지우고 `next/cache`·`next/server`·`next/headers`를 브라우저용 모듈로 잇습니다(`packages/config/static-demo`). 서버 액션·저장소·권한 확인은 서버와 같은 코드가 브라우저에서 돕니다.

@@ -1,6 +1,6 @@
 # 배포한다면 확인할 것
 
-세 앱의 공개 데모는 Cloudflare Pages에 서버 없는 정적 데모로 올려 두었습니다([공개 데모 배포](#공개-데모-배포-cloudflare-pages)). 아래는 실제 매장 운영처럼 서버와 DB를 갖춰 배포한다면 호스팅과 DB 서비스에 상관없이 확인할 것을 모은 것입니다.
+지금 공개 데모는 서버 없는 정적 데모입니다([공개 데모 배포](#공개-데모-배포-cloudflare-pages), [Vercel로 되돌리는 방법](#vercel로-되돌리는-방법)). 그 앞 절들은 실제 매장 운영처럼 서버와 DB를 갖춰 배포할 때 호스팅·DB 서비스와 상관없이 확인할 것입니다.
 
 ## 배포 단위
 
@@ -53,7 +53,7 @@ DATABASE_URL=postgres://… pnpm --filter @avocado/admin create-admin --email ow
 | `KIOSK_API_TOKEN`        | 백오피스 **매장 관리 → 매장 메뉴 → 키오스크 토큰**에서 발급한 값 | 운영에서 없으면 401. 다른 매장의 토큰이면 403. 발급할 때 한 번만 보임 |
 | `NEXT_PUBLIC_SENTRY_DSN` | Sentry 프로젝트의 DSN (선택)                                     | 빌드할 때 넣는다. 없으면 Sentry로 보내지 않음                         |
 
-세 변수는 서버를 켤 때의 환경 변수를 읽습니다. 빌드 하나를 여러 매장에 쓸 수 있고, 값을 바꾸면 다시 시작만 하면 됩니다. 빌드할 때 없어도 됩니다(빌드 중에는 백오피스를 부르지 않고, 화면은 요청마다 그립니다). 운영에서 하나라도 빠지면 개발 기본값(강남점, localhost)을 쓰지 않고 백오피스를 부르지 않으며, 빠진 이름을 `launcher_config_missing` 로그로 남깁니다.
+위 세 변수(`NEXT_PUBLIC_SENTRY_DSN` 제외)는 서버를 켤 때 읽으므로 빌드할 때 없어도 되고(빌드 중에는 백오피스를 부르지 않고 화면은 요청마다 그림), 빌드 하나를 여러 매장에 쓰며 값을 바꾸면 다시 시작만 하면 됩니다. 운영에서 하나라도 빠지면 개발 기본값(강남점, localhost)을 쓰지 않고 백오피스를 부르지 않으며, 빠진 이름을 `launcher_config_missing` 로그로 남깁니다.
 
 ### 홈페이지 (`apps/web`)
 
@@ -68,9 +68,13 @@ DATABASE_URL=postgres://… pnpm --filter @avocado/admin create-admin --email ow
 | `NEXT_PUBLIC_POSTHOG_KEY`                           | PostHog 프로젝트 키입니다. 브라우저에도 노출되는 값이며 비밀 값이 아닙니다. 빌드할 때 넣습니다.                                                   |
 | `NEXT_PUBLIC_POSTHOG_HOST`                          | PostHog 주소입니다. 없으면 `https://us.i.posthog.com`(EU는 `https://eu.i.posthog.com`). 빌드할 때 넣습니다.                                       |
 
-Sentry로 보내는 내용은 오류와 스택 정보이고, 쿠키, 헤더, 쿼리 문자열, 사용자 정보, 방문 세션, 이동·클릭 기록은 모으지 않습니다. 오류에 붙는 콜백 인수, 일반 객체로 거부된 Promise의 필드 값, 주소의 `#` 뒤도 보내기 전에 지웁니다(`apps/web/src/shared/config/sentry.ts`). 브라우저는 같은 주소의 `/monitoring`으로 보내므로 CSP를 넓히지 않습니다. 브라우저 SDK는 DSN이 있을 때만 첫 화면 뒤(load 뒤 한가할 때, load가 10초 안에 오지 않으면 그때 바로)에 따로 받고(`apps/web/src/shared/lib/monitoring`), 받는 동안 난 오류는 20개까지 모았다가 보냅니다. 처음부터 받던 때보다 홈의 첫 로딩 JS가 259 kB에서 201 kB(gzip, 옛 브라우저용 `noModule` 폴리필 제외)로 줄었습니다.
+Sentry로 보내는 것과 보내지 않는 것은 아래 [Sentry](#sentry-세-앱-공통-무료-developer-요금제로-충분) 절과 같습니다. 홍보 사이트는 여기에 더해 방문 세션, 오류에 붙는 콜백 인수, 일반 객체로 거부된 Promise의 필드 값, 주소의 `#` 뒤도 보내기 전에 지웁니다(`apps/web/src/shared/config/sentry.ts`). 브라우저 SDK는 DSN이 있을 때만 첫 화면 뒤(load 뒤 한가할 때, load가 10초 안에 오지 않으면 그때 바로)에 따로 받고(`apps/web/src/shared/lib/monitoring`), 그동안 난 오류는 20개까지 모았다가 보냅니다. 이렇게 해서 홈의 첫 로딩 JS가 259 kB에서 201 kB(gzip, `noModule` 폴리필 제외)로 줄었습니다.
 
-PostHog로는 페이지 이동과 Web Vitals(LCP, INP, CLS, FCP, TTFB)만 보냅니다(`apps/web/src/shared/config/analytics.ts`). 쿠키와 브라우저 저장소를 쓰지 않고, 사람을 식별하지 않으며(`person_profiles: "never"`), 자동 클릭 수집과 화면 녹화를 끄고, Do Not Track을 따릅니다. 보내기 직전에 모든 이벤트의 주소 속성(`$current_url` 등)에서 쿼리 문자열과 해시를 빼고, 그 쿼리 키에서 뽑힌 속성(`키`, `$session_entry_키`, `$initial_키`)과 알려진 광고·캠페인 식별자(`utm_*`, `gclid`, `gad_source` 등)도 뺍니다. 캠페인 수집은 SDK 설정에서도 끕니다(`save_campaign_params: false`). 키가 있을 때만 스크립트를 내려받고, 브라우저는 같은 주소의 `/ingest`로 보내 `next.config.ts`의 rewrites가 PostHog로 넘깁니다.
+PostHog로는 페이지 이동과 Web Vitals(LCP, INP, CLS, FCP, TTFB)만 보냅니다(`apps/web/src/shared/config/analytics.ts`).
+
+- 쿠키·브라우저 저장소를 쓰지 않고 사람을 식별하지 않으며(`person_profiles: "never"`), 자동 클릭 수집·화면 녹화를 끄고 Do Not Track을 따릅니다.
+- 보내기 직전에 주소 속성(`$current_url` 등)의 쿼리 문자열·해시, 그 쿼리 키에서 뽑힌 속성(`키`, `$session_entry_키`, `$initial_키`), 광고·캠페인 식별자(`utm_*`, `gclid`, `gad_source` 등)를 뺍니다. 캠페인 수집은 SDK 설정에서도 끕니다(`save_campaign_params: false`).
+- 키가 있을 때만 스크립트를 내려받고, 브라우저는 같은 주소의 `/ingest`로 보내 `next.config.ts`의 rewrites가 PostHog로 넘깁니다.
 
 ## 빌드와 실행
 
@@ -82,7 +86,7 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 
 - Node 24 이상을 씁니다(`.node-version`, CI와 같음).
 - `build`가 카탈로그 이미지를 `public/images`로 복사하므로 `packages/domain/assets`도 배포본에 있어야 합니다.
-- 배포 전에 CI의 다섯 가지 검사가 통과했는지 확인합니다.
+- 배포 전에 CI의 필수 검사 `check`(static·build·e2e·lighthouse·visual·stories를 모아 판정)가 통과했는지 확인합니다.
 
 ## 공개 데모로 띄울 때
 
@@ -137,7 +141,7 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 
 ## 공개 데모 배포 (Cloudflare Pages)
 
-2026-12-06 Vercel 팀(`ryushin0s-projects`, Hobby)이 무료 사용량 초과로 2027-01-05까지 일시 중지되어, 세 앱의 공개 데모를 Cloudflare Pages로 옮겼습니다. 서버 없이 도는 정적 데모 빌드이며 동작 방식은 [docs/demo.md](demo.md#정적-데모-cloudflare-pages-2026-12-06부터)에 있습니다.
+2026-12-06 Vercel 팀(`ryushin0s-projects`, Hobby)이 무료 사용량 초과로 2027-01-05까지 일시 중지되어, 세 앱의 공개 데모를 Cloudflare Pages로 옮겼습니다. 서버 없이 도는 정적 데모 빌드이며, 동작 방식과 Workers가 아니라 정적 배포를 고른 이유는 [docs/demo.md](demo.md#정적-데모-cloudflare-pages-2026-12-06부터)에 있습니다.
 
 | 앱                        | Pages 프로젝트            | 주소                                       |
 | ------------------------- | ------------------------- | ------------------------------------------ |
@@ -145,7 +149,6 @@ pnpm --filter @avocado/admin start      # 3000번 포트 (런처 3001, 홈페이
 | 백오피스(`apps/admin`)    | `avocado-admin-ryushin01` | https://avocado-admin-ryushin01.pages.dev/ |
 | 키오스크(`apps/launcher`) | `avocado-kiosk-ryushin01` | https://avocado-kiosk-ryushin01.pages.dev/ |
 
-- **왜 Workers가 아니라 정적 배포인가:** Workers 무료 요금제는 요청당 CPU 10ms입니다. 백오피스는 서버에서 PGlite를 열어야 하고(처음 열 때 CPU 약 2.6초), 공유 DB(Neon)를 쓰려면 DB 주소·`NEXTAUTH_SECRET` 같은 비밀값을 Cloudflare에 넣어야 해서, 서버 없이 브라우저만으로 도는 정적 데모로 바꿨습니다.
 - **배포:** `main`에 푸시(병합)되면 `.github/workflows/deploy.yml`이 세 앱을 차례로 올립니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뛰고 실행에 "배포하지 않음" 경고를 남김). 올린 뒤 세 데모 주소가 응답하지 않으면 실패합니다. 손으로 올릴 때는 Deploy를 `main`에서 수동 실행하거나(다른 브랜치를 고르면 배포하지 않음), 이 Mac에서 `main`을 받은 뒤 앱마다 `pnpm --filter @avocado/<앱> build:static && pnpm --filter @avocado/<앱> deploy:static`. `build:static`은 `out/`에 정적 파일과 보안 헤더(`out/_headers`, 운영과 같은 `securityHeaders()`)를 만들고, `deploy:static`은 `wrangler pages deploy`(이 Mac에서는 OAuth 로그인 필요)로 올립니다.
 - **환경 변수·비밀값:** 필요 없습니다. 홍보 사이트의 공유 정보·`sitemap.xml` 주소는 `build:static`이 `SITE_URL`로 넣습니다.
 - **Pages 프로젝트 만들기(처음 한 번):** Cloudflare API `POST /accounts/<계정>/pages/projects`(`{"name":"<프로젝트>","production_branch":"main"}`). `wrangler pages project create`는 쓰지 않습니다.

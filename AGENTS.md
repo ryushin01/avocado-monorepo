@@ -74,7 +74,7 @@
 - 서버 모드 데모(Vercel, 되돌릴 때): `NEXT_PUBLIC_DEMO_MODE=1`만 켜고 평소 빌드. 백오피스는 데모 전용 Neon DB(`DATABASE_URL`)를 쓰고 없으면 메모리 PGlite로 대신합니다. 데모 모드가 꺼지면 원래대로 동작해야 합니다. 되돌리는 법은 `docs/DEPLOYMENT.md`.
 - 보관 기간 정리(`/api/cron/retention`, `CRON_SECRET`)는 서버 배포에서 하루 한 번 부릅니다(Vercel Cron 설정은 1.4.0에서 `vercel.json`과 함께 지웠고, 되돌릴 때 다시 넣음).
 - 릴리스: 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 요약 한 단락과 CHANGELOG의 해당 절.
-- 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `avocado-monorepo v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
+- 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `01_Projects/avocado-monorepo/avocado-monorepo v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
 
 ## 8. 보안·주의사항
 

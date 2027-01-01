@@ -1,0 +1,3 @@
+# 비밀값이 아닌데 걸린 것만 적습니다(한 줄에 하나, gitleaks가 보고한 Fingerprint).
+# 첫 관리자 비밀번호를 만들 때 쓰는 글자 목록(알파벳·숫자)
+19c582628d319332b5cbf45812bcb3e7448fb0e0:apps/admin/src/server/users/first-admin.ts:generic-api-key:22

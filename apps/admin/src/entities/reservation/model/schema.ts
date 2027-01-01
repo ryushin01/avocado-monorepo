@@ -89,8 +89,6 @@ export const bookingAvailabilityQuerySchema = z.object({
     .min(1, "인원을 골라주세요.")
     .max(ONLINE_BOOKING.maxPartySize, `온라인 예약은 ${ONLINE_BOOKING.maxPartySize}명까지 받습니다.`),
 });
-// 예약 폼의 테이블 선택: 자동 배정, 배정 안 함, 또는 테이블 id.
-export type ReservationTableChoice = "auto" | "none" | (string & {});
 
 export const reservationStatusSchema = z.enum(RESERVATION_STATUSES, {
   error: "알 수 없는 상태입니다.",

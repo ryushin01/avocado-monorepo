@@ -8,6 +8,10 @@
 
 - 하위 의존성을 고친 판으로 올림 — `minimatch` 11.0.31(보안 경고가 11.0.25에서 모두 고쳐짐), `glob` 15.0.20, `ws` 8.23.4, `js-yaml` 4.3.3·5.6.2. 운영에서 돌아가는 화면과 기능은 그대로
 
+### 변경
+
+- 의존성 묶음 갱신(Dependabot #156을 ryushin01 커밋으로 다시 만듦): PGlite 0.6.4, Sentry 11.29.0, TanStack Table 9.3.8·Virtual 3.15.5, lucide-react 1.96.0, postgres 3.4.12, Storybook 11.1.2, PostHog 1.467.14, Steiger 0.11.1, Vite 8.4.6, lint-staged 17.7.1, Stylelint 18.3.0. 화면과 기능은 그대로
+
 ## [1.6.4] - 2026-12-25
 
 ### 변경

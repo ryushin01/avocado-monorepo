@@ -14,11 +14,6 @@ export const RESERVATION_STATUS_LABELS: Record<ReservationStatus, string> = {
 export const RESERVATION_SOURCES = ["staff", "online"] as const;
 export type ReservationSource = (typeof RESERVATION_SOURCES)[number];
 
-export const RESERVATION_SOURCE_LABELS: Record<ReservationSource, string> = {
-  staff: "직원 등록",
-  online: "온라인",
-};
-
 // 테이블을 차지하는 상태(끝나지 않았거나 입장한 예약). 취소·노쇼는 자리를 비웁니다.
 export const SEATING_RESERVATION_STATUSES: readonly ReservationStatus[] = ["pending", "confirmed", "seated"];
 
